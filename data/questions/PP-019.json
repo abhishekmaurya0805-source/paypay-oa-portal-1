@@ -1,0 +1,119 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-019",
+  "title": "Valid Parentheses",
+  "aliases": [
+    "Balanced brackets",
+    "Bracket matching"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Stack",
+    "Strings"
+  ],
+  "tags": [
+    "stack",
+    "matching"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "ValidParentheses.java",
+  "testMethod": "validParenthesesCases",
+  "description": "A string contains the brackets (), [] and {}. Return true if every opener is closed by the same type of bracket in the correct nesting order.",
+  "constraints": [
+    "0 <= length <= 10^5"
+  ],
+  "thoughtProcess": [
+    "Restate: every opener needs a closer of the same type, and the nesting must not cross.",
+    "Think of it as 'last opened, first closed'.",
+    "Brute force: keep deleting () [] {} pairs until stuck. Works, but rescans the string many times.",
+    "'Last in, first out' is exactly a stack: push openers, and when a closer arrives it must match the top.",
+    "One pass, no repeated work.",
+    "Edge cases: closer with an empty stack, leftover openers at the end, empty input."
+  ],
+  "bruteForce": "Repeatedly delete adjacent matching pairs \"()\", \"[]\", \"{}\" until nothing changes; valid if the string becomes empty. O(n^2).",
+  "optimized": "Scan left to right with a stack. Push openers. For a closer, pop and check it matches; if the stack is empty or mismatched return false. At the end the stack must be empty. O(n).",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty string (valid)",
+    "Only closers (\")\")",
+    "Only openers (\"((\")",
+    "Interleaved ([)]",
+    "Wrong type match"
+  ],
+  "dryRun": "\"{[()]}\": push {, [, (; ) pops ( ok; ] pops [ ok; } pops { ok; stack empty -> true.",
+  "interview": "Ask about other characters in the string (ignore them). Mention the stack stores the 'most recent unmatched' opener, which is exactly what must be closed first.",
+  "alternatives": [
+    "Counter only (works for a single bracket type)",
+    "Replace-pairs loop"
+  ],
+  "variations": [
+    "Longest valid parentheses",
+    "Minimum removals to make valid",
+    "Generate all valid parentheses"
+  ],
+  "test_cases": [
+    {
+      "input": "\"()[]{}\"",
+      "output": "true"
+    },
+    {
+      "input": "\"([)]\"",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-020"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // s contains only ( ) [ ] { }. Return true if every bracket is closed by the same kind, in the right order.\n    public boolean isValid(String s) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().isValid(s)));",
+    "referenceSolution": "class Solution {\n    public boolean isValid(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n        for (char c : s.toCharArray()) {\n            if (c == '(' || c == '[' || c == '{') {\n                stack.push(c); // remember the opener\n            } else {\n                if (stack.isEmpty()) {\n                    return false;\n                }\n                char open = stack.pop();\n                if ((c == ')' && open != '(') || (c == ']' && open != '[') || (c == '}' && open != '{')) {\n                    return false;\n                }\n            }\n        }\n        return stack.isEmpty(); // nothing left unclosed\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"()\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"()[]{}\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"(]\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"([)]\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"{[]}\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"((\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"]\"",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

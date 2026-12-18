@@ -1,0 +1,112 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-069",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Are Similar Arrays",
+  "aliases": [
+    "areSimilar",
+    "Are Similar Arrays"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays"
+  ],
+  "tags": [
+    "swap",
+    "mismatch-positions"
+  ],
+  "javaFile": "ArcadeAreSimilar.java",
+  "testMethod": "arcadeAreSimilar",
+  "description": "Two arrays are similar if one can be turned into the other by swapping at most one pair of elements in it. Given arrays a and b of equal length, decide if they are similar.",
+  "thoughtProcess": [
+    "Restate: can one swap in a make it equal to b?",
+    "Mark the positions where they disagree in [1,2,3] vs [2,1,3].",
+    "One swap touches only two positions, so there can be at most two mismatches.",
+    "With exactly two, check the values cross over.",
+    "Edges: zero mismatches is fine; one mismatch is impossible."
+  ],
+  "constraints": [
+    "3 <= n <= 10^5",
+    "1 <= a[i], b[i] <= 1000"
+  ],
+  "bruteForce": "Try every swap in a and compare to b. O(n^3).",
+  "optimized": "Collect indices where a and b differ. 0 differences: true. Exactly 2 and a[i]==b[j], a[j]==b[i]: true. Otherwise false.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Identical arrays",
+    "Exactly one mismatch (false)",
+    "Three or more mismatches",
+    "Two mismatches that do not cross-match",
+    "Duplicates"
+  ],
+  "dryRun": "a=[1,2,3], b=[2,1,3]: differences at 0 and 1; a[0]=1=b[1], a[1]=2=b[0], so true.",
+  "interview": "Explain why more than two mismatches can never be fixed by a single swap.",
+  "alternatives": [
+    "Brute force swaps",
+    "Compare sorted copies plus mismatch count <= 2"
+  ],
+  "variations": [
+    "Can sort with one swap",
+    "Minimum swaps to match"
+  ],
+  "test_cases": [
+    {
+      "input": "[1,2,3],[2,1,3]",
+      "output": "true"
+    },
+    {
+      "input": "[1,2,2],[2,1,1]",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // a and b have equal length. Return true if b can be obtained from a by swapping at most one pair of elements in a\n    // (zero swaps, i.e. a equals b, also counts).\n    public boolean areSimilar(int[] a, int[] b) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "int[] a = JIO.ints(in.nextLine());\nint[] b = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().areSimilar(a, b)));",
+    "referenceSolution": "class Solution {\n    public boolean areSimilar(int[] a, int[] b) {\n        List<Integer> diff = new ArrayList<>();\n        for (int i = 0; i < a.length; i++) if (a[i] != b[i]) diff.add(i);\n        if (diff.isEmpty()) return true;\n        if (diff.size() != 2) return false;\n        int i = diff.get(0), j = diff.get(1);\n        return a[i] == b[j] && a[j] == b[i];\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,2,3]\n[2,1,3]",
+        "expected": "true"
+      },
+      {
+        "input": "[1,2,2]\n[2,1,1]",
+        "expected": "false"
+      },
+      {
+        "input": "[1,2,3]\n[1,2,3]",
+        "expected": "true"
+      },
+      {
+        "input": "[1,2,2]\n[2,1,2]",
+        "expected": "true"
+      },
+      {
+        "input": "[1,1,4]\n[1,2,3]",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "[2,3,1]\n[1,2,3]",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "[1,2,3]\n[3,2,1]",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

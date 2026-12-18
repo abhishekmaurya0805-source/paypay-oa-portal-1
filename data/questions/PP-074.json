@@ -1,0 +1,111 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-074",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Avoid Obstacles",
+  "aliases": [
+    "avoidObstacles",
+    "Avoid Obstacles"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Math"
+  ],
+  "tags": [
+    "modulo",
+    "simulation"
+  ],
+  "javaFile": "ArcadeAvoidObstacles.java",
+  "testMethod": "arcadeAvoidObstacles",
+  "description": "You start at coordinate 0 on a number line and jump right by a fixed length each time. Obstacles sit at the given positive coordinates. Find the smallest jump length that never lands on an obstacle.",
+  "thoughtProcess": [
+    "Restate: pick the smallest step size that never steps on an obstacle.",
+    "Try jump 2 on [5,3,6,7,9]: 6 is a multiple of 2, so it fails.",
+    "You land only on multiples of the jump, so an obstacle hurts when it is divisible by it.",
+    "Loop over candidate jumps, check all obstacles, return the first safe one.",
+    "Edge: jumping past the largest obstacle always works."
+  ],
+  "constraints": [
+    "1 <= obstacles <= 1000",
+    "1 <= coordinate <= 1000",
+    "coordinates are distinct"
+  ],
+  "bruteForce": "Simulate jumps for each length and compare with the obstacle set.",
+  "optimized": "Try jump = 1, 2, ...; a length is bad if some obstacle is divisible by it. Return the first good one; max+1 always works.",
+  "complexity": {
+    "time": "O(maxObstacle * n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Obstacle at 1 (jump 1 impossible)",
+    "Jump larger than all obstacles",
+    "Obstacles all primes"
+  ],
+  "dryRun": "[5,3,6,7,9]: 1 fails, 2 (6), 3 (3), 4 is safe because 5, 3, 6, 7 and 9 leave nonzero remainders mod 4. Answer 4.",
+  "interview": "Spot that landing spots are multiples of the jump so only divisibility matters.",
+  "alternatives": [
+    "Put obstacles in a HashSet and simulate"
+  ],
+  "variations": [
+    "Frog jump",
+    "Minimum step size avoiding forbidden multiples"
+  ],
+  "test_cases": [
+    {
+      "input": "[5,3,6,7,9]",
+      "output": "4"
+    },
+    {
+      "input": "[2,3]",
+      "output": "4"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Start at 0 and repeatedly jump right by a fixed length. Obstacles are at the positive coordinates in inputArray.\n    // Return the smallest jump length (>= 1) such that you never land on an obstacle.\n    public int avoidObstacles(int[] inputArray) {\n        // TODO: write your solution\n        return 1;\n    }\n}\n",
+    "harness": "int[] inputArray = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().avoidObstacles(inputArray)));",
+    "referenceSolution": "class Solution {\n    public int avoidObstacles(int[] inputArray) {\n        Set<Integer> obs = new HashSet<>();\n        int max = 0;\n        for (int x : inputArray) { obs.add(x); max = Math.max(max, x); }\n        for (int step = 1; ; step++) {\n            boolean ok = true;\n            for (int pos = step; pos <= max; pos += step) {\n                if (obs.contains(pos)) { ok = false; break; }\n            }\n            if (ok) return step;\n        }\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[5,3,6,7,9]",
+        "expected": "4"
+      },
+      {
+        "input": "[2,3]",
+        "expected": "4"
+      },
+      {
+        "input": "[1,4,10,6,2]",
+        "expected": "7"
+      },
+      {
+        "input": "[19,32,11,23]",
+        "expected": "3"
+      },
+      {
+        "input": "[5,8,9,13,14]",
+        "expected": "6",
+        "hidden": true
+      },
+      {
+        "input": "[1]",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "[1000,999]",
+        "expected": "6",
+        "hidden": true
+      }
+    ]
+  }
+}

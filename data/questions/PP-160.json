@@ -1,0 +1,112 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Late Ride' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-160",
+  "title": "Arcade Intro: Late Ride",
+  "aliases": [
+    "Digit sum of clock time"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "time",
+    "digits"
+  ],
+  "javaFile": "ArcadeLateRide.java",
+  "testMethod": "arcadeLateRide",
+  "description": "A digital 24-hour clock shows HH:MM. Given n, the number of minutes after midnight (below 1440), add up the four digits shown on the clock at that moment.",
+  "constraints": [
+    "0 <= n < 1440"
+  ],
+  "bruteForce": "Format the time as a string and sum its digits.",
+  "optimized": "Hours = n / 60, minutes = n % 60. The digit sum is hours/10 + hours%10 + minutes/10 + minutes%10.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "n = 0 (00:00)",
+    "n = 1439 (23:59)",
+    "Exactly on the hour"
+  ],
+  "dryRun": "n=808: 13 hours 28 minutes -> 1+3+2+8 = 14.",
+  "interview": "Mention integer division gives tens digit and remainder gives units digit for two-digit numbers.",
+  "alternatives": [
+    "Build HH:MM string and sum characters"
+  ],
+  "variations": [
+    "Add minutes to a given time",
+    "Angle between clock hands"
+  ],
+  "thoughtProcess": [
+    "Restate: turn minutes-since-midnight into hours and minutes, then add the four digits shown.",
+    "Example 808: 808/60 = 13 hours, 808%60 = 28 minutes, so the clock reads 13:28.",
+    "Digits 1,3,2,8 sum to 14.",
+    "Splitting a two-digit number into digits is x/10 and x%10.",
+    "No loops needed; just arithmetic.",
+    "Check midnight and 23:59."
+  ],
+  "test_cases": [
+    {
+      "input": "240",
+      "output": "4"
+    },
+    {
+      "input": "808",
+      "output": "14"
+    },
+    {
+      "input": "1439",
+      "output": "19"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // n = minutes after midnight (0 <= n < 1440). The clock shows HH:MM.\n    // Return the sum of the four digits shown (e.g. 12:34 -> 1+2+3+4 = 10).\n    public int lateRide(int n) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().lateRide(n)));",
+    "referenceSolution": "class Solution {\n    public int lateRide(int n) {\n        int h = n / 60;\n        int m = n % 60;\n        return h / 10 + h % 10 + m / 10 + m % 10;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "240",
+        "expected": "4"
+      },
+      {
+        "input": "808",
+        "expected": "14"
+      },
+      {
+        "input": "1439",
+        "expected": "19"
+      },
+      {
+        "input": "0",
+        "expected": "0"
+      },
+      {
+        "input": "60",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "59",
+        "expected": "14",
+        "hidden": true
+      },
+      {
+        "input": "1380",
+        "expected": "5",
+        "hidden": true
+      }
+    ]
+  }
+}

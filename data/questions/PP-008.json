@@ -1,0 +1,100 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "No public candidate report was found for this problem (see research/references). It is a common OA-style problem matching the requested topic areas and is NOT confirmed as a PayPay question.",
+  "id": "PP-008",
+  "title": "Rate Limiter",
+  "aliases": [
+    "Sliding window rate limiter",
+    "Request throttling",
+    "API throttle"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "System Design",
+    "Concurrency",
+    "Queue"
+  ],
+  "tags": [
+    "rate-limiting",
+    "thread-safety",
+    "payments"
+  ],
+  "javaFile": "RateLimiter.java",
+  "testMethod": "rateLimiterSlidingWindow",
+  "description": "Implement allow(key) that returns true if the caller has made fewer than N requests in the last W milliseconds, and records the request when allowed.",
+  "constraints": [
+    "Thread-safe",
+    "Injectable clock for deterministic tests"
+  ],
+  "bruteForce": "A fixed-window counter per key resets at boundaries and permits up to 2N requests in a short burst across the boundary.",
+  "optimized": "Sliding window log: keep a deque of accepted timestamps per key, drop those at or before now - W, and accept if the deque is smaller than N. The method is synchronized; the clock is injected as a LongSupplier.",
+  "complexity": {
+    "time": "O(1) amortised per call",
+    "space": "O(N) per active key"
+  },
+  "edgeCases": [
+    "Window edge: a request exactly W old has expired",
+    "Independent keys",
+    "Invalid config rejected",
+    "Clock must be monotonic"
+  ],
+  "dryRun": "N=2, W=1000: t=0 ok, t=0 ok, t=0 denied; at t=1000 both old entries expire so the request is allowed.",
+  "interview": "Compare algorithms: fixed window, sliding log, sliding counter, token bucket, leaky bucket. Discuss distributed limiting with Redis and per-key lock striping to reduce contention.",
+  "alternatives": [
+    "Token bucket",
+    "Sliding window counter",
+    "Redis INCR + TTL (distributed)"
+  ],
+  "variations": [
+    "Token bucket limiter",
+    "Distributed rate limiter design",
+    "Hit counter"
+  ],
+  "test_cases": [
+    {
+      "input": "N=2, W=1000: allow x3 at t=0, then t=1000",
+      "output": "true,true,false,true"
+    }
+  ],
+  "related": [
+    "PP-005",
+    "PP-007"
+  ],
+  "runner": {
+    "starterCode": "class RateLimiter {\n    // Allow at most maxRequests per key within a sliding window of windowMs milliseconds.\n    // A request made at time t counts against the limit for requests at times in (t - windowMs, t],\n    // so a request made exactly windowMs earlier no longer counts.\n    // Timestamps passed to allow() never decrease. Each key is tracked independently.\n    public RateLimiter(int maxRequests, int windowMs) {\n        // TODO\n    }\n\n    // Return true and record the request if allowed; return false (and record nothing) otherwise.\n    public boolean allow(String key, long timestamp) {\n        // TODO\n        return false;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nint w = JIO.integer(in.nextLine());\nString[] ops = JIO.strs(in.nextLine()); // each op: \"<key> <timestamp>\"\nRateLimiter limiter = new RateLimiter(n, w);\nList<String> results = new ArrayList<>();\nfor (String op : ops) {\n    String[] p = op.split(\" \");\n    results.add(String.valueOf(limiter.allow(p[0], Long.parseLong(p[1]))));\n}\nJIO.result(\"[\" + String.join(\",\", results) + \"]\");",
+    "referenceSolution": "class RateLimiter {\n    private final int maxRequests;\n    private final int windowMs;\n    private final Map<String, Deque<Long>> history = new HashMap<>();\n\n    public RateLimiter(int maxRequests, int windowMs) {\n        this.maxRequests = maxRequests;\n        this.windowMs = windowMs;\n    }\n\n    public boolean allow(String key, long timestamp) {\n        Deque<Long> times = history.computeIfAbsent(key, k -> new ArrayDeque<>());\n        while (!times.isEmpty() && times.peekFirst() <= timestamp - windowMs) {\n            times.pollFirst(); // fell out of the window\n        }\n        if (times.size() >= maxRequests) return false;\n        times.addLast(timestamp);\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "2\n1000\n[\"a 0\",\"a 0\",\"a 0\",\"a 1000\"]",
+        "expected": "[true,true,false,true]"
+      },
+      {
+        "input": "1\n100\n[\"a 0\",\"a 50\",\"a 99\",\"a 100\"]",
+        "expected": "[true,false,false,true]"
+      },
+      {
+        "input": "2\n1000\n[\"a 0\",\"b 0\",\"a 1\",\"b 1\",\"a 2\",\"b 2\"]",
+        "expected": "[true,true,true,true,false,false]"
+      },
+      {
+        "input": "3\n10\n[\"k 1\"]",
+        "expected": "[true]"
+      },
+      {
+        "input": "2\n10\n[\"a 0\",\"a 5\",\"a 9\",\"a 10\",\"a 11\",\"a 15\"]",
+        "expected": "[true,true,false,true,false,true]",
+        "hidden": true
+      },
+      {
+        "input": "1\n1000\n[\"a 0\",\"a 500\",\"a 1000\",\"a 1500\",\"a 2000\"]",
+        "expected": "[true,false,true,false,true]",
+        "hidden": true
+      }
+    ]
+  }
+}

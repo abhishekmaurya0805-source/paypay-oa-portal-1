@@ -1,0 +1,116 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-032",
+  "title": "Vowel/Consonant Pattern Match",
+  "aliases": [
+    "Pattern of vowels and consonants",
+    "Binary pattern substrings"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "pattern-matching",
+    "sliding-window"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "VowelConsonantPattern.java",
+  "testMethod": "vowelConsonantPatternCases",
+  "description": "Given a lowercase word and a pattern of 0s and 1s (0 = vowel, 1 = consonant), count how many substrings of the word, of the same length as the pattern, match it position by position. Vowels are a, e, i, o, u.",
+  "constraints": [
+    "1 <= word length <= 10^5",
+    "pattern length <= word length",
+    "lowercase letters only"
+  ],
+  "thoughtProcess": [
+    "Restate: translate letters to 0 (vowel) or 1 (consonant) and count windows equal to the pattern.",
+    "Brute force: for every start build the substring, translate, compare.",
+    "Translating the same letters again and again is wasteful.",
+    "Translate the whole word once, then it is plain string pattern matching.",
+    "Slide a window of the pattern's length and stop comparing at the first mismatch.",
+    "Edge cases: pattern longer than the word, overlapping matches, empty inputs."
+  ],
+  "bruteForce": "Slice each substring, convert it to 0/1 and compare strings. O(n*m) with lots of temporary strings.",
+  "optimized": "Convert the word once into a 0/1 array, then slide the pattern across and compare character by character, stopping at the first mismatch. O(n*m); KMP or hashing gives O(n+m).",
+  "complexity": {
+    "time": "O(n*m)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Pattern longer than word (0)",
+    "Empty word",
+    "All vowels / all consonants",
+    "Overlapping matches counted"
+  ],
+  "dryRun": "\"banana\" -> 101010. Pattern \"10\" matches at starts 0,2,4 -> 3.",
+  "interview": "Clarify uppercase handling and whether 'y' is a vowel. Mention KMP for long inputs.",
+  "alternatives": [
+    "KMP on the converted string",
+    "Rolling hash"
+  ],
+  "variations": [
+    "Count occurrences of a pattern",
+    "Find all anagram substrings",
+    "Wildcard matching"
+  ],
+  "test_cases": [
+    {
+      "input": "\"banana\", \"10\"",
+      "output": "3"
+    },
+    {
+      "input": "\"banana\", \"101\"",
+      "output": "2"
+    }
+  ],
+  "related": [
+    "PP-012",
+    "PP-013"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // word is lowercase; pattern is made of '0' (vowel) and '1' (consonant). Vowels: a e i o u.\n    // Count the substrings of word with the same length as pattern whose letters match the pattern\n    // position by position. Overlapping substrings all count. If pattern is longer than word, return 0.\n    public int countMatches(String word, String pattern) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "String word = JIO.str(in.nextLine());\nString pattern = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().countMatches(word, pattern)));",
+    "referenceSolution": "class Solution {\n    public int countMatches(String word, String pattern) {\n        int count = 0;\n        for (int start = 0; start + pattern.length() <= word.length(); start++) {\n            boolean ok = true;\n            for (int k = 0; k < pattern.length() && ok; k++) {\n                boolean vowel = \"aeiou\".indexOf(word.charAt(start + k)) >= 0;\n                ok = vowel == (pattern.charAt(k) == '0');\n            }\n            if (ok) {\n                count++;\n            }\n        }\n        return count;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"banana\"\n\"10\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"banana\"\n\"101\"",
+        "expected": "2"
+      },
+      {
+        "input": "\"a\"\n\"0\"",
+        "expected": "1"
+      },
+      {
+        "input": "\"xyz\"\n\"11\"",
+        "expected": "2"
+      },
+      {
+        "input": "\"abc\"\n\"1111\"",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "\"hello\"\n\"0\"",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "\"aeiou\"\n\"1\"",
+        "expected": "0",
+        "hidden": true
+      }
+    ]
+  }
+}

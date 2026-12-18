@@ -1,0 +1,130 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-038",
+  "title": "Longest Increasing Subsequence",
+  "aliases": [
+    "LIS",
+    "Longest strictly increasing subsequence length"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Arrays",
+    "Dynamic Programming",
+    "Binary Search"
+  ],
+  "tags": [
+    "dp",
+    "subsequence",
+    "patience-sorting"
+  ],
+  "javaFile": "LongestIncreasingSubsequence.java",
+  "testMethod": "longestIncreasingSubsequenceLengths",
+  "description": "Given an integer array, return the length of its longest strictly increasing subsequence. A subsequence keeps the original order but may skip elements.",
+  "constraints": [
+    "0 <= n <= 2500 for O(n^2); up to 10^5 for O(n log n)",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "bruteForce": "Generate every subsequence and check if it is increasing: O(2^n).",
+  "optimized": "Simple DP: best[i] is the longest increasing subsequence ending at i; for each earlier j with nums[j] < nums[i], best[i] = max(best[i], best[j] + 1). Faster version keeps a 'tails' list where tails[k] is the smallest possible ending value of an increasing subsequence of length k+1; for each number binary search its position and replace or append.",
+  "complexity": {
+    "time": "O(n^2) simple, O(n log n) with tails",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty array returns 0",
+    "All equal values (strictly increasing, so 1)",
+    "Already sorted",
+    "Strictly decreasing (1)",
+    "Negative numbers"
+  ],
+  "dryRun": "nums=[10,9,2,5,3,7,101,18]. best = [1,1,1,2,2,3,4,4]. The maximum is 4 (for example 2,5,7,101).",
+  "interview": "Start with the O(n^2) DP and say you can improve it. Note the tails list is NOT itself the subsequence, only its length is meaningful.",
+  "alternatives": [
+    "Tails + binary search O(n log n)",
+    "Segment tree / Fenwick tree over values",
+    "LCS of the array and its sorted unique version"
+  ],
+  "variations": [
+    "Return the subsequence itself",
+    "Count the number of LIS",
+    "Non-decreasing version",
+    "Russian doll envelopes"
+  ],
+  "test_cases": [
+    {
+      "input": "[10,9,2,5,3,7,101,18]",
+      "output": "4"
+    },
+    {
+      "input": "[7,7,7]",
+      "output": "1"
+    },
+    {
+      "input": "[]",
+      "output": "0"
+    }
+  ],
+  "related": [
+    "PP-037",
+    "PP-006"
+  ],
+  "thoughtProcess": [
+    "Restate: pick numbers left to right, skipping freely, so the picks keep going up. How many can we pick at most?",
+    "Brute force: look at every subset of elements. That is 2^n, hopeless.",
+    "Think smaller: for each position, what is the longest rising run that ends exactly there?",
+    "To answer for i, look back at every earlier j with a smaller value and extend its run by one. That is an easy O(n^2) DP.",
+    "Optional speed-up: keep, for each length, the smallest tail value seen. That list is sorted, so binary search tells where each new number fits.",
+    "Edge cases: empty input, all equal numbers (strictly increasing means length 1), fully decreasing input."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the length of the longest STRICTLY increasing subsequence of nums.\n    // A subsequence keeps the order but may skip elements. An empty array gives 0.\n    public int lengthOfLIS(int[] nums) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().lengthOfLIS(nums)));",
+    "referenceSolution": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        int[] tails = new int[nums.length]; // tails[k] = smallest tail of an increasing subsequence of length k+1\n        int size = 0;\n        for (int x : nums) {\n            int lo = 0, hi = size;\n            while (lo < hi) {\n                int mid = (lo + hi) / 2;\n                if (tails[mid] < x) lo = mid + 1; else hi = mid;\n            }\n            tails[lo] = x;\n            if (lo == size) size++;\n        }\n        return size;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[10,9,2,5,3,7,101,18]",
+        "expected": "4"
+      },
+      {
+        "input": "[7,7,7]",
+        "expected": "1"
+      },
+      {
+        "input": "[]",
+        "expected": "0"
+      },
+      {
+        "input": "[0,1,0,3,2,3]",
+        "expected": "4"
+      },
+      {
+        "input": "[5]",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "[1,2,3,4,5]",
+        "expected": "5",
+        "hidden": true
+      },
+      {
+        "input": "[5,4,3,2,1]",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "[3,10,2,1,20]",
+        "expected": "3",
+        "hidden": true
+      }
+    ]
+  }
+}

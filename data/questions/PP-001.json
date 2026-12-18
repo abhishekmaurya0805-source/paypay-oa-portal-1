@@ -1,0 +1,108 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "No public candidate report was found for this problem (see research/references). It is a common OA-style problem matching the requested topic areas and is NOT confirmed as a PayPay question.",
+  "id": "PP-001",
+  "title": "Two Sum",
+  "aliases": [
+    "Pair with target sum",
+    "Find two indices adding to target"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "HashMap"
+  ],
+  "tags": [
+    "hashing",
+    "complement-lookup",
+    "warm-up"
+  ],
+  "javaFile": "TwoSum.java",
+  "testMethod": "twoSumBasicsAndOverflow",
+  "description": "Given an integer array and a target, return the indices of the two distinct elements whose sum equals the target. Exactly one solution is assumed.",
+  "constraints": [
+    "2 <= n <= 10^5",
+    "-10^9 <= nums[i], target <= 10^9",
+    "exactly one valid pair"
+  ],
+  "bruteForce": "Check every pair (i, j). O(n^2) time, O(1) space; too slow for n = 10^5.",
+  "optimized": "Single pass with a HashMap from value to index. For each element look up target - nums[i]; if present, return the pair, otherwise store the element. Keys are widened to long so target - nums[i] cannot overflow.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Duplicate values (3,3 with target 6)",
+    "Negative numbers",
+    "int overflow in target - x",
+    "No solution (throw)"
+  ],
+  "dryRun": "nums=[2,7,11,15], target=9. i=0: need 7, map empty, store 2->0. i=1: need 2, found at 0, return [0,1].",
+  "interview": "Ask whether the array is sorted (then two pointers gives O(1) space) and whether multiple answers are possible. Mention that checking before inserting handles duplicates and prevents using one element twice.",
+  "alternatives": [
+    "Sort indices then two pointers: O(n log n), O(n)",
+    "Brute force for tiny inputs"
+  ],
+  "variations": [
+    "Two Sum II (sorted input)",
+    "3Sum",
+    "Count pairs with sum",
+    "Two Sum with data stream"
+  ],
+  "test_cases": [
+    {
+      "input": "[2,7,11,15], 9",
+      "output": "[0,1]"
+    },
+    {
+      "input": "[3,3], 6",
+      "output": "[0,1]"
+    }
+  ],
+  "related": [
+    "PP-007",
+    "PP-002"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the indices (smaller index first) of the two numbers that add up to target.\n    // Exactly one answer exists, and you may not use the same element twice.\n    public int[] twoSum(int[] nums, int target) {\n        // TODO: write your solution\n        return new int[] {0, 0};\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nint target = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().twoSum(nums, target)));",
+    "referenceSolution": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>(); // value -> index\n        for (int i = 0; i < nums.length; i++) {\n            Integer j = seen.get(target - nums[i]);\n            if (j != null) {\n                return new int[] {j, i};\n            }\n            seen.put(nums[i], i);\n        }\n        throw new IllegalArgumentException(\"no solution\");\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[2,7,11,15]\n9",
+        "expected": "[0,1]"
+      },
+      {
+        "input": "[3,2,4]\n6",
+        "expected": "[1,2]"
+      },
+      {
+        "input": "[3,3]\n6",
+        "expected": "[0,1]"
+      },
+      {
+        "input": "[-1,-2,-3,-4,-5]\n-8",
+        "expected": "[2,4]"
+      },
+      {
+        "input": "[5,75,25]\n100",
+        "expected": "[1,2]",
+        "hidden": true
+      },
+      {
+        "input": "[0,4,3,0]\n0",
+        "expected": "[0,3]",
+        "hidden": true
+      },
+      {
+        "input": "[-3,4,3,90]\n0",
+        "expected": "[0,2]",
+        "hidden": true
+      }
+    ]
+  }
+}

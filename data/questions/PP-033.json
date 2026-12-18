@@ -1,0 +1,118 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-033",
+  "title": "Pair Sums That Are Powers of Two",
+  "aliases": [
+    "Count pairs with power-of-two sum"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Arrays",
+    "HashMap",
+    "Math",
+    "Bit Manipulation"
+  ],
+  "tags": [
+    "hashing",
+    "powers-of-two"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "PowerOfTwoPairs.java",
+  "testMethod": "powerOfTwoPairsCases",
+  "description": "Given an integer array, count the pairs of indices (i, j) with i <= j for which nums[i] + nums[j] is a power of two (1, 2, 4, 8, ...). A pair of an element with itself (i = j) is allowed.",
+  "constraints": [
+    "1 <= n <= 10^5",
+    "int values"
+  ],
+  "thoughtProcess": [
+    "Restate: count index pairs whose sum is 1, 2, 4, 8, and so on.",
+    "Checking all pairs is O(n^2); too slow for 10^5 values.",
+    "Notice that, unlike an arbitrary target, there are only about 33 possible sums for 32-bit ints.",
+    "For each element and each possible power, the needed partner is p - value: a Two Sum style lookup.",
+    "Keep counts of values seen so far, inserting the current one first so i = j is included.",
+    "Use long to avoid overflow, and remember negative sums are never powers of two."
+  ],
+  "bruteForce": "Check every pair and test the sum with (s & (s-1)) == 0. O(n^2).",
+  "optimized": "A sum can only be one of about 33 powers of two. Walk through the array keeping a map of value counts (inserting the current value first so i = j counts). For each power p add count of (p - current). O(33 * n).",
+  "complexity": {
+    "time": "O(n * 33)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Self-pair counted (i = j)",
+    "Duplicates",
+    "Negative numbers (sums <= 0 never count)",
+    "Integer.MAX_VALUE sums need long",
+    "Empty array"
+  ],
+  "dryRun": "[1,1,3]: pairs (0,0),(0,1),(1,1) sum 2; (0,2),(1,2) sum 4 -> 5.",
+  "interview": "Clarify whether i = j is allowed and whether to count by index or by value. Use long for sums and the result.",
+  "alternatives": [
+    "Sort + two pointers per power",
+    "Frequency map of values"
+  ],
+  "variations": [
+    "Two sum",
+    "Count pairs divisible by k",
+    "Count nice pairs"
+  ],
+  "test_cases": [
+    {
+      "input": "[1,1,3]",
+      "output": "5"
+    },
+    {
+      "input": "[4]",
+      "output": "1"
+    }
+  ],
+  "related": [
+    "PP-001",
+    "PP-017"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Count index pairs (i, j) with i <= j such that nums[i] + nums[j] is a power of two (1, 2, 4, 8, ...).\n    // A pair of an element with itself (i == j) is allowed. Sums <= 0 are never powers of two.\n    public int countPairs(int[] nums) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().countPairs(nums)));",
+    "referenceSolution": "class Solution {\n    public int countPairs(int[] nums) {\n        int count = 0;\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i; j < nums.length; j++) {\n                int sum = nums[i] + nums[j];\n                if (sum > 0 && (sum & (sum - 1)) == 0) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,1,3]",
+        "expected": "5"
+      },
+      {
+        "input": "[4]",
+        "expected": "1"
+      },
+      {
+        "input": "[]",
+        "expected": "0"
+      },
+      {
+        "input": "[1,2,3,5]",
+        "expected": "4"
+      },
+      {
+        "input": "[-1,2]",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "[1,1,1,1]",
+        "expected": "10",
+        "hidden": true
+      },
+      {
+        "input": "[0,0]",
+        "expected": "0",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-016",
+  "title": "Majority Element",
+  "aliases": [
+    "Element appearing more than n/2 times",
+    "Boyer-Moore voting"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "HashMap"
+  ],
+  "tags": [
+    "voting",
+    "counting"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "MajorityElement.java",
+  "testMethod": "majorityElementCases",
+  "description": "Return the value that appears strictly more than n/2 times in the array. You may assume such a value exists.",
+  "constraints": [
+    "1 <= n <= 5*10^4",
+    "A majority element always exists"
+  ],
+  "thoughtProcess": [
+    "Restate: one value takes up more than half the array.",
+    "The natural approach is to count every value in a map and read off the winner.",
+    "That uses extra memory; can we do it with a few variables?",
+    "Imagine pairing off different numbers and cancelling them. The majority is more than half, so it cannot be fully cancelled.",
+    "Keep a candidate and a counter: same value +1, different value -1, reset the candidate when the counter hits zero.",
+    "Edge cases: one element, negatives; and remember the guarantee, otherwise verify with a second pass."
+  ],
+  "bruteForce": "Count occurrences with a HashMap and return the value whose count passes n/2. O(n) time, O(n) space.",
+  "optimized": "Boyer-Moore voting: keep a candidate and a vote counter. A matching value adds a vote, a different value removes one; when votes are zero pick a new candidate. The majority outlasts all others. O(n) time, O(1) space.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Single element",
+    "Negative numbers",
+    "Majority only at the end ([1,1,2,2,2])",
+    "Two values alternating"
+  ],
+  "dryRun": "[2,2,1,1,1,2,2]: cand=2 (v1), 2 (v2), 1 (v1), 1 (v0), 1 becomes cand (v1), 2 (v0), 2 cand (v1). Answer 2.",
+  "interview": "If existence is not guaranteed, do a second pass to verify the candidate's count. Mention sorting and picking the middle as another option.",
+  "alternatives": [
+    "Sort and take element at n/2: O(n log n)",
+    "HashMap counts",
+    "Randomised pick and verify"
+  ],
+  "variations": [
+    "Majority element II (more than n/3)",
+    "Majority with no guarantee",
+    "Find the mode"
+  ],
+  "test_cases": [
+    {
+      "input": "[3,2,3]",
+      "output": "3"
+    },
+    {
+      "input": "[2,2,1,1,1,2,2]",
+      "output": "2"
+    }
+  ],
+  "related": [
+    "PP-010",
+    "PP-001"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the value that appears strictly more than n/2 times in nums.\n    // You may assume such a value always exists.\n    public int majorityElement(int[] nums) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().majorityElement(nums)));",
+    "referenceSolution": "class Solution {\n    public int majorityElement(int[] nums) {\n        int candidate = 0;\n        int count = 0;\n        for (int n : nums) { // Boyer-Moore voting\n            if (count == 0) candidate = n;\n            count += (n == candidate) ? 1 : -1;\n        }\n        return candidate;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[3,2,3]",
+        "expected": "3"
+      },
+      {
+        "input": "[2,2,1,1,1,2,2]",
+        "expected": "2"
+      },
+      {
+        "input": "[6]",
+        "expected": "6"
+      },
+      {
+        "input": "[1,1,2]",
+        "expected": "1"
+      },
+      {
+        "input": "[-1,-1,-1,2,3]",
+        "expected": "-1",
+        "hidden": true
+      },
+      {
+        "input": "[5,1,5,1,5]",
+        "expected": "5",
+        "hidden": true
+      },
+      {
+        "input": "[4,4,4,4]",
+        "expected": "4",
+        "hidden": true
+      }
+    ]
+  }
+}

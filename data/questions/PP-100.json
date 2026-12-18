@@ -1,0 +1,115 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Chess Board Cell Color\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-100",
+  "title": "Arcade Intro: Chess Board Cell Color",
+  "aliases": [
+    "Same color squares",
+    "Chessboard parity"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math",
+    "Strings"
+  ],
+  "tags": [
+    "parity",
+    "chess",
+    "warm-up"
+  ],
+  "javaFile": "ArcadeChessBoardCellColor.java",
+  "testMethod": "arcadeChessBoardCellColor",
+  "description": "Two cells of a standard 8x8 chessboard are given as strings like \"A1\" or \"H8\". Decide whether the two cells have the same color.",
+  "constraints": [
+    "Each cell is a letter A-H followed by a digit 1-8",
+    "Cell A1 is dark"
+  ],
+  "bruteForce": "Build the whole 8x8 color grid by alternating colors and look both cells up. Works but needs more code than necessary.",
+  "optimized": "Convert the letter to a column number and the digit to a row number. A cell's color depends only on whether column + row is even or odd, so compare the two parities.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Same cell twice",
+    "Cells in the same row or column",
+    "Opposite corners A1 and H8 (same color)"
+  ],
+  "dryRun": "A1 -> col 0,row 0 -> sum 0 (even). C3 -> col 2,row 2 -> sum 4 (even). Same parity, so true.",
+  "interview": "Explain why parity works: moving one step sideways or up changes the sum by 1, so the color flips. Offer the lookup grid as a fallback.",
+  "thoughtProcess": [
+    "Restate: two squares on a chessboard, are they the same color?",
+    "Try it by hand: A1 and A2 are neighbors, neighbors always differ in color.",
+    "Notice that moving one square flips the color, so color depends on how many steps you are from A1 in total.",
+    "That count is column number plus row number, so only its odd/even nature matters.",
+    "Turn the letter and digit into numbers (subtract 'A' and '1').",
+    "Edge cases: the same cell given twice, and opposite corners A1/H8."
+  ],
+  "alternatives": [
+    "Build a 2D color grid",
+    "XOR of the low bits of col and row"
+  ],
+  "variations": [
+    "Can a bishop reach a cell?",
+    "Chess knight moves",
+    "Color of a cell on an n x n board"
+  ],
+  "test_cases": [
+    {
+      "input": "A1, C3",
+      "output": "true"
+    },
+    {
+      "input": "A1, H3",
+      "output": "false"
+    },
+    {
+      "input": "A1, A2",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-101"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Cells look like \"A1\" or \"H8\" (column letter A-H, row digit 1-8).\n    // Return true if both cells have the same color on a standard chessboard, else false.\n    public boolean sameColor(String cell1, String cell2) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String a = JIO.str(in.nextLine());\nString b = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().sameColor(a, b)));",
+    "referenceSolution": "class Solution {\n    public boolean sameColor(String cell1, String cell2) {\n        int p1 = (cell1.charAt(0) - 'A') + (cell1.charAt(1) - '1');\n        int p2 = (cell2.charAt(0) - 'A') + (cell2.charAt(1) - '1');\n        return p1 % 2 == p2 % 2; // same parity of column+row means same color\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"A1\"\n\"C3\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"A1\"\n\"H3\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"A1\"\n\"A2\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"H8\"\n\"A1\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"D5\"\n\"E4\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"B1\"\n\"B8\"",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

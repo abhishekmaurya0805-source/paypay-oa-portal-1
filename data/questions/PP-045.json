@@ -1,0 +1,127 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-045",
+  "title": "Largest Rectangle in a Histogram",
+  "aliases": [
+    "Largest rectangle area",
+    "Maximum rectangle in histogram"
+  ],
+  "difficulty": "Hard",
+  "topics": [
+    "Stack",
+    "Arrays"
+  ],
+  "tags": [
+    "monotonic-stack",
+    "histogram",
+    "area"
+  ],
+  "javaFile": "LargestRectangleHistogram.java",
+  "testMethod": "largestRectangleInHistogram",
+  "description": "A histogram has bars of width 1 with the given heights. Find the area of the largest rectangle that fits entirely inside it, using consecutive bars.",
+  "constraints": [
+    "0 <= n <= 10^5",
+    "0 <= height <= 10^4"
+  ],
+  "bruteForce": "For every bar, extend left and right while neighbours are at least as tall, and compute height * width. O(n^2).",
+  "optimized": "Keep a stack of indexes with increasing bar heights. When a shorter bar arrives, pop taller bars: each popped bar's rectangle ends just before the current index and starts after the new stack top. A final zero-height bar flushes what is left.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty histogram (0)",
+    "Single bar",
+    "All bars equal",
+    "Strictly increasing or decreasing",
+    "Zero-height bars"
+  ],
+  "dryRun": "heights=[2,1,5,6,2,3]. At i=4 (height 2): pop 6 (area 6), pop 5 with width 2 (area 10). Best is 10.",
+  "interview": "Explain why each index is pushed and popped once (amortized O(n)). Draw the bars and show the rectangle for a popped bar.",
+  "alternatives": [
+    "Divide and conquer around the minimum",
+    "Precompute nearest smaller bar on left and right",
+    "Segment tree for range minimum"
+  ],
+  "variations": [
+    "Maximal Rectangle in a binary matrix",
+    "Trapping Rain Water",
+    "Next smaller element"
+  ],
+  "test_cases": [
+    {
+      "input": "[2,1,5,6,2,3]",
+      "output": "10"
+    },
+    {
+      "input": "[2,4]",
+      "output": "4"
+    },
+    {
+      "input": "[]",
+      "output": "0"
+    }
+  ],
+  "related": [
+    "PP-047"
+  ],
+  "thoughtProcess": [
+    "Restate: pick consecutive bars; the rectangle's height is the shortest bar chosen. Maximise height times width.",
+    "Brute force: take each bar as the shortest one and stretch as far as possible both ways. That is O(n^2) for long inputs.",
+    "Wasteful: we rescan neighbours for every bar. What we really need is the nearest shorter bar on each side.",
+    "A stack of increasing heights finds that: when a shorter bar shows up, every taller bar on the stack can no longer extend right, so finalise its rectangle.",
+    "Its left edge is just after the bar now below it on the stack, so the width is simple to compute.",
+    "Edge cases: empty array, zero heights, and flushing the stack at the end with a fake height 0."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Bars have width 1 and the given heights. Return the area of the largest rectangle\n    // made of consecutive bars. An empty array gives 0.\n    public int largestRectangleArea(int[] heights) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int[] heights = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().largestRectangleArea(heights)));",
+    "referenceSolution": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        Deque<Integer> stack = new ArrayDeque<>(); // indices with increasing heights\n        int best = 0;\n        for (int i = 0; i <= heights.length; i++) {\n            int h = i == heights.length ? 0 : heights[i];\n            while (!stack.isEmpty() && heights[stack.peek()] >= h) {\n                int height = heights[stack.pop()];\n                int left = stack.isEmpty() ? -1 : stack.peek();\n                best = Math.max(best, height * (i - left - 1));\n            }\n            stack.push(i);\n        }\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[2,1,5,6,2,3]",
+        "expected": "10"
+      },
+      {
+        "input": "[2,4]",
+        "expected": "4"
+      },
+      {
+        "input": "[]",
+        "expected": "0"
+      },
+      {
+        "input": "[5]",
+        "expected": "5"
+      },
+      {
+        "input": "[6,2,5,4,5,1,6]",
+        "expected": "12",
+        "hidden": true
+      },
+      {
+        "input": "[1,1,1,1]",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "input": "[3,3,0,3]",
+        "expected": "6",
+        "hidden": true
+      },
+      {
+        "input": "[5,4,3,2,1]",
+        "expected": "9",
+        "hidden": true
+      }
+    ]
+  }
+}

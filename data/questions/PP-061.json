@@ -1,0 +1,102 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-061",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Add",
+  "aliases": [
+    "add",
+    "Add"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "warm-up",
+    "arithmetic"
+  ],
+  "javaFile": "ArcadeAdd.java",
+  "testMethod": "arcadeAdd",
+  "description": "Write a function that takes two integers and returns their sum.",
+  "thoughtProcess": [
+    "Restate: two numbers in, their total out.",
+    "Try 1 and 2 by hand and get 3.",
+    "Nothing to loop over; the plus operator does the work.",
+    "Think about negatives and zero; they behave the same way."
+  ],
+  "constraints": [
+    "-1000 <= param1, param2 <= 1000"
+  ],
+  "bruteForce": "There is no meaningful brute force; just add.",
+  "optimized": "Return param1 + param2.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Negative numbers",
+    "Zero",
+    "Opposite values summing to 0"
+  ],
+  "dryRun": "add(1,2): 1+2 = 3.",
+  "interview": "A warm-up. Mention overflow only if ranges were large (use long).",
+  "alternatives": [
+    "Bit-wise addition with XOR and carry"
+  ],
+  "variations": [
+    "Add two big numbers given as strings",
+    "Add without using +"
+  ],
+  "test_cases": [
+    {
+      "input": "1, 2",
+      "output": "3"
+    },
+    {
+      "input": "-5, 2",
+      "output": "-3"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return param1 + param2.\n    public int add(int param1, int param2) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int param1 = JIO.integer(in.nextLine());\nint param2 = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().add(param1, param2)));",
+    "referenceSolution": "class Solution {\n    public int add(int param1, int param2) {\n        return param1 + param2;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "1\n2",
+        "expected": "3"
+      },
+      {
+        "input": "-5\n2",
+        "expected": "-3"
+      },
+      {
+        "input": "100\n-1",
+        "expected": "99"
+      },
+      {
+        "input": "7\n8",
+        "expected": "15"
+      },
+      {
+        "input": "1000\n-1000",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "-4\n-6",
+        "expected": "-10",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Is IPv4 Address\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-119",
+  "title": "Arcade Intro: Is IPv4 Address",
+  "aliases": [
+    "Validate IP address",
+    "IPv4 format check"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings",
+    "Parsing"
+  ],
+  "tags": [
+    "validation",
+    "split"
+  ],
+  "javaFile": "ArcadeIsIPv4Address.java",
+  "testMethod": "arcadeIsIPv4Address",
+  "description": "Decide whether a string is a valid IPv4 address: exactly four decimal numbers between 0 and 255 separated by single dots. In this version leading zeros are accepted.",
+  "constraints": [
+    "0 <= length <= 30",
+    "each part has 1 to 3 digits"
+  ],
+  "bruteForce": "A regular expression can do it but is harder to read and debug.",
+  "optimized": "Split on dots keeping empty trailing parts. Require exactly 4 parts. For each part require 1 to 3 characters, all digits, and a numeric value of at most 255.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty string",
+    "Empty part like .1.1.1 or trailing dot",
+    "Non-digit characters",
+    "Value above 255",
+    "Too few or too many parts"
+  ],
+  "dryRun": "172.16.254.1: four parts 172, 16, 254, 1 all valid -> true. 1.23.256.255: 256 > 255 -> false.",
+  "interview": "Clarify leading zero handling. Mention using split with limit -1 so trailing empty parts are kept.",
+  "thoughtProcess": [
+    "Restate: check four numbers 0-255 divided by dots.",
+    "Write the broken cases: too few parts, empty part, letters, number above 255.",
+    "Split by '.', but keep empty trailing pieces so '1.1.1.1.' fails.",
+    "Check there are exactly four parts.",
+    "For each part: length 1-3, every char a digit, value at most 255.",
+    "Return false at the first problem and true if all four pass."
+  ],
+  "alternatives": [
+    "Regex",
+    "Manual character scan with counters"
+  ],
+  "variations": [
+    "Valid IPv6 address",
+    "Restore IP addresses"
+  ],
+  "test_cases": [
+    {
+      "input": "172.16.254.1",
+      "output": "true"
+    },
+    {
+      "input": "1.1.1.1a",
+      "output": "false"
+    },
+    {
+      "input": "1.23.256.255",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if s is exactly four decimal numbers separated by single dots, each 0-255.\n    // Each part has 1 to 3 digits and nothing else; leading zeros are accepted (\"01\" is fine).\n    public boolean isIPv4Address(String s) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().isIPv4Address(s)));",
+    "referenceSolution": "class Solution {\n    public boolean isIPv4Address(String s) {\n        String[] parts = s.split(\"\\\\.\", -1);\n        if (parts.length != 4) return false;\n        for (String p : parts) {\n            if (p.length() < 1 || p.length() > 3) return false;\n            for (char c : p.toCharArray()) {\n                if (c < '0' || c > '9') return false;\n            }\n            if (Integer.parseInt(p) > 255) return false;\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"172.16.254.1\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"1.1.1.1a\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"1.23.256.255\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"0.0.0.0\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"1.1.1\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"01.01.01.01\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"1.1.1.1.\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"255.255.255.255\"",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

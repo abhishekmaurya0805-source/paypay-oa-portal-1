@@ -1,0 +1,115 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-022",
+  "title": "Quicksort",
+  "aliases": [
+    "Quick sort",
+    "Partition sort"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Sorting",
+    "Arrays"
+  ],
+  "tags": [
+    "divide-and-conquer",
+    "in-place"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "QuickSort.java",
+  "testMethod": "quickSortCases",
+  "description": "Sort an array of integers in ascending order using the quicksort algorithm, in place.",
+  "constraints": [
+    "0 <= n <= 10^5"
+  ],
+  "thoughtProcess": [
+    "Restate: order the array without extra arrays if possible.",
+    "Simple method: pick the smallest each time (selection sort), but that is n squared.",
+    "Divide and conquer idea: choose a pivot and split the array into 'smaller' and 'larger' halves.",
+    "After the split the pivot is already in its final position; the two halves are independent smaller problems.",
+    "Recurse on each half; stop when a part has 0 or 1 element.",
+    "Edge cases: sorted input and duplicates show why pivot choice matters."
+  ],
+  "bruteForce": "Selection sort: repeatedly find the smallest remaining element and swap it into place. O(n^2).",
+  "optimized": "Pick a pivot (the last element), partition so smaller values are left of it and bigger ones right, put the pivot in its final spot, then recursively sort both sides. Average O(n log n).",
+  "complexity": {
+    "time": "Average O(n log n), worst O(n^2)",
+    "space": "O(log n) recursion average"
+  },
+  "edgeCases": [
+    "Empty / one element",
+    "Already sorted input (bad pivot with last-element choice)",
+    "Many duplicates",
+    "Negative numbers"
+  ],
+  "dryRun": "[3,1,2]: pivot 2, 1<2 moves left, swap pivot -> [1,2,3]; sort [1] and [3].",
+  "interview": "Discuss pivot choice (random or median of three) to avoid the worst case, and compare with merge sort (stable, O(n log n) always).",
+  "alternatives": [
+    "Merge sort",
+    "Heap sort",
+    "Three-way partition for many duplicates"
+  ],
+  "variations": [
+    "Quickselect (k-th smallest)",
+    "Sort colors (Dutch flag)",
+    "Merge sort"
+  ],
+  "test_cases": [
+    {
+      "input": "[5,2,9,1]",
+      "output": "[1,2,5,9]"
+    },
+    {
+      "input": "[]",
+      "output": "[]"
+    }
+  ],
+  "related": [
+    "PP-021"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Sort nums in ascending order IN PLACE using quicksort. Duplicates and an empty array must work.\n    // Nothing is returned; the tests read the array after your method finishes.\n    public void quickSort(int[] nums) {\n        // TODO: write your solution\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nnew Solution().quickSort(nums);\nJIO.result(JIO.out(nums));",
+    "referenceSolution": "class Solution {\n    public void quickSort(int[] nums) {\n        sort(nums, 0, nums.length - 1);\n    }\n\n    private void sort(int[] a, int lo, int hi) {\n        if (lo >= hi) {\n            return;\n        }\n        int pivot = a[hi];\n        int i = lo;\n        for (int j = lo; j < hi; j++) {\n            if (a[j] < pivot) {\n                int t = a[i];\n                a[i] = a[j];\n                a[j] = t;\n                i++;\n            }\n        }\n        int t = a[i];\n        a[i] = a[hi];\n        a[hi] = t;\n        sort(a, lo, i - 1);\n        sort(a, i + 1, hi);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[5,2,9,1]",
+        "expected": "[1,2,5,9]"
+      },
+      {
+        "input": "[]",
+        "expected": "[]"
+      },
+      {
+        "input": "[3,3,1]",
+        "expected": "[1,3,3]"
+      },
+      {
+        "input": "[-1,5,-3,0]",
+        "expected": "[-3,-1,0,5]"
+      },
+      {
+        "input": "[9,8,7,6,5,4,3,2,1]",
+        "expected": "[1,2,3,4,5,6,7,8,9]",
+        "hidden": true
+      },
+      {
+        "input": "[2,2,2,2]",
+        "expected": "[2,2,2,2]",
+        "hidden": true
+      },
+      {
+        "input": "[7]",
+        "expected": "[7]",
+        "hidden": true
+      }
+    ]
+  }
+}

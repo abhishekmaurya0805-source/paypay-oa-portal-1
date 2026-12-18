@@ -1,0 +1,109 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Delete Digit\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-104",
+  "title": "Arcade Intro: Delete Digit",
+  "aliases": [
+    "Remove one digit to maximize"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Greedy"
+  ],
+  "tags": [
+    "digits",
+    "brute-force-fine"
+  ],
+  "javaFile": "ArcadeDeleteDigit.java",
+  "testMethod": "arcadeDeleteDigit",
+  "description": "Given a positive integer, delete exactly one of its digits so that the remaining number is as large as possible, and return it.",
+  "constraints": [
+    "10 <= n <= 10^6"
+  ],
+  "bruteForce": "Try deleting each digit, convert the rest back to a number, keep the largest. With at most 7 digits this is already fine.",
+  "optimized": "Same try-every-digit loop on the string form of the number; it is simple and fast since the number has few digits. (A greedy shortcut is to delete the first digit that is smaller than its right neighbor.)",
+  "complexity": {
+    "time": "O(d^2) for d digits",
+    "space": "O(d)"
+  },
+  "edgeCases": [
+    "Result with leading zero such as 1001 -> 101",
+    "Two digit numbers",
+    "All digits equal"
+  ],
+  "dryRun": "152: delete 1 -> 52, delete 5 -> 12, delete 2 -> 15. Best is 52.",
+  "interview": "Mention the O(d) greedy: remove the first digit that is smaller than the next one, otherwise the last digit.",
+  "thoughtProcess": [
+    "Restate: remove one digit and make the result as big as possible.",
+    "Hand example: 152 gives 52, 12 or 15; 52 wins.",
+    "Numbers here are short, so trying every deletion is perfectly fine.",
+    "Work with the number as text so removing a digit is just cutting out one character.",
+    "Convert each candidate back to int and keep the max.",
+    "Edge cases: leading zeros disappear (1001 -> 001 = 1), and 10 -> 1."
+  ],
+  "alternatives": [
+    "Greedy first descent",
+    "Monotonic stack"
+  ],
+  "variations": [
+    "Remove K digits",
+    "Maximum swap"
+  ],
+  "test_cases": [
+    {
+      "input": "152",
+      "output": "52"
+    },
+    {
+      "input": "1001",
+      "output": "101"
+    },
+    {
+      "input": "10",
+      "output": "1"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // n is a positive integer. Delete exactly one digit so the remaining number is as\n    // large as possible and return it (e.g. 10 -> 1, 1001 -> 101).\n    public int deleteDigit(int n) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().deleteDigit(n)));",
+    "referenceSolution": "class Solution {\n    public int deleteDigit(int n) {\n        String s = String.valueOf(n);\n        int best = 0;\n        for (int i = 0; i < s.length(); i++) {\n            String rest = s.substring(0, i) + s.substring(i + 1);\n            int value = rest.isEmpty() ? 0 : Integer.parseInt(rest);\n            best = Math.max(best, value);\n        }\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "152",
+        "expected": "52"
+      },
+      {
+        "input": "1001",
+        "expected": "101"
+      },
+      {
+        "input": "10",
+        "expected": "1"
+      },
+      {
+        "input": "222219",
+        "expected": "22229"
+      },
+      {
+        "input": "100",
+        "expected": "10",
+        "hidden": true
+      },
+      {
+        "input": "9",
+        "expected": "0",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Longest Word' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-145",
+  "title": "Arcade Intro: Longest Word",
+  "aliases": [
+    "Longest alphabetic word"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Parsing"
+  ],
+  "tags": [
+    "tokenizing",
+    "scan"
+  ],
+  "javaFile": "ArcadeLongestWord.java",
+  "testMethod": "arcadeLongestWord",
+  "description": "A word is a maximal run of English letters. Everything else (spaces, digits, punctuation) separates words. Return the longest word in the text; if several words tie, return the first one.",
+  "constraints": [
+    "1 <= length <= 10^5"
+  ],
+  "bruteForce": "Replace all non-letters with spaces, split, then scan the pieces; fine but allocates extra arrays.",
+  "optimized": "Scan once. Skip non-letters. When a letter starts a word, advance to its end, compare its length with the best so far using a strict greater-than so earlier words win ties, then continue after the word.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Ties (first wins)",
+    "Digits inside a word split it",
+    "Text with no letters",
+    "Punctuation attached to words"
+  ],
+  "dryRun": "'Ready, set, go!': words Ready(5), set(3), go(2). Best stays 'Ready'.",
+  "interview": "Clarify whether hyphens or apostrophes belong to words. Here only letters do. Using > not >= is the tie-break.",
+  "alternatives": [
+    "split(\"[^a-zA-Z]+\") and a max loop",
+    "Regex Matcher over [a-zA-Z]+"
+  ],
+  "variations": [
+    "Longest word with at least one vowel",
+    "Count words",
+    "Most frequent word"
+  ],
+  "thoughtProcess": [
+    "Restate: cut the text into runs of letters and report the longest run, earliest on ties.",
+    "Try 'Ready, set, go!': the commas and spaces are just separators.",
+    "Notice the two-phase pattern: skip separators, then eat one whole word.",
+    "Keep the best word seen so far; replace it only if the new word is strictly longer.",
+    "Strict comparison is what makes the first word win a tie.",
+    "Test a text with no letters and a word broken by a digit."
+  ],
+  "test_cases": [
+    {
+      "input": "\"Ready, set, go!\"",
+      "output": "\"Ready\""
+    },
+    {
+      "input": "\"abc de fgh\"",
+      "output": "\"abc\""
+    }
+  ],
+  "related": [
+    "PP-144"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // A word is a maximal run of English letters (a-z, A-Z); anything else separates words.\n    // Return the longest word; if several tie, return the first one. If there are no words, return \"\".\n    String longestWord(String text) {\n        // TODO\n        return null;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().longestWord(s)));",
+    "referenceSolution": "class Solution {\n    String longestWord(String text) {\n        String best = \"\";\n        int i = 0;\n        while (i < text.length()) {\n            if (Character.isLetter(text.charAt(i))) {\n                int j = i;\n                while (j < text.length() && Character.isLetter(text.charAt(j))) j++;\n                if (j - i > best.length()) best = text.substring(i, j);\n                i = j;\n            } else {\n                i++;\n            }\n        }\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"Ready, set, go!\"",
+        "expected": "\"Ready\""
+      },
+      {
+        "input": "\"abc de fgh\"",
+        "expected": "\"abc\""
+      },
+      {
+        "input": "\"ab12cd3456efg\"",
+        "expected": "\"efg\""
+      },
+      {
+        "input": "\"a-b\"",
+        "expected": "\"a\""
+      },
+      {
+        "input": "\"123 !!\"",
+        "expected": "\"\"",
+        "hidden": true
+      },
+      {
+        "input": "\"Hi there, wonderful-world\"",
+        "expected": "\"wonderful\"",
+        "hidden": true
+      }
+    ]
+  }
+}

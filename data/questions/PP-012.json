@@ -1,0 +1,108 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-012",
+  "title": "Reverse a String",
+  "aliases": [
+    "String reversal",
+    "Reverse characters"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "two-pointers",
+    "warm-up"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "ReverseString.java",
+  "testMethod": "reverseStringCases",
+  "description": "Given a string, return a new string with its characters in the opposite order.",
+  "constraints": [
+    "0 <= length <= 10^5",
+    "Characters are ordinary Java chars"
+  ],
+  "thoughtProcess": [
+    "Restate it: output the same characters read from right to left.",
+    "The obvious first idea is to walk the string and glue each character onto the front of a result. It works.",
+    "But every glue step copies everything built so far, so the work grows like n squared.",
+    "Notice the first and last characters just need to trade places, then the second and second-last, and so on.",
+    "So keep two pointers at the ends, swap, and walk them toward the middle. Each character is touched once.",
+    "Check edge cases: empty string, one character, and an odd length where the pointers meet on the middle letter."
+  ],
+  "bruteForce": "Build the answer by putting each next character in front of the result. Each prepend copies the whole string, so it is O(n^2).",
+  "optimized": "Copy the characters to an array and use two pointers, one at each end, swapping and moving inward until they meet. O(n) time.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty string",
+    "Single character",
+    "Palindrome (result equals input)"
+  ],
+  "dryRun": "s=\"abc\". left=0,right=2: swap a and c -> cba. left=1,right=1: stop. Result \"cba\".",
+  "interview": "Mention strings are immutable in Java so you need a char[] or StringBuilder. Ask whether Unicode surrogate pairs matter; StringBuilder.reverse handles them.",
+  "alternatives": [
+    "new StringBuilder(s).reverse().toString()",
+    "Recursion: reverse(s.substring(1)) + s.charAt(0) (O(n^2) and deep)"
+  ],
+  "variations": [
+    "Reverse words in a sentence",
+    "Reverse only letters",
+    "Check palindrome"
+  ],
+  "test_cases": [
+    {
+      "input": "\"hello\"",
+      "output": "\"olleh\""
+    },
+    {
+      "input": "\"\"",
+      "output": "\"\""
+    }
+  ],
+  "related": [
+    "PP-013"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the characters of s in reverse order.\n    public String reverseString(String s) {\n        // TODO: write your solution\n        return s;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().reverseString(s)));",
+    "referenceSolution": "class Solution {\n    public String reverseString(String s) {\n        char[] chars = s.toCharArray();\n        int left = 0;\n        int right = chars.length - 1;\n        while (left < right) { // swap from both ends toward the middle\n            char tmp = chars[left];\n            chars[left] = chars[right];\n            chars[right] = tmp;\n            left++;\n            right--;\n        }\n        return new String(chars);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"hello\"",
+        "expected": "\"olleh\""
+      },
+      {
+        "input": "\"a\"",
+        "expected": "\"a\""
+      },
+      {
+        "input": "\"\"",
+        "expected": "\"\""
+      },
+      {
+        "input": "\"Hannah\"",
+        "expected": "\"hannaH\""
+      },
+      {
+        "input": "\"ab cd\"",
+        "expected": "\"dc ba\"",
+        "hidden": true
+      },
+      {
+        "input": "\"12345\"",
+        "expected": "\"54321\"",
+        "hidden": true
+      }
+    ]
+  }
+}

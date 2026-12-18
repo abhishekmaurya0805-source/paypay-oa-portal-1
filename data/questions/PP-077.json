@@ -1,0 +1,113 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-077",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Build Palindrome",
+  "aliases": [
+    "buildPalindrome",
+    "Build Palindrome"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "palindrome",
+    "append"
+  ],
+  "javaFile": "ArcadeBuildPalindrome.java",
+  "testMethod": "arcadeBuildPalindrome",
+  "description": "Given a string, append the fewest characters to its end so the whole string becomes a palindrome, and return that palindrome.",
+  "thoughtProcess": [
+    "Restate: add as few letters at the end as possible to make a palindrome.",
+    "Try \"abcdc\": the tail \"cdc\" is already symmetric.",
+    "Pattern: find the longest palindromic ending; only the part before it needs mirroring.",
+    "Scan start positions from the left and test each suffix for being a palindrome.",
+    "Append the reversed prefix. Edge: a string that is already a palindrome adds nothing."
+  ],
+  "constraints": [
+    "3 <= length <= 10^3",
+    "lowercase letters"
+  ],
+  "bruteForce": "Try appending prefixes of the reversed string until the result is a palindrome; checking each is O(n).",
+  "optimized": "Find the smallest start index whose suffix is a palindrome. Append the reverse of the prefix before it.",
+  "complexity": {
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Already a palindrome",
+    "No palindromic suffix longer than one character",
+    "Single character"
+  ],
+  "dryRun": "\"abcdc\": suffix at 2 is \"cdc\", prefix is \"ab\", append \"ba\" to get \"abcdcba\".",
+  "interview": "Mention KMP/Z-function on s + '#' + reverse(s) gives O(n).",
+  "alternatives": [
+    "KMP failure function",
+    "Rolling hash"
+  ],
+  "variations": [
+    "Shortest palindrome by prepending",
+    "Longest palindromic substring",
+    "Min insertions for palindrome"
+  ],
+  "test_cases": [
+    {
+      "input": "\"abcdc\"",
+      "output": "\"abcdcba\""
+    },
+    {
+      "input": "\"abc\"",
+      "output": "\"abcba\""
+    }
+  ],
+  "related": [
+    "PP-079"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Append the fewest characters to the END of st so the whole string is a palindrome, and return it.\n    // (If st is already a palindrome, return it unchanged.)\n    public String buildPalindrome(String st) {\n        // TODO: write your solution\n        return st;\n    }\n}\n",
+    "harness": "String st = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().buildPalindrome(st)));",
+    "referenceSolution": "class Solution {\n    public String buildPalindrome(String st) {\n        for (int i = 0; i < st.length(); i++) {\n            String suffix = st.substring(i);\n            if (new StringBuilder(suffix).reverse().toString().equals(suffix)) {\n                return st + new StringBuilder(st.substring(0, i)).reverse().toString();\n            }\n        }\n        return st;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"abcdc\"",
+        "expected": "\"abcdcba\""
+      },
+      {
+        "input": "\"abc\"",
+        "expected": "\"abcba\""
+      },
+      {
+        "input": "\"ab\"",
+        "expected": "\"aba\""
+      },
+      {
+        "input": "\"abaa\"",
+        "expected": "\"abaaba\""
+      },
+      {
+        "input": "\"a\"",
+        "expected": "\"a\"",
+        "hidden": true
+      },
+      {
+        "input": "\"zazip\"",
+        "expected": "\"zazipizaz\"",
+        "hidden": true
+      },
+      {
+        "input": "\"aaa\"",
+        "expected": "\"aaa\"",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-036",
+  "title": "Minimum Spanning Tree (Kruskal)",
+  "aliases": [
+    "MST",
+    "Connect all nodes with minimum total cost",
+    "Kruskal's algorithm"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Graphs",
+    "Greedy",
+    "Sorting"
+  ],
+  "tags": [
+    "kruskal",
+    "union-find",
+    "mst"
+  ],
+  "javaFile": "KruskalMst.java",
+  "testMethod": "kruskalMinimumSpanningTree",
+  "description": "Given n nodes and a list of undirected weighted edges {a, b, weight}, choose edges so every node is connected and the total weight is as small as possible. Return that total, or -1 if the graph cannot be fully connected.",
+  "constraints": [
+    "1 <= n <= 10^5",
+    "edges up to 2*10^5",
+    "0 <= weight <= 10^9"
+  ],
+  "bruteForce": "Try every subset of n-1 edges and keep the cheapest one that connects everything. Exponential time.",
+  "optimized": "Sort edges by weight. Walk through them cheapest first; keep an edge only if its endpoints are in different groups (checked with union-find), then merge the groups. Stop after n-1 edges. If fewer were kept, the graph is disconnected.",
+  "complexity": {
+    "time": "O(E log E)",
+    "space": "O(V)"
+  },
+  "edgeCases": [
+    "Disconnected graph returns -1",
+    "Single node returns 0",
+    "Parallel edges between same pair",
+    "Self-loops are skipped automatically",
+    "Equal weights (any valid MST has same total)"
+  ],
+  "dryRun": "n=4 edges (0,1,1),(1,2,2),(0,2,3),(2,3,4),(1,3,7). Sorted: 1,2,3,4,7. Take 0-1 (1), 1-2 (2), skip 0-2 (cycle), take 2-3 (4). Total 7 with 3 edges.",
+  "interview": "Explain that union-find answers 'are these two already connected?' in near constant time, which is what detects cycles. Compare with Prim's algorithm (grows from one node using a heap).",
+  "alternatives": [
+    "Prim's algorithm with a priority queue",
+    "Boruvka's algorithm"
+  ],
+  "variations": [
+    "Return the chosen edges",
+    "Second-best MST",
+    "Minimum cost to connect cities",
+    "Maximum spanning tree"
+  ],
+  "test_cases": [
+    {
+      "input": "n=4, edges=[[0,1,1],[1,2,2],[0,2,3],[2,3,4],[1,3,7]]",
+      "output": "7"
+    },
+    {
+      "input": "n=4, edges=[[0,1,1],[2,3,1]]",
+      "output": "-1"
+    }
+  ],
+  "related": [
+    "PP-035"
+  ],
+  "thoughtProcess": [
+    "Restate: connect every node using the cheapest set of edges, with no wasted extra edges.",
+    "Brute force: try all subsets of edges. There are far too many.",
+    "Think greedy: surely the cheapest edge is worth taking? Yes, unless it creates a loop.",
+    "So sort by cost and take edges one by one, skipping any that would form a cycle.",
+    "How do we cheaply know if an edge forms a cycle? Track groups of connected nodes with union-find: same group means a cycle.",
+    "Finish when we have n-1 edges. If we run out of edges first, the graph is disconnected, so return -1."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Undirected weighted graph with nodes 0..n-1 and edges {a, b, weight}.\n    // Return the total weight of a minimum spanning tree, or -1 if the graph cannot be fully connected.\n    // A single node (n == 1) needs no edges, so the answer is 0.\n    public int minimumSpanningTree(int n, int[][] edges) {\n        // TODO: write your solution\n        return -2;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nint[][] edges = JIO.grid(in.nextLine());\nJIO.result(JIO.out(new Solution().minimumSpanningTree(n, edges)));",
+    "referenceSolution": "class Solution {\n    private int[] parent;\n\n    private int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n\n    public int minimumSpanningTree(int n, int[][] edges) {\n        parent = new int[n];\n        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }\n        int[][] sorted = edges.clone();\n        Arrays.sort(sorted, (x, y) -> Integer.compare(x[2], y[2]));\n        int total = 0;\n        int used = 0;\n        for (int[] e : sorted) {\n            int a = find(e[0]);\n            int b = find(e[1]);\n            if (a != b) {\n                parent[a] = b;\n                total += e[2];\n                used++;\n            }\n        }\n        return used == n - 1 ? total : -1;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "4\n[[0,1,1],[1,2,2],[0,2,3],[2,3,4],[1,3,7]]",
+        "expected": "7"
+      },
+      {
+        "input": "4\n[[0,1,1],[2,3,1]]",
+        "expected": "-1"
+      },
+      {
+        "input": "1\n[]",
+        "expected": "0"
+      },
+      {
+        "input": "3\n[[0,1,5],[1,2,5],[0,2,5]]",
+        "expected": "10"
+      },
+      {
+        "input": "2\n[]",
+        "expected": "-1",
+        "hidden": true
+      },
+      {
+        "input": "5\n[[0,1,2],[0,3,6],[1,2,3],[1,3,8],[1,4,5],[2,4,7],[3,4,9]]",
+        "expected": "16",
+        "hidden": true
+      }
+    ]
+  }
+}

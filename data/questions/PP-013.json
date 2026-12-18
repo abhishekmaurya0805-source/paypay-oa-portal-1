@@ -1,0 +1,116 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-013",
+  "title": "Check Anagrams",
+  "aliases": [
+    "Valid anagram",
+    "Same letters different order"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "HashMap",
+    "Sorting"
+  ],
+  "tags": [
+    "counting",
+    "frequency"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "CheckAnagrams.java",
+  "testMethod": "checkAnagramsCases",
+  "description": "Decide whether two strings contain exactly the same characters with the same counts, in any order.",
+  "constraints": [
+    "0 <= length <= 10^5",
+    "Case sensitive; any char"
+  ],
+  "thoughtProcess": [
+    "Restate: two strings are anagrams if one can be rearranged into the other.",
+    "Rearranging means order does not matter, only how many of each letter there are.",
+    "Easy answer: sort both and compare. It is fine, but sorting does more work than we need.",
+    "What we really need is a tally of letters. Count up for the first string, count down for the second.",
+    "If all tallies come back to zero, the two strings had identical letter counts.",
+    "Check the quick wins: different lengths mean false immediately; empty strings are anagrams of each other."
+  ],
+  "bruteForce": "Sort both strings and compare them. Correct but costs O(n log n).",
+  "optimized": "If lengths differ return false. Otherwise one pass: add 1 for each char of the first string and subtract 1 for the matching position char of the second. If every counter ends at 0 they are anagrams. O(n).",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1) (fixed-size counter array)"
+  },
+  "edgeCases": [
+    "Different lengths",
+    "Both empty",
+    "Same letters but different counts (aab vs abb)",
+    "Repeated letters"
+  ],
+  "dryRun": "a=\"listen\", b=\"silent\". Every letter is added once and removed once, so all counts end at 0 -> true.",
+  "interview": "Clarify case sensitivity and alphabet. For Unicode, use a HashMap instead of a fixed array.",
+  "alternatives": [
+    "Sort and compare: O(n log n)",
+    "HashMap<Character,Integer> for large alphabets"
+  ],
+  "variations": [
+    "Group anagrams",
+    "Find all anagrams in a string (sliding window)",
+    "Anagram with spaces and case ignored"
+  ],
+  "test_cases": [
+    {
+      "input": "\"listen\", \"silent\"",
+      "output": "true"
+    },
+    {
+      "input": "\"aab\", \"abb\"",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-012"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if a and b contain exactly the same characters with the same counts, in any order.\n    // Case sensitive; spaces count as characters. Two empty strings are anagrams.\n    public boolean isAnagram(String a, String b) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String a = JIO.str(in.nextLine());\nString b = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().isAnagram(a, b)));",
+    "referenceSolution": "class Solution {\n    public boolean isAnagram(String a, String b) {\n        if (a.length() != b.length()) return false;\n        Map<Character, Integer> counts = new HashMap<>();\n        for (char c : a.toCharArray()) counts.merge(c, 1, Integer::sum);\n        for (char c : b.toCharArray()) {\n            Integer n = counts.get(c);\n            if (n == null || n == 0) return false;\n            counts.put(c, n - 1);\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"listen\"\n\"silent\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"aab\"\n\"abb\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"abc\"\n\"abcd\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"rat\"\n\"car\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"\"\n\"\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"Listen\"\n\"silent\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"a b\"\n\"b a\"",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

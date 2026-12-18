@@ -1,0 +1,108 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-070",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Array Change",
+  "aliases": [
+    "arrayChange",
+    "Array Change"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Greedy"
+  ],
+  "tags": [
+    "strictly-increasing",
+    "greedy"
+  ],
+  "javaFile": "ArcadeArrayChange.java",
+  "testMethod": "arcadeArrayChange",
+  "description": "You may add 1 to any element any number of times. Find the minimum number of such moves to make the array strictly increasing.",
+  "thoughtProcess": [
+    "Restate: you can only push numbers up; make each one beat the one before.",
+    "Do [1,1,1]: the second needs 2, the third needs 3.",
+    "Pattern: each element only needs to be previous + 1 at minimum.",
+    "Loop once, remembering the previous fixed value, and count the push amounts.",
+    "Edges: elements already large enough cost nothing; a single element needs 0."
+  ],
+  "constraints": [
+    "3 <= n <= 10^5",
+    "-10^5 <= a[i] <= 10^5"
+  ],
+  "bruteForce": "Hard to brute force directly; simulate repeating +1 until sorted, which is slow.",
+  "optimized": "Walk left to right keeping the previous (already fixed) value. If current <= previous, raise current to previous+1 and add the difference to the move count.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Already increasing",
+    "All equal",
+    "Large negative then large positive",
+    "Single element"
+  ],
+  "dryRun": "[1,1,1]: second must be 2 (+1), third must be 3 (+2). Total 3.",
+  "interview": "Argue greedy: raising by the minimum keeps later requirements as small as possible.",
+  "alternatives": [
+    "Same logic modifying the array in place"
+  ],
+  "variations": [
+    "Make non-decreasing with +1/-1",
+    "Minimum cost to make array strictly increasing"
+  ],
+  "test_cases": [
+    {
+      "input": "[1,1,1]",
+      "output": "3"
+    },
+    {
+      "input": "[-1000,0,-2,0]",
+      "output": "5"
+    }
+  ],
+  "related": [
+    "PP-065"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // One move adds 1 to any element. Return the minimum number of moves that makes inputArray strictly increasing.\n    public int arrayChange(int[] inputArray) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int[] inputArray = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().arrayChange(inputArray)));",
+    "referenceSolution": "class Solution {\n    public int arrayChange(int[] inputArray) {\n        int moves = 0;\n        for (int i = 1; i < inputArray.length; i++) {\n            if (inputArray[i] <= inputArray[i - 1]) {\n                int need = inputArray[i - 1] + 1 - inputArray[i];\n                moves += need;\n                inputArray[i] += need;\n            }\n        }\n        return moves;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,1,1]",
+        "expected": "3"
+      },
+      {
+        "input": "[-1000,0,-2,0]",
+        "expected": "5"
+      },
+      {
+        "input": "[2,1,10,1]",
+        "expected": "12"
+      },
+      {
+        "input": "[2,3,3,5,5,5,4,12,12,10,15]",
+        "expected": "13"
+      },
+      {
+        "input": "[5]",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "[1,2,3]",
+        "expected": "0",
+        "hidden": true
+      }
+    ]
+  }
+}

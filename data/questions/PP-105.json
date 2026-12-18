@@ -1,0 +1,110 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Deposit Profit\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-105",
+  "title": "Arcade Intro: Deposit Profit",
+  "aliases": [
+    "Years to reach target",
+    "Compound interest years"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math",
+    "Simulation"
+  ],
+  "tags": [
+    "compound-interest",
+    "loop"
+  ],
+  "javaFile": "ArcadeDepositProfit.java",
+  "testMethod": "arcadeDepositProfit",
+  "description": "You put an amount in a bank that adds a fixed percent of the current balance each year. Return the number of full years needed for the balance to reach at least a given threshold.",
+  "constraints": [
+    "1 <= deposit <= 100",
+    "1 <= rate <= 100",
+    "deposit <= threshold <= 200"
+  ],
+  "bruteForce": "Simulate year by year; the formula with logarithms is possible but fragile with rounding.",
+  "optimized": "Keep a balance as a double. While it is below the threshold, add balance * rate / 100 and count a year.",
+  "complexity": {
+    "time": "O(years)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "deposit already equals threshold -> 0 years",
+    "Exact hit like 100 at 50% -> 150",
+    "Floating point precision"
+  ],
+  "dryRun": "deposit=100, rate=20, threshold=170: 120, 144, 172.8 -> 3 years.",
+  "interview": "Discuss floating point; the problem is safe with doubles and could use long cents or BigDecimal if needed.",
+  "thoughtProcess": [
+    "Restate: each year the money grows by a percent; how many years until it hits the goal?",
+    "Do it by hand: 100 -> 120 -> 144 -> 172.8 with 20%.",
+    "The balance only increases, so a simple loop will always finish.",
+    "Use a double balance because interest is fractional.",
+    "Loop while balance < threshold, adding interest and counting years.",
+    "Edge case: already at the goal means zero years."
+  ],
+  "alternatives": [
+    "Math.log based formula",
+    "BigDecimal for exact money"
+  ],
+  "variations": [
+    "Compound interest",
+    "Growing plant"
+  ],
+  "test_cases": [
+    {
+      "input": "100, 20, 170",
+      "output": "3"
+    },
+    {
+      "input": "100, 1, 110",
+      "output": "10"
+    }
+  ],
+  "related": [
+    "PP-116"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Each year the balance grows by rate percent of the current balance (compounded).\n    // Return the number of full years needed for the balance to reach at least threshold.\n    // Use double arithmetic.\n    public int depositProfit(int deposit, int rate, int threshold) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "int deposit = JIO.integer(in.nextLine());\nint rate = JIO.integer(in.nextLine());\nint threshold = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().depositProfit(deposit, rate, threshold)));",
+    "referenceSolution": "class Solution {\n    public int depositProfit(int deposit, int rate, int threshold) {\n        double balance = deposit;\n        int years = 0;\n        while (balance < threshold) {\n            balance += balance * rate / 100.0;\n            years++;\n        }\n        return years;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "100\n20\n170",
+        "expected": "3"
+      },
+      {
+        "input": "100\n1\n110",
+        "expected": "10"
+      },
+      {
+        "input": "20\n20\n25",
+        "expected": "2"
+      },
+      {
+        "input": "1\n100\n8",
+        "expected": "3"
+      },
+      {
+        "input": "100\n100\n101",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "50\n50\n51",
+        "expected": "1",
+        "hidden": true
+      }
+    ]
+  }
+}

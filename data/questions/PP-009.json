@@ -1,0 +1,98 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "No public candidate report was found for this problem (see research/references). It is a common OA-style problem matching the requested topic areas and is NOT confirmed as a PayPay question.",
+  "id": "PP-009",
+  "title": "Binary Tree Level Order Traversal",
+  "aliases": [
+    "BFS on a tree",
+    "Print tree by levels"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Trees",
+    "BFS",
+    "Queue"
+  ],
+  "tags": [
+    "level-order"
+  ],
+  "javaFile": "LevelOrder.java",
+  "testMethod": "levelOrder",
+  "description": "Return the node values of a binary tree grouped level by level, from left to right.",
+  "constraints": [
+    "0 <= nodes <= 2000"
+  ],
+  "bruteForce": "Compute the height, then for each level run a DFS collecting that level: O(n * h).",
+  "optimized": "BFS with a queue. At each iteration process exactly queue.size() nodes to form one level.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(width)"
+  },
+  "edgeCases": [
+    "Null root returns empty list",
+    "Skewed tree",
+    "Single node"
+  ],
+  "dryRun": "Tree 3 / (9, 20 / (15, 7)): levels [3], [9,20], [15,7].",
+  "interview": "Show the DFS-with-depth variant. Follow-ups: zigzag order, right side view, average of levels.",
+  "alternatives": [
+    "DFS passing depth into result list"
+  ],
+  "variations": [
+    "Zigzag level order",
+    "Right side view",
+    "Minimum depth"
+  ],
+  "test_cases": [
+    {
+      "input": "[3,9,20,null,null,15,7]",
+      "output": "[[3],[9,20],[15,7]]"
+    }
+  ],
+  "related": [
+    "PP-004",
+    "PP-003"
+  ],
+  "runner": {
+    "starterCode": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n    TreeNode(int val) { this.val = val; }\n}\n\nclass Solution {\n    // Return the node values grouped by level, top to bottom, each level left to right.\n    // An empty tree (root == null) gives an empty list.\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        // TODO: write your solution\n        return new ArrayList<>();\n    }\n}\n",
+    "harness": "// Input is the tree in level order with \"null\" for missing children, e.g. [3,9,20,null,null,15,7]\nString[] vals = JIO.strs(in.nextLine());\nTreeNode root = null;\nif (vals.length > 0 && !vals[0].equals(\"null\")) {\n    root = new TreeNode(Integer.parseInt(vals[0]));\n    Queue<TreeNode> pending = new ArrayDeque<>();\n    pending.add(root);\n    int i = 1;\n    while (!pending.isEmpty() && i < vals.length) {\n        TreeNode node = pending.poll();\n        if (i < vals.length && !vals[i].equals(\"null\")) {\n            node.left = new TreeNode(Integer.parseInt(vals[i]));\n            pending.add(node.left);\n        }\n        i++;\n        if (i < vals.length && !vals[i].equals(\"null\")) {\n            node.right = new TreeNode(Integer.parseInt(vals[i]));\n            pending.add(node.right);\n        }\n        i++;\n    }\n}\nJIO.result(JIO.outAny(new Solution().levelOrder(root)));",
+    "referenceSolution": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n    TreeNode(int val) { this.val = val; }\n}\n\nclass Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        List<List<Integer>> levels = new ArrayList<>();\n        if (root == null) return levels;\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        queue.add(root);\n        while (!queue.isEmpty()) {\n            int size = queue.size(); // nodes on this level\n            List<Integer> level = new ArrayList<>();\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                level.add(node.val);\n                if (node.left != null) queue.add(node.left);\n                if (node.right != null) queue.add(node.right);\n            }\n            levels.add(level);\n        }\n        return levels;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[3,9,20,null,null,15,7]",
+        "expected": "[[3],[9,20],[15,7]]"
+      },
+      {
+        "input": "[1]",
+        "expected": "[[1]]"
+      },
+      {
+        "input": "[1,2,3,4,5,6,7]",
+        "expected": "[[1],[2,3],[4,5,6,7]]"
+      },
+      {
+        "input": "[1,null,2,null,3]",
+        "expected": "[[1],[2],[3]]"
+      },
+      {
+        "input": "[]",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "input": "[1,2,null,3]",
+        "expected": "[[1],[2],[3]]",
+        "hidden": true
+      },
+      {
+        "input": "[5,4,8,11,null,13,4]",
+        "expected": "[[5],[4,8],[11,13,4]]",
+        "hidden": true
+      }
+    ]
+  }
+}

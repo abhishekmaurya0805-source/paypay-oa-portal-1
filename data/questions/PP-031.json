@@ -1,0 +1,109 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-031",
+  "title": "Sliding Triplet Sum",
+  "aliases": [
+    "Neighbour sum",
+    "Window of three sums"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays"
+  ],
+  "tags": [
+    "sliding-window",
+    "bounds"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "SlidingTripletSum.java",
+  "testMethod": "slidingTripletSumCases",
+  "description": "For each position in an integer array, output the sum of that element and its immediate left and right neighbours. Neighbours that do not exist count as 0.",
+  "constraints": [
+    "0 <= n <= 10^5"
+  ],
+  "thoughtProcess": [
+    "Restate: every output is a 3-element sum, but at the borders there is no neighbour.",
+    "Treat a missing neighbour as 0 so the rule stays uniform.",
+    "You could loop over offsets with bounds checks; it works.",
+    "Simpler: read the left neighbour if i>0 else 0, read the right if i<n-1 else 0, add them to the middle.",
+    "One pass over the array is enough.",
+    "Test empty, single element and two elements."
+  ],
+  "bruteForce": "For each index loop over offsets -1, 0, +1 and check bounds. Fine, just verbose; still O(n).",
+  "optimized": "Single pass: result[i] = (i>0 ? a[i-1] : 0) + a[i] + (i<n-1 ? a[i+1] : 0). O(n).",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty array",
+    "Single element",
+    "Two elements",
+    "Negative numbers",
+    "Overflow for large values (use long if needed)"
+  ],
+  "dryRun": "[1,2,4,3] -> [1+2, 1+2+4, 2+4+3, 4+3] = [3,7,9,7].",
+  "interview": "This is a window of fixed size 3 centred on each element; mention generalising to window k with a running sum.",
+  "alternatives": [
+    "Prefix sums",
+    "Padding the array with zeros"
+  ],
+  "variations": [
+    "Moving average",
+    "Sliding window maximum",
+    "Range sum queries"
+  ],
+  "test_cases": [
+    {
+      "input": "[1,2,4,3]",
+      "output": "[3,7,9,7]"
+    },
+    {
+      "input": "[5]",
+      "output": "[5]"
+    }
+  ],
+  "related": [
+    "PP-001"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // For each index i return nums[i-1] + nums[i] + nums[i+1].\n    // A neighbour that does not exist counts as 0. Empty input gives an empty array.\n    public int[] tripletSums(int[] nums) {\n        // TODO: write your solution\n        return new int[0];\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().tripletSums(nums)));",
+    "referenceSolution": "class Solution {\n    public int[] tripletSums(int[] nums) {\n        int[] result = new int[nums.length];\n        for (int i = 0; i < nums.length; i++) {\n            int left = i > 0 ? nums[i - 1] : 0;\n            int right = i + 1 < nums.length ? nums[i + 1] : 0;\n            result[i] = left + nums[i] + right;\n        }\n        return result;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,2,4,3]",
+        "expected": "[3,7,9,7]"
+      },
+      {
+        "input": "[5]",
+        "expected": "[5]"
+      },
+      {
+        "input": "[]",
+        "expected": "[]"
+      },
+      {
+        "input": "[1,1,1]",
+        "expected": "[2,3,2]"
+      },
+      {
+        "input": "[-1,0,1,2]",
+        "expected": "[-1,0,3,3]",
+        "hidden": true
+      },
+      {
+        "input": "[10,20]",
+        "expected": "[30,30]",
+        "hidden": true
+      }
+    ]
+  }
+}

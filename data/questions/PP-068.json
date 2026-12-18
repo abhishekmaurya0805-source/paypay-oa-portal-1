@@ -1,0 +1,107 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-068",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Are Equally Strong",
+  "aliases": [
+    "areEquallyStrong",
+    "Are Equally Strong"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "comparison",
+    "min-max"
+  ],
+  "javaFile": "ArcadeAreEquallyStrong.java",
+  "testMethod": "arcadeAreEquallyStrong",
+  "description": "You and a friend each have a left and a right arm with a lifting strength. You are equally strong if the strongest arm matches and the weakest arm matches. Return whether you are equally strong.",
+  "thoughtProcess": [
+    "Restate: the pairs match if you may swap which hand is which.",
+    "Try (10,15) against (15,10): same numbers, different hands.",
+    "So compare the bigger with the bigger, and the smaller with the smaller.",
+    "Edge: both arms equal; one arm differs."
+  ],
+  "constraints": [
+    "0 <= every strength <= 20"
+  ],
+  "bruteForce": "Compare both orders: (yL==fL and yR==fR) or (yL==fR and yR==fL).",
+  "optimized": "Compare max with max and min with min.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Arms swapped",
+    "Equal arms",
+    "One arm differs"
+  ],
+  "dryRun": "(10,15) vs (15,10): max 15=15, min 10=10, true. (15,10) vs (15,9): mins differ, false.",
+  "interview": "Show the two-way comparison alternative; both are fine.",
+  "alternatives": [
+    "Sort each pair"
+  ],
+  "variations": [
+    "Compare two arrays ignoring order",
+    "Are two multisets equal"
+  ],
+  "test_cases": [
+    {
+      "input": "10, 15, 15, 10",
+      "output": "true"
+    },
+    {
+      "input": "15, 10, 15, 9",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // You are equally strong if your strongest arm equals your friend's strongest arm\n    // and your weakest arm equals your friend's weakest arm (arms may be swapped).\n    public boolean areEquallyStrong(int yourLeft, int yourRight, int friendsLeft, int friendsRight) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "int yourLeft = JIO.integer(in.nextLine());\nint yourRight = JIO.integer(in.nextLine());\nint friendsLeft = JIO.integer(in.nextLine());\nint friendsRight = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().areEquallyStrong(yourLeft, yourRight, friendsLeft, friendsRight)));",
+    "referenceSolution": "class Solution {\n    public boolean areEquallyStrong(int yourLeft, int yourRight, int friendsLeft, int friendsRight) {\n        return Math.max(yourLeft, yourRight) == Math.max(friendsLeft, friendsRight) && Math.min(yourLeft, yourRight) == Math.min(friendsLeft, friendsRight);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "10\n15\n15\n10",
+        "expected": "true"
+      },
+      {
+        "input": "15\n10\n15\n9",
+        "expected": "false"
+      },
+      {
+        "input": "15\n10\n15\n10",
+        "expected": "true"
+      },
+      {
+        "input": "10\n5\n5\n10",
+        "expected": "true"
+      },
+      {
+        "input": "10\n15\n5\n20",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "0\n0\n0\n0",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "10\n5\n11\n4",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-064",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: All Longest Strings",
+  "aliases": [
+    "allLongestStrings",
+    "All Longest Strings"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Strings"
+  ],
+  "tags": [
+    "filter",
+    "two-pass"
+  ],
+  "javaFile": "ArcadeAllLongestStrings.java",
+  "testMethod": "arcadeAllLongestStrings",
+  "description": "Given an array of strings, return all strings that have the maximum length, in their original order.",
+  "thoughtProcess": [
+    "Restate: keep only the strings that tie for the longest.",
+    "Look at the example and spot the longest length is 3.",
+    "You need that number first, so do one loop to find it.",
+    "Then a second loop keeps the strings of that length, in order.",
+    "Edge: duplicates stay; a lone string is returned alone."
+  ],
+  "constraints": [
+    "1 <= n <= 10",
+    "1 <= length <= 10"
+  ],
+  "bruteForce": "For each string compare its length to every other string. O(n^2).",
+  "optimized": "Pass 1 finds the maximum length. Pass 2 collects every string with that length, preserving order.",
+  "complexity": {
+    "time": "O(total characters)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Single string",
+    "All the same length",
+    "Duplicates are all kept",
+    "Unique longest"
+  ],
+  "dryRun": "[\"aba\",\"aa\",\"ad\",\"vcd\",\"aba\"]: max length 3, collect \"aba\",\"vcd\",\"aba\".",
+  "interview": "Mention that two passes are simpler than tracking a list that resets when a longer string appears.",
+  "alternatives": [
+    "One pass with a list cleared when a longer string is found"
+  ],
+  "variations": [
+    "Longest word in a sentence",
+    "Group strings by length"
+  ],
+  "test_cases": [
+    {
+      "input": "[\"aba\",\"aa\",\"ad\",\"vcd\",\"aba\"]",
+      "output": "[\"aba\",\"vcd\",\"aba\"]"
+    },
+    {
+      "input": "[\"a\"]",
+      "output": "[\"a\"]"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return every string of maximum length, in their original order (duplicates kept).\n    public String[] allLongestStrings(String[] inputArray) {\n        // TODO: write your solution\n        return new String[0];\n    }\n}\n",
+    "harness": "String[] inputArray = JIO.strs(in.nextLine());\nJIO.result(JIO.outAny(new Solution().allLongestStrings(inputArray)));",
+    "referenceSolution": "class Solution {\n    public String[] allLongestStrings(String[] inputArray) {\n        int max = 0;\n        for (String s : inputArray) max = Math.max(max, s.length());\n        List<String> res = new ArrayList<>();\n        for (String s : inputArray) if (s.length() == max) res.add(s);\n        return res.toArray(new String[0]);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"aba\",\"aa\",\"ad\",\"vcd\",\"aba\"]",
+        "expected": "[\"aba\",\"vcd\",\"aba\"]"
+      },
+      {
+        "input": "[\"a\"]",
+        "expected": "[\"a\"]"
+      },
+      {
+        "input": "[\"abc\",\"eeee\",\"abcd\",\"dcd\"]",
+        "expected": "[\"eeee\",\"abcd\"]"
+      },
+      {
+        "input": "[\"a\",\"abc\",\"cbd\",\"zzzzzz\",\"a\",\"abcdef\",\"asasa\",\"aaaaaa\"]",
+        "expected": "[\"zzzzzz\",\"abcdef\",\"aaaaaa\"]"
+      },
+      {
+        "input": "[\"ab\",\"cd\"]",
+        "expected": "[\"ab\",\"cd\"]",
+        "hidden": true
+      },
+      {
+        "input": "[\"\",\"\"]",
+        "expected": "[\"\",\"\"]",
+        "hidden": true
+      }
+    ]
+  }
+}

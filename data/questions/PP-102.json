@@ -1,0 +1,110 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Circle Of Numbers\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-102",
+  "title": "Arcade Intro: Circle Of Numbers",
+  "aliases": [
+    "Opposite number on a circle",
+    "Antipodal point"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "modulo",
+    "circle",
+    "wrap-around"
+  ],
+  "javaFile": "ArcadeCircleOfNumbers.java",
+  "testMethod": "arcadeCircleOfNumbers",
+  "description": "The numbers 0 to n-1 (n is even) are placed evenly around a circle in order. Given n and one number on the circle, return the number that sits exactly opposite it.",
+  "constraints": [
+    "n is even, 2 <= n <= 20",
+    "0 <= firstNumber < n"
+  ],
+  "bruteForce": "Simulate walking n/2 steps one by one around the circle with wrap-around.",
+  "optimized": "Opposite means half a circle away, i.e. n/2 positions further. Add n/2 and use % n so the result wraps back into 0..n-1.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "firstNumber in the second half wraps around",
+    "n = 2",
+    "firstNumber = 0"
+  ],
+  "dryRun": "n=10, first=2 -> 2+5=7. n=10, first=7 -> 7+5=12, 12 % 10 = 2.",
+  "interview": "Show that the relation is symmetric. Discuss odd n (no exact opposite).",
+  "thoughtProcess": [
+    "Restate: points are spread evenly on a circle, find the point straight across.",
+    "Draw 10 points: across from 0 is 5, across from 2 is 7.",
+    "Notice it is always n/2 steps further.",
+    "Past the end, we must wrap to the start, which is what the remainder operator does.",
+    "So the answer is (first + n/2) % n.",
+    "Test one number in the first half and one in the second half."
+  ],
+  "alternatives": [
+    "Loop n/2 steps incrementing and wrapping"
+  ],
+  "variations": [
+    "Josephus problem",
+    "Clock angle between hands"
+  ],
+  "test_cases": [
+    {
+      "input": "10, 2",
+      "output": "7"
+    },
+    {
+      "input": "10, 7",
+      "output": "2"
+    },
+    {
+      "input": "4, 1",
+      "output": "3"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // n is even; the numbers 0..n-1 sit evenly around a circle in order.\n    // Return the number exactly opposite to `number`.\n    public int oppositeNumber(int n, int number) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nint number = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().oppositeNumber(n, number)));",
+    "referenceSolution": "class Solution {\n    public int oppositeNumber(int n, int number) {\n        return (number + n / 2) % n;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "10\n2",
+        "expected": "7"
+      },
+      {
+        "input": "10\n7",
+        "expected": "2"
+      },
+      {
+        "input": "4\n1",
+        "expected": "3"
+      },
+      {
+        "input": "6\n0",
+        "expected": "3"
+      },
+      {
+        "input": "2\n0",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "6\n5",
+        "expected": "2",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Tennis Set' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-162",
+  "title": "Arcade Intro: Tennis Set",
+  "aliases": [
+    "Valid tennis set score"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "conditions",
+    "rules"
+  ],
+  "javaFile": "ArcadeTennisSet.java",
+  "testMethod": "arcadeTennisSet",
+  "description": "A tennis set ends when a player wins 6 games with the opponent on at most 4, or wins 7 games with the opponent on 5 or 6. Given the game counts of the two players, decide whether they could be the final score of a finished set.",
+  "constraints": [
+    "0 <= score1, score2 <= 10"
+  ],
+  "bruteForce": "Enumerate the allowed score pairs in a list.",
+  "optimized": "Let high be the larger score and low the smaller. Valid if high == 6 and low <= 4, or high == 7 and low is 5 or 6.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "6-5 (not finished)",
+    "7-4 (impossible)",
+    "8-5",
+    "Order of arguments swapped"
+  ],
+  "dryRun": "(3,6): high 6, low 3 <= 4, true. (6,5): high 6 but low 5, false.",
+  "interview": "Order-insensitive thinking via max/min removes duplicate cases.",
+  "alternatives": [
+    "Lookup of valid pairs"
+  ],
+  "variations": [
+    "Tiebreak scoring",
+    "Valid tennis game score"
+  ],
+  "thoughtProcess": [
+    "Restate: decide if two numbers could be the final result of a set.",
+    "List the ways a set can end: 6-0..6-4, 7-5, 7-6.",
+    "Order does not matter, so reduce to higher and lower.",
+    "Write the two rules as conditions on high and low.",
+    "Be careful: 6-5 is not finished and 7-4 can't happen.",
+    "Test swapped arguments."
+  ],
+  "test_cases": [
+    {
+      "input": "3,6",
+      "output": "true"
+    },
+    {
+      "input": "8,5",
+      "output": "false"
+    },
+    {
+      "input": "7,5",
+      "output": "true"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // A set is finished when one player has 6 games and the other at most 4,\n    // or one has 7 games and the other 5 or 6. Return true if (score1, score2)\n    // could be the final score of a finished set (either player may be the winner).\n    public boolean tennisSet(int score1, int score2) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "int a = JIO.integer(in.nextLine());\nint b = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().tennisSet(a, b)));",
+    "referenceSolution": "class Solution {\n    public boolean tennisSet(int score1, int score2) {\n        int hi = Math.max(score1, score2);\n        int lo = Math.min(score1, score2);\n        if (hi == 6) return lo <= 4;\n        if (hi == 7) return lo == 5 || lo == 6;\n        return false;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "3\n6",
+        "expected": "true"
+      },
+      {
+        "input": "8\n5",
+        "expected": "false"
+      },
+      {
+        "input": "7\n5",
+        "expected": "true"
+      },
+      {
+        "input": "6\n5",
+        "expected": "false"
+      },
+      {
+        "input": "5\n7",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "7\n4",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "7\n7",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "0\n6",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

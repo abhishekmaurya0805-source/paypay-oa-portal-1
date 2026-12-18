@@ -1,0 +1,121 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-055",
+  "title": "First Unique Character",
+  "aliases": [
+    "First non-repeating character",
+    "First character that appears once"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "HashMap"
+  ],
+  "tags": [
+    "counting",
+    "hashing",
+    "two-pass"
+  ],
+  "javaFile": "FirstUniqueCharacter.java",
+  "testMethod": "firstUniqueCharacterIndex",
+  "description": "Return the index of the first character in a string that appears only once in the whole string, or -1 if there is none.",
+  "constraints": [
+    "0 <= length <= 10^5"
+  ],
+  "bruteForce": "For every character, scan the rest of the string for another copy: O(n^2).",
+  "optimized": "Pass 1: count how many times each character appears in a map. Pass 2: walk the string left to right and return the first index whose count is 1.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(k) where k = number of distinct characters"
+  },
+  "edgeCases": [
+    "Empty string (-1)",
+    "All characters repeat (-1)",
+    "Unique character at the end",
+    "Single character",
+    "Mixed case treated as different"
+  ],
+  "dryRun": "\"loveleetcode\": counts l2 o2 v1 e4 t1 c1 d1. Scan: l(2), o(2), v(1) at index 2. Return 2.",
+  "interview": "Say why two passes are needed: the first pass must finish before we know a character is unique. For lowercase only, an int[26] is enough.",
+  "alternatives": [
+    "int[26] counts for lowercase only",
+    "LinkedHashMap in a single pass then pick the first count 1"
+  ],
+  "variations": [
+    "First non-repeating character in a stream",
+    "Return the character instead of the index",
+    "Find all unique characters"
+  ],
+  "test_cases": [
+    {
+      "input": "leetcode",
+      "output": "0"
+    },
+    {
+      "input": "loveleetcode",
+      "output": "2"
+    },
+    {
+      "input": "aabb",
+      "output": "-1"
+    }
+  ],
+  "related": [
+    "PP-054",
+    "PP-002"
+  ],
+  "thoughtProcess": [
+    "Restate: find the earliest letter that never shows up again.",
+    "Brute force: for each letter, scan the whole string for a duplicate. That is O(n^2).",
+    "The wasteful part is re-counting. Count everything once up front.",
+    "Then a second pass in the original order: the first character with count 1 is the answer.",
+    "Two passes are needed because we cannot know a letter is unique until we have seen the entire string.",
+    "Edge cases: empty string, no unique letters, and unique letter at the very end."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the index of the first character that appears exactly once in s, or -1 if none.\n    // An empty string gives -1.\n    public int firstUniqChar(String s) {\n        // TODO: write your solution\n        return -2;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().firstUniqChar(s)));",
+    "referenceSolution": "class Solution {\n    public int firstUniqChar(String s) {\n        int[] count = new int[65536];\n        for (char c : s.toCharArray()) count[c]++;\n        for (int i = 0; i < s.length(); i++) {\n            if (count[s.charAt(i)] == 1) return i;\n        }\n        return -1;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"leetcode\"",
+        "expected": "0"
+      },
+      {
+        "input": "\"loveleetcode\"",
+        "expected": "2"
+      },
+      {
+        "input": "\"aabb\"",
+        "expected": "-1"
+      },
+      {
+        "input": "\"\"",
+        "expected": "-1"
+      },
+      {
+        "input": "\"z\"",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "\"aabbc\"",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "input": "\"abcabc\"",
+        "expected": "-1",
+        "hidden": true
+      }
+    ]
+  }
+}

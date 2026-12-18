@@ -1,0 +1,119 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-052",
+  "title": "Robot Movement",
+  "aliases": [
+    "Robot return to origin",
+    "Final position after commands"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Math"
+  ],
+  "tags": [
+    "gca",
+    "simulation",
+    "coordinates"
+  ],
+  "javaFile": "RobotMovement.java",
+  "testMethod": "robotMovementEndsAndOrigin",
+  "description": "A robot starts at (0,0) and reads a string of commands: U moves y up by 1, D down by 1, L moves x left by 1, R right by 1. Return its final position, and also tell whether it ends back at the origin.",
+  "constraints": [
+    "0 <= length <= 10^5",
+    "only U, D, L, R are valid"
+  ],
+  "bruteForce": "Simulation is already linear; no separate brute force.",
+  "optimized": "Keep x and y. Loop through the commands, adjusting x or y for each. At the end the position is {x, y}; the robot is at the origin when both are zero. Unknown commands throw an error.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Empty command string (stays at origin)",
+    "Invalid command letter",
+    "Long balanced sequences like UDLR",
+    "Only one direction"
+  ],
+  "dryRun": "\"UR\": y becomes 1, x becomes 1, position (1,1). \"UDLR\": returns to (0,0), so true.",
+  "interview": "Clarify the axes and whether lowercase is allowed. Note you only need counts of each letter, not the order.",
+  "alternatives": [
+    "Count each letter then compare U with D and L with R"
+  ],
+  "variations": [
+    "Robot bounded in a circle (with turning)",
+    "Minimum moves back to origin",
+    "Walking robot simulation with obstacles"
+  ],
+  "test_cases": [
+    {
+      "input": "UR",
+      "output": "(1,1)"
+    },
+    {
+      "input": "UDLR",
+      "output": "origin: true"
+    },
+    {
+      "input": "UUDL",
+      "output": "(-1,1), origin: false"
+    }
+  ],
+  "related": [
+    "PP-048"
+  ],
+  "thoughtProcess": [
+    "Restate: follow the letters and say where the robot ends.",
+    "It is a direct simulation: no clever trick needed, just track two numbers, x and y.",
+    "Decide the convention: U adds to y, D subtracts, R adds to x, L subtracts.",
+    "Returning to the origin just means x == 0 and y == 0 at the end.",
+    "A neat observation: order does not matter, only that ups equal downs and lefts equal rights.",
+    "Edge cases: empty string, and what to do with a letter that is not a command (throw)."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Start at (0,0). U: y+1, D: y-1, L: x-1, R: x+1.\n    // Return the final position and whether it is the origin, formatted exactly like \"(1,-2) origin=false\"\n    // (no spaces inside the parentheses; origin=true only when the robot ends at (0,0)). An empty string gives \"(0,0) origin=true\".\n    public String move(String commands) {\n        // TODO: write your solution\n        return \"TODO\";\n    }\n}\n",
+    "harness": "String commands = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().move(commands)));",
+    "referenceSolution": "class Solution {\n    public String move(String commands) {\n        int x = 0, y = 0;\n        for (char c : commands.toCharArray()) {\n            if (c == 'U') y++;\n            else if (c == 'D') y--;\n            else if (c == 'L') x--;\n            else if (c == 'R') x++;\n        }\n        return \"(\" + x + \",\" + y + \") origin=\" + (x == 0 && y == 0);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"UR\"",
+        "expected": "\"(1,1) origin=false\""
+      },
+      {
+        "input": "\"UDLR\"",
+        "expected": "\"(0,0) origin=true\""
+      },
+      {
+        "input": "\"UUDL\"",
+        "expected": "\"(-1,1) origin=false\""
+      },
+      {
+        "input": "\"\"",
+        "expected": "\"(0,0) origin=true\""
+      },
+      {
+        "input": "\"LLL\"",
+        "expected": "\"(-3,0) origin=false\"",
+        "hidden": true
+      },
+      {
+        "input": "\"RRUUDDLL\"",
+        "expected": "\"(0,0) origin=true\"",
+        "hidden": true
+      },
+      {
+        "input": "\"DDDR\"",
+        "expected": "\"(1,-3) origin=false\"",
+        "hidden": true
+      }
+    ]
+  }
+}

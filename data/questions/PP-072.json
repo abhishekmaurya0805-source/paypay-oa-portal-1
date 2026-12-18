@@ -1,0 +1,107 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-072",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Array Maximal Adjacent Difference",
+  "aliases": [
+    "arrayMaximalAdjacentDifference",
+    "Array Maximal Adjacent Difference"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Math"
+  ],
+  "tags": [
+    "adjacent-pairs",
+    "abs"
+  ],
+  "javaFile": "ArcadeArrayMaximalAdjacentDifference.java",
+  "testMethod": "arcadeArrayMaximalAdjacentDifference",
+  "description": "Given an array of integers, find the maximum absolute difference between any two neighbouring elements.",
+  "thoughtProcess": [
+    "Restate: find the steepest step between two side-by-side numbers.",
+    "Compute the three step sizes for [2,4,1,0].",
+    "Use absolute value so up and down steps count equally.",
+    "One loop, keep the largest.",
+    "Edge: all equal gives 0."
+  ],
+  "constraints": [
+    "3 <= n <= 10",
+    "-15 <= a[i] <= 15"
+  ],
+  "bruteForce": "Checking all neighbouring pairs is already optimal.",
+  "optimized": "One pass: track the maximum of |a[i]-a[i+1]|.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "All equal (0)",
+    "Negative values",
+    "Big jump at the ends"
+  ],
+  "dryRun": "[2,4,1,0]: |2-4|=2, |4-1|=3, |1-0|=1. Max is 3.",
+  "interview": "Mention Math.abs and that overflow is irrelevant under small constraints.",
+  "alternatives": [
+    "Streaming with previous"
+  ],
+  "variations": [
+    "Maximum gap in unsorted array",
+    "Max difference with larger element after"
+  ],
+  "test_cases": [
+    {
+      "input": "[2,4,1,0]",
+      "output": "3"
+    },
+    {
+      "input": "[4,4,4]",
+      "output": "0"
+    }
+  ],
+  "related": [
+    "PP-063"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // inputArray has at least 2 elements. Return the maximum of |inputArray[i] - inputArray[i+1]|.\n    public int arrayMaximalAdjacentDifference(int[] inputArray) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int[] inputArray = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().arrayMaximalAdjacentDifference(inputArray)));",
+    "referenceSolution": "class Solution {\n    public int arrayMaximalAdjacentDifference(int[] inputArray) {\n        int best = 0;\n        for (int i = 0; i + 1 < inputArray.length; i++) best = Math.max(best, Math.abs(inputArray[i] - inputArray[i + 1]));\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[2,4,1,0]",
+        "expected": "3"
+      },
+      {
+        "input": "[4,4,4]",
+        "expected": "0"
+      },
+      {
+        "input": "[-1,4,10,3,-2]",
+        "expected": "7"
+      },
+      {
+        "input": "[1,10,100]",
+        "expected": "90"
+      },
+      {
+        "input": "[10,3]",
+        "expected": "7",
+        "hidden": true
+      },
+      {
+        "input": "[-5,5]",
+        "expected": "10",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "Supplied by the project owner as a CodeSignal assessment question; the statement here is an original paraphrase, not official CodeSignal text, and its origin has not been independently verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-165",
+  "title": "Version Control: Branch With Most Unique Files",
+  "aliases": [
+    "Branch with most files",
+    "Git branch push log"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "HashMap",
+    "Simulation"
+  ],
+  "tags": [
+    "set-per-key",
+    "log-parsing",
+    "tie-breaking"
+  ],
+  "javaFile": "BranchWithMostFiles.java",
+  "testMethod": "branchWithMostFilesCases",
+  "description": "You are given logs, an array of commands for a tiny version control system. 'switch <branch>' makes <branch> the active branch (creating it if it is new). 'push <file>' adds <file> to the active branch; pushing a file the branch already has changes nothing. After all commands, return the name of the branch with the most distinct files.",
+  "constraints": [
+    "The first command is always a switch",
+    "There is at least one push",
+    "Any solution that is O(logs.length^2) or better is fast enough",
+    "If branches tie, the branch created first is returned (this portal's rule; the original statement is silent)"
+  ],
+  "thoughtProcess": [
+    "Restate: replay a list of commands, then pick the branch that ended with the most different files.",
+    "Two things must be remembered while replaying: which branch is active right now, and the files each branch has.",
+    "A repeated push to the same branch must not count twice, so each branch's files go in a Set; a Set silently ignores duplicates.",
+    "The same file name in two different branches is fine: each branch has its own Set, so they count separately.",
+    "Parse each command with startsWith, cut the text after the keyword and trim it so a stray space does not become part of the name.",
+    "After the replay, walk the branches and keep the biggest Set. Using strict > means the first branch to reach the maximum keeps it.",
+    "Iteration order matters for ties: a plain HashMap has no order, so use a LinkedHashMap to make 'first created wins' reliable."
+  ],
+  "bruteForce": "For every branch, scan the whole log again and count its distinct files with a fresh Set. O(branches * logs), which is still within the O(logs^2) limit but repeats work.",
+  "optimized": "Replay the logs once, keep a current-branch variable and a LinkedHashMap from branch name to Set of files. Then pick the branch whose Set is largest.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Same file pushed twice to one branch",
+    "Same file in two branches",
+    "Returning to an earlier branch keeps its files",
+    "A branch with no pushes has 0 files",
+    "Ties between branches",
+    "Extra spaces after 'switch ' or 'push '"
+  ],
+  "dryRun": "[\"switch a\",\"push x\",\"switch b\",\"push y\",\"switch a\",\"push z\"]: a={x}, b={y}, back to a: a={x,z}. a has 2, b has 1, so answer \"a\".",
+  "interview": "Ask what should happen on a tie. Explain why a Set per branch beats a counter (duplicates) and why map iteration order matters when you rely on 'first wins'.",
+  "alternatives": [
+    "Keep a running best while replaying (update after each push)",
+    "One Set of 'branch|file' strings plus a count map"
+  ],
+  "variations": [
+    "Return the branch with the most pushes (duplicates counted)",
+    "Support 'delete <file>'",
+    "Return all branches that tie for the most files"
+  ],
+  "test_cases": [
+    {
+      "input": "[\"switch main\",\"push a\",\"push b\",\"switch dev\",\"push a\"]",
+      "output": "\"main\""
+    }
+  ],
+  "related": [
+    "PP-054",
+    "PP-013"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // logs holds commands such as \"switch dev\" and \"push file.txt\".\n    // \"switch <branch>\" activates a branch (creating it if new). \"push <file>\" adds a file to the active branch;\n    // pushing a file the branch already has changes nothing.\n    // Return the branch with the most distinct files. If branches tie, return the one created first.\n    String solution(String[] logs) {\n        // TODO: write your solution\n        return \"\";\n    }\n}\n",
+    "harness": "String[] logs = JIO.strs(in.nextLine());\nJIO.result(JIO.out(new Solution().solution(logs)));",
+    "referenceSolution": "class Solution {\n    String solution(String[] logs) {\n        Map<String, Set<String>> filesByBranch = new LinkedHashMap<>(); // keeps creation order\n        String current = null;\n        for (String log : logs) {\n            if (log.startsWith(\"switch \")) {\n                current = log.substring(\"switch \".length()).trim();\n                filesByBranch.putIfAbsent(current, new HashSet<>());\n            } else if (log.startsWith(\"push \")) {\n                filesByBranch.get(current).add(log.substring(\"push \".length()).trim());\n            }\n        }\n        String best = null;\n        int bestCount = -1;\n        for (Map.Entry<String, Set<String>> entry : filesByBranch.entrySet()) {\n            if (entry.getValue().size() > bestCount) { // strict > keeps the earlier branch on a tie\n                bestCount = entry.getValue().size();\n                best = entry.getKey();\n            }\n        }\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"switch main\",\"push a\",\"push b\",\"switch dev\",\"push a\"]",
+        "expected": "\"main\""
+      },
+      {
+        "input": "[\"switch branch1\",\"push file1\",\"push file1\",\"switch issue2\",\"push file1\",\"push file2\"]",
+        "expected": "\"issue2\""
+      },
+      {
+        "input": "[\"switch a\",\"push x\",\"switch b\",\"push y\",\"switch a\",\"push z\"]",
+        "expected": "\"a\""
+      },
+      {
+        "input": "[\"switch a\",\"push x\"]",
+        "expected": "\"a\""
+      },
+      {
+        "input": "[\"switch a\",\"push x\",\"switch b\",\"push y\"]",
+        "expected": "\"a\"",
+        "hidden": true
+      },
+      {
+        "input": "[\"switch a\",\"switch b\",\"push f\"]",
+        "expected": "\"b\"",
+        "hidden": true
+      },
+      {
+        "input": "[\"switch a\",\"push f\",\"push f\",\"push f\",\"switch b\",\"push f\",\"push g\"]",
+        "expected": "\"b\"",
+        "hidden": true
+      }
+    ]
+  }
+}

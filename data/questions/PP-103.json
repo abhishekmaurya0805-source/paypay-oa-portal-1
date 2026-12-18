@@ -1,0 +1,113 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Common Character Count\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-103",
+  "title": "Arcade Intro: Common Character Count",
+  "aliases": [
+    "Shared characters between strings",
+    "Multiset intersection size"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "HashMap"
+  ],
+  "tags": [
+    "counting",
+    "frequency"
+  ],
+  "javaFile": "ArcadeCommonCharacterCount.java",
+  "testMethod": "arcadeCommonCharacterCount",
+  "description": "Given two lowercase strings, count how many characters they have in common. A character that appears several times in both strings counts as many times as it can be paired.",
+  "constraints": [
+    "0 <= length <= 15 for each string",
+    "lowercase letters a-z only"
+  ],
+  "bruteForce": "For each character of the first string, search the second, and remove the match when found. O(n*m).",
+  "optimized": "Count how many times each letter appears in each string (arrays of size 26). For every letter the pairs available are the smaller of the two counts; add them all.",
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(1) (26 counters)"
+  },
+  "edgeCases": [
+    "No common letters",
+    "One string empty",
+    "Repeated letters with different counts"
+  ],
+  "dryRun": "s1=aabcc, s2=adcaa. a: min(2,3)=2, b: min(1,0)=0, c: min(2,1)=1, d: 0. Total 3.",
+  "interview": "Clarify that repeats count. State it is a multiset intersection.",
+  "thoughtProcess": [
+    "Restate: how many letter pairs can I make, one letter from each string?",
+    "Try 'aabcc' and 'adcaa' by hand: two a's pair up, one c pairs up.",
+    "Notice that each letter is independent, so I can count letters separately.",
+    "Use two arrays of 26 counters, one per string.",
+    "For each letter, I can pair only min(count1, count2) times.",
+    "Edge cases: empty string, nothing in common."
+  ],
+  "alternatives": [
+    "HashMap<Character,Integer> counters",
+    "Sort both and merge with two pointers"
+  ],
+  "variations": [
+    "Valid anagram",
+    "Intersection of two arrays II"
+  ],
+  "test_cases": [
+    {
+      "input": "aabcc, adcaa",
+      "output": "3"
+    },
+    {
+      "input": "abc, xyz",
+      "output": "0"
+    },
+    {
+      "input": "a, aaaa",
+      "output": "1"
+    }
+  ],
+  "related": [
+    "PP-107"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Both strings are lowercase. Count the characters they share: each letter\n    // contributes min(count in s1, count in s2).\n    public int commonCharacterCount(String s1, String s2) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "String a = JIO.str(in.nextLine());\nString b = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().commonCharacterCount(a, b)));",
+    "referenceSolution": "class Solution {\n    public int commonCharacterCount(String s1, String s2) {\n        int[] c1 = new int[26];\n        int[] c2 = new int[26];\n        for (char ch : s1.toCharArray()) c1[ch - 'a']++;\n        for (char ch : s2.toCharArray()) c2[ch - 'a']++;\n        int total = 0;\n        for (int i = 0; i < 26; i++) total += Math.min(c1[i], c2[i]);\n        return total;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"aabcc\"\n\"adcaa\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"abc\"\n\"xyz\"",
+        "expected": "0"
+      },
+      {
+        "input": "\"a\"\n\"aaaa\"",
+        "expected": "1"
+      },
+      {
+        "input": "\"hello\"\n\"world\"",
+        "expected": "2"
+      },
+      {
+        "input": "\"xyxy\"\n\"yyxz\"",
+        "expected": "3",
+        "hidden": true
+      },
+      {
+        "input": "\"zzz\"\n\"zz\"",
+        "expected": "2",
+        "hidden": true
+      }
+    ]
+  }
+}

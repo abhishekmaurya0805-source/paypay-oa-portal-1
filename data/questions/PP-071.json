@@ -1,0 +1,107 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-071",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Array Max Consecutive Sum",
+  "aliases": [
+    "arrayMaxConsecutiveSum",
+    "Array Max Consecutive Sum"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays"
+  ],
+  "tags": [
+    "sliding-window",
+    "prefix-sum"
+  ],
+  "javaFile": "ArcadeArrayMaxConsecutiveSum.java",
+  "testMethod": "arcadeArrayMaxConsecutiveSum",
+  "description": "Given an array and an integer k, find the maximum sum of k consecutive elements.",
+  "thoughtProcess": [
+    "Restate: look at every block of k neighbours and find the biggest total.",
+    "Write the windows for k=2 on the example and sum them.",
+    "Neighbouring windows share most numbers; only one leaves and one enters.",
+    "Compute the first window, then slide by adding and subtracting.",
+    "Edges: k=1, k=n, all negatives."
+  ],
+  "constraints": [
+    "3 <= n <= 10^5",
+    "1 <= k <= n",
+    "-1000 <= a[i] <= 1000"
+  ],
+  "bruteForce": "Sum each window from scratch: O(n*k).",
+  "optimized": "Sliding window: compute the first window, then for each step add the new element and subtract the one leaving.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "k = 1",
+    "k = n",
+    "All negative",
+    "Ties"
+  ],
+  "dryRun": "[2,3,5,1,6], k=2: windows 5, 8, 6, 7. Best is 8.",
+  "interview": "Do not initialise best to 0 when all sums can be negative.",
+  "alternatives": [
+    "Prefix sums"
+  ],
+  "variations": [
+    "Maximum average subarray",
+    "Smallest subarray with sum >= S",
+    "Longest window with k distinct"
+  ],
+  "test_cases": [
+    {
+      "input": "[2,3,5,1,6], 2",
+      "output": "8"
+    },
+    {
+      "input": "[2,3,5,1,6], 5",
+      "output": "17"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the maximum sum of k consecutive elements (1 <= k <= inputArray.length).\n    public int arrayMaxConsecutiveSum(int[] inputArray, int k) {\n        // TODO: write your solution\n        return Integer.MIN_VALUE;\n    }\n}\n",
+    "harness": "int[] inputArray = JIO.ints(in.nextLine());\nint k = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().arrayMaxConsecutiveSum(inputArray, k)));",
+    "referenceSolution": "class Solution {\n    public int arrayMaxConsecutiveSum(int[] inputArray, int k) {\n        int sum = 0;\n        for (int i = 0; i < k; i++) sum += inputArray[i];\n        int best = sum;\n        for (int i = k; i < inputArray.length; i++) {\n            sum += inputArray[i] - inputArray[i - k];\n            best = Math.max(best, sum);\n        }\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[2,3,5,1,6]\n2",
+        "expected": "8"
+      },
+      {
+        "input": "[2,3,5,1,6]\n5",
+        "expected": "17"
+      },
+      {
+        "input": "[1,3,2,4]\n3",
+        "expected": "9"
+      },
+      {
+        "input": "[-2,-3,-1]\n2",
+        "expected": "-4"
+      },
+      {
+        "input": "[4]\n1",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "input": "[2,3,5,1,6]\n1",
+        "expected": "6",
+        "hidden": true
+      }
+    ]
+  }
+}

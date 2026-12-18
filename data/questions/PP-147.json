@@ -1,0 +1,106 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Matrix Elements Sum' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-147",
+  "title": "Arcade Intro: Matrix Elements Sum",
+  "aliases": [
+    "Haunted rooms cost"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Matrix",
+    "Arrays"
+  ],
+  "tags": [
+    "2d-array",
+    "column-scan"
+  ],
+  "javaFile": "ArcadeMatrixElementsSum.java",
+  "testMethod": "arcadeMatrixElementsSum",
+  "description": "A grid of room costs is given. A room with cost 0 is haunted, and any room directly below a haunted room (in the same column, at any depth) cannot be used. Return the total cost of all usable rooms.",
+  "constraints": [
+    "1 <= rows, cols <= 5",
+    "0 <= cost <= 10"
+  ],
+  "bruteForce": "For each cell scan upward looking for a zero; O(rows^2 * cols).",
+  "optimized": "Go column by column. Walk down each column adding costs, and stop that column as soon as a 0 is met, since everything below is blocked.",
+  "complexity": {
+    "time": "O(r*c)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Zero in the first row blocks the whole column",
+    "All zeros",
+    "Single cell",
+    "No zeros"
+  ],
+  "dryRun": "[[0,1,1,2],[0,5,0,0],[2,0,3,3]]: col0 stops at row0 (0), col1 gives 1+5 then 0 stops, col2 gives 1 then 0, col3 gives 2+0 stops -> 2. Total 0+6+1+2 = 9.",
+  "interview": "Mention the order of loops: columns outside, rows inside, so the break only affects that column.",
+  "alternatives": [
+    "Row by row with a boolean 'blocked' array per column"
+  ],
+  "variations": [
+    "Blocked cells also to the sides",
+    "Minimum path sum in a grid"
+  ],
+  "thoughtProcess": [
+    "Restate: add up the grid, but a 0 poisons everything beneath it in its column.",
+    "Try the first column by hand: top is 0, so every cell below is skipped.",
+    "The rule is per column, so a column-wise walk matches it naturally.",
+    "Inside a column go downward and stop at the first 0.",
+    "Loop columns on the outside, rows on the inside, with a break.",
+    "Check a column with no zero and a grid that is all zeros."
+  ],
+  "test_cases": [
+    {
+      "input": "[[0,1,1,2],[0,5,0,0],[2,0,3,3]]",
+      "output": "9"
+    },
+    {
+      "input": "[[0]]",
+      "output": "0"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // matrix[r][c] is the cost of a room. A room with cost 0 is haunted, and every room below it\n    // in the same column (at any depth) is unusable. Return the total cost of all usable rooms.\n    int matrixElementsSum(int[][] matrix) {\n        // TODO\n        return -1;\n    }\n}\n",
+    "harness": "int[][] m = JIO.grid(in.nextLine());\nJIO.result(JIO.out(new Solution().matrixElementsSum(m)));",
+    "referenceSolution": "class Solution {\n    int matrixElementsSum(int[][] matrix) {\n        int sum = 0;\n        for (int c = 0; c < matrix[0].length; c++) {\n            for (int r = 0; r < matrix.length; r++) {\n                if (matrix[r][c] == 0) break;\n                sum += matrix[r][c];\n            }\n        }\n        return sum;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[[0,1,1,2],[0,5,0,0],[2,0,3,3]]",
+        "expected": "9"
+      },
+      {
+        "input": "[[0]]",
+        "expected": "0"
+      },
+      {
+        "input": "[[1,2],[3,4]]",
+        "expected": "10"
+      },
+      {
+        "input": "[[1,1,1,0],[0,5,0,1],[2,1,3,10]]",
+        "expected": "9"
+      },
+      {
+        "input": "[[0,1],[1,0],[1,1]]",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "[[7]]",
+        "expected": "7",
+        "hidden": true
+      }
+    ]
+  }
+}

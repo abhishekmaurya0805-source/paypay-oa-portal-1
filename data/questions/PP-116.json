@@ -1,0 +1,107 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Growing Plant\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-116",
+  "title": "Arcade Intro: Growing Plant",
+  "aliases": [
+    "Days for plant to reach height"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math",
+    "Simulation"
+  ],
+  "tags": [
+    "simulation",
+    "loop"
+  ],
+  "javaFile": "ArcadeGrowingPlant.java",
+  "testMethod": "arcadeGrowingPlant",
+  "description": "A plant grows upSpeed each day and shrinks downSpeed each night. Starting at height 0, return the number of days until its height reaches or exceeds a desired height at some point during the day.",
+  "constraints": [
+    "upSpeed > downSpeed",
+    "1 <= upSpeed, downSpeed, desiredHeight <= 1000"
+  ],
+  "bruteForce": "Simulate day and night, which is simple and fast enough for these limits.",
+  "optimized": "Loop: day++, add upSpeed. If height >= desired return day (nights do not matter after reaching). Otherwise subtract downSpeed. A formula based on (desired - up) / (up - down) rounded up, plus 1, also works.",
+  "complexity": {
+    "time": "O(days) (or O(1) with formula)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Reaches the height on the first day",
+    "Exact hit",
+    "Large gap needs many days"
+  ],
+  "dryRun": "up=5, down=2, desired=10: day1 5 -> 3; day2 8 -> 6; day3 11 >= 10 -> 3 days.",
+  "interview": "Explain why you check the height before applying the night.",
+  "thoughtProcess": [
+    "Restate: grows in the day, shrinks at night, how many days until it hits the target?",
+    "Walk day 1, night 1, day 2 ... on paper.",
+    "The key is that success is checked right after the daytime growth.",
+    "Loop: add up, check, subtract down.",
+    "Count days along the way.",
+    "Edge cases: target reached on day 1."
+  ],
+  "alternatives": [
+    "Ceil formula"
+  ],
+  "variations": [
+    "Snail climbing a pole",
+    "Deposit profit"
+  ],
+  "test_cases": [
+    {
+      "input": "100, 10, 910",
+      "output": "10"
+    },
+    {
+      "input": "10, 9, 4",
+      "output": "1"
+    }
+  ],
+  "related": [
+    "PP-105"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Height starts at 0. Each day the plant grows upSpeed, each night it shrinks downSpeed.\n    // Return the number of days until its height reaches or exceeds desiredHeight at some\n    // point during a day (so the first day counts even if it shrinks that night).\n    public int growingPlant(int upSpeed, int downSpeed, int desiredHeight) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int up = JIO.integer(in.nextLine());\nint down = JIO.integer(in.nextLine());\nint desired = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().growingPlant(up, down, desired)));",
+    "referenceSolution": "class Solution {\n    public int growingPlant(int upSpeed, int downSpeed, int desiredHeight) {\n        int height = 0;\n        int days = 0;\n        while (true) {\n            days++;\n            height += upSpeed;\n            if (height >= desiredHeight) return days;\n            height -= downSpeed;\n        }\n    }\n}\n",
+    "tests": [
+      {
+        "input": "100\n10\n910",
+        "expected": "10"
+      },
+      {
+        "input": "10\n9\n4",
+        "expected": "1"
+      },
+      {
+        "input": "5\n1\n5",
+        "expected": "1"
+      },
+      {
+        "input": "2\n1\n3",
+        "expected": "2"
+      },
+      {
+        "input": "3\n1\n10",
+        "expected": "5",
+        "hidden": true
+      },
+      {
+        "input": "6\n5\n7",
+        "expected": "2",
+        "hidden": true
+      }
+    ]
+  }
+}

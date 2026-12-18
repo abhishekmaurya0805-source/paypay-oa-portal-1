@@ -1,0 +1,107 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Will You' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-164",
+  "title": "Arcade Intro: Will You",
+  "aliases": [
+    "Boolean logic puzzle"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "boolean-logic",
+    "xor"
+  ],
+  "javaFile": "ArcadeWillYou.java",
+  "testMethod": "arcadeWillYou",
+  "description": "You will do something exactly when you are young and beautiful but nobody loves you, or when someone loves you but you are not both young and beautiful. Given the three boolean facts young, beautiful and loved, return whether you will.",
+  "constraints": [
+    "Three boolean inputs"
+  ],
+  "bruteForce": "Fill in the truth table for all 8 combinations.",
+  "optimized": "Let yb be young && beautiful. The result is true when exactly one of yb and loved is true, which is yb != loved.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "All true gives false",
+    "All false gives false",
+    "Loved but not young"
+  ],
+  "dryRun": "young=true, beautiful=true, loved=false: yb is true, loved false, they differ, so true.",
+  "interview": "Show you can simplify a verbal rule into XOR and verify it against the truth table.",
+  "alternatives": [
+    "Explicit (a && !b) || (!a && b)"
+  ],
+  "variations": [
+    "Three-way exclusive condition",
+    "Truth table minimisation"
+  ],
+  "thoughtProcess": [
+    "Restate: the answer is yes when 'young and beautiful' and 'loved' disagree.",
+    "Combine young and beautiful first into one fact.",
+    "Now you only have two facts, and the answer is true when exactly one of them is true.",
+    "That is exactly an XOR, written in Java as !=.",
+    "Check by listing the four combinations.",
+    "Test all true and all false (both give false)."
+  ],
+  "test_cases": [
+    {
+      "input": "true,true,false",
+      "output": "true"
+    },
+    {
+      "input": "true,true,true",
+      "output": "false"
+    },
+    {
+      "input": "false,false,true",
+      "output": "true"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true when (young and beautiful but nobody loves you)\n    // or (someone loves you but you are NOT both young and beautiful).\n    public boolean willYou(boolean young, boolean beautiful, boolean loved) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "boolean y = Boolean.parseBoolean(in.nextLine().trim());\nboolean b = Boolean.parseBoolean(in.nextLine().trim());\nboolean l = Boolean.parseBoolean(in.nextLine().trim());\nJIO.result(JIO.out(new Solution().willYou(y, b, l)));",
+    "referenceSolution": "class Solution {\n    public boolean willYou(boolean young, boolean beautiful, boolean loved) {\n        boolean both = young && beautiful;\n        return both != loved;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "true\ntrue\nfalse",
+        "expected": "true"
+      },
+      {
+        "input": "true\ntrue\ntrue",
+        "expected": "false"
+      },
+      {
+        "input": "false\nfalse\ntrue",
+        "expected": "true"
+      },
+      {
+        "input": "false\nfalse\nfalse",
+        "expected": "false"
+      },
+      {
+        "input": "true\nfalse\ntrue",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "false\ntrue\nfalse",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

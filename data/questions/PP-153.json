@@ -1,0 +1,108 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Sort By Height' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-153",
+  "title": "Arcade Intro: Sort By Height",
+  "aliases": [
+    "Sort ignoring trees"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Sorting"
+  ],
+  "tags": [
+    "fixed-positions",
+    "extract-sort-place"
+  ],
+  "javaFile": "ArcadeSortByHeight.java",
+  "testMethod": "arcadeSortByHeight",
+  "description": "In a row, a value of -1 is a tree that cannot move, and every other value is a person's height. Rearrange the people into increasing height order while every tree stays in its original position.",
+  "constraints": [
+    "1 <= n <= 1000",
+    "-1 or 1 <= height <= 1000"
+  ],
+  "bruteForce": "Selection sort that skips -1 positions; O(n^2).",
+  "optimized": "Pull all non -1 values out into a new array, sort it, then walk the original array: keep -1 where it is and place the next sorted height elsewhere.",
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "All trees",
+    "No trees",
+    "Single element",
+    "Equal heights"
+  ],
+  "dryRun": "[-1,150,190,170,-1,-1,160,180]: people sorted = 150,160,170,180,190. Fill the gaps in order: [-1,150,160,170,-1,-1,180,190].",
+  "interview": "Describe the three phases (extract, sort, put back) and why the relative order of non-tree slots is preserved.",
+  "alternatives": [
+    "Index list of non-tree slots plus sorted values",
+    "In-place selection sort skipping -1"
+  ],
+  "variations": [
+    "Sort only even numbers in place",
+    "Sort array with fixed pivots"
+  ],
+  "thoughtProcess": [
+    "Restate: sort the heights but leave every -1 where it is.",
+    "Hand example: ignore the -1s, sort what is left, then pour the sorted numbers back into the non -1 slots left to right.",
+    "That is three clear phases: extract, sort, place.",
+    "Count the people first so the temporary array has the right size.",
+    "When rebuilding, keep a separate pointer into the sorted array that only moves when you place a person.",
+    "Check an array of only -1 and one with no -1."
+  ],
+  "test_cases": [
+    {
+      "input": "[-1,150,190,170,-1,-1,160,180]",
+      "output": "[-1,150,160,170,-1,-1,180,190]"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // a[i] == -1 is a tree: it must stay at its index.\n    // Every other value is a person's height; reorder the people into increasing order\n    // (ascending) across the non-tree positions. Return the new array.\n    public int[] sortByHeight(int[] a) {\n        // TODO: write your solution\n        return a;\n    }\n}\n",
+    "harness": "int[] a = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().sortByHeight(a)));",
+    "referenceSolution": "class Solution {\n    public int[] sortByHeight(int[] a) {\n        List<Integer> people = new ArrayList<>();\n        for (int x : a) if (x != -1) people.add(x);\n        Collections.sort(people);\n        int[] res = new int[a.length];\n        int k = 0;\n        for (int i = 0; i < a.length; i++) res[i] = a[i] == -1 ? -1 : people.get(k++);\n        return res;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[-1,150,190,170,-1,-1,160,180]",
+        "expected": "[-1,150,160,170,-1,-1,180,190]"
+      },
+      {
+        "input": "[4,2,9,11,2,16]",
+        "expected": "[2,2,4,9,11,16]"
+      },
+      {
+        "input": "[-1,-1,-1]",
+        "expected": "[-1,-1,-1]"
+      },
+      {
+        "input": "[5,-1,3]",
+        "expected": "[3,-1,5]"
+      },
+      {
+        "input": "[7]",
+        "expected": "[7]",
+        "hidden": true
+      },
+      {
+        "input": "[2,2,1,-1,1]",
+        "expected": "[1,1,2,-1,2]",
+        "hidden": true
+      },
+      {
+        "input": "[-1,3,2,1]",
+        "expected": "[-1,1,2,3]",
+        "hidden": true
+      }
+    ]
+  }
+}

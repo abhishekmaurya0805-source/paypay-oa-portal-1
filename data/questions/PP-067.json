@@ -1,0 +1,104 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-067",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Alternating Sums",
+  "aliases": [
+    "alternatingSums",
+    "Alternating Sums"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays"
+  ],
+  "tags": [
+    "parity",
+    "index-split"
+  ],
+  "javaFile": "ArcadeAlternatingSums.java",
+  "testMethod": "arcadeAlternatingSums",
+  "description": "People line up and are split into two teams by taking turns: the first goes to team 1, the second to team 2, and so on. Given each person's weight, return the total weight of team 1 and of team 2.",
+  "thoughtProcess": [
+    "Restate: deal people alternately into two teams and add up each team's weights.",
+    "Index the example: positions 0,2,4 go to team 1; 1,3 to team 2.",
+    "Pattern: even index versus odd index.",
+    "Keep two running totals and one loop.",
+    "Edge: one person means team 2 is empty, total 0."
+  ],
+  "constraints": [
+    "1 <= n <= 10^5",
+    "45 <= a[i] <= 100"
+  ],
+  "bruteForce": "The straightforward loop is already optimal.",
+  "optimized": "One pass: if the index is even add to team 1, otherwise team 2.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Single person (team 2 is 0)",
+    "Even versus odd length",
+    "Equal weights"
+  ],
+  "dryRun": "[50,60,60,45,70]: team1 = 50+60+70 = 180, team2 = 60+45 = 105.",
+  "interview": "Show the index parity check; no need for two arrays.",
+  "alternatives": [
+    "Two loops with step 2"
+  ],
+  "variations": [
+    "Alternating sum with + and -",
+    "Split array into two equal-sum teams"
+  ],
+  "test_cases": [
+    {
+      "input": "[50,60,60,45,70]",
+      "output": "[180,105]"
+    },
+    {
+      "input": "[100]",
+      "output": "[100,0]"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // People are split into two teams by turns: a[0] goes to team 1, a[1] to team 2, a[2] to team 1, ...\n    // Return {total weight of team 1, total weight of team 2}. For an empty array return {0, 0}.\n    public int[] alternatingSums(int[] a) {\n        // TODO: write your solution\n        return new int[] {0, 0};\n    }\n}\n",
+    "harness": "int[] a = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().alternatingSums(a)));",
+    "referenceSolution": "class Solution {\n    public int[] alternatingSums(int[] a) {\n        int[] res = new int[2];\n        for (int i = 0; i < a.length; i++) res[i % 2] += a[i];\n        return res;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[50,60,60,45,70]",
+        "expected": "[180,105]"
+      },
+      {
+        "input": "[100]",
+        "expected": "[100,0]"
+      },
+      {
+        "input": "[50,60]",
+        "expected": "[50,60]"
+      },
+      {
+        "input": "[1,2,3,4]",
+        "expected": "[4,6]"
+      },
+      {
+        "input": "[]",
+        "expected": "[0,0]",
+        "hidden": true
+      },
+      {
+        "input": "[10,20,30]",
+        "expected": "[40,20]",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Is Lucky' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-140",
+  "title": "Arcade Intro: Is Lucky",
+  "aliases": [
+    "Lucky ticket number"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math",
+    "Strings"
+  ],
+  "tags": [
+    "digits",
+    "split-in-half"
+  ],
+  "javaFile": "ArcadeIsLucky.java",
+  "testMethod": "arcadeIsLucky",
+  "description": "A ticket number with an even count of digits is called lucky when the digits of its first half add up to the same value as the digits of its second half. Given such a number n, decide whether it is lucky.",
+  "constraints": [
+    "10 <= n < 10^6",
+    "n has an even number of digits"
+  ],
+  "bruteForce": "Convert to digits, build two sub-arrays for the halves and sum each. Same asymptotics, just more allocations.",
+  "optimized": "Turn the number into a string, walk its digits once and add each digit to the left sum for the first half of positions and to the right sum for the rest. Compare the two sums.",
+  "complexity": {
+    "time": "O(d)",
+    "space": "O(d)"
+  },
+  "edgeCases": [
+    "Two-digit numbers (11 lucky, 10 not)",
+    "Zeros inside (1001)",
+    "Largest 6-digit number"
+  ],
+  "dryRun": "n=1230: halves are 1,2 and 3,0. 1+2=3 and 3+0=3, equal, so lucky.",
+  "interview": "Mention you can avoid the string by extracting digits with % 10, but you then need the digit count first. Strings are clearer.",
+  "alternatives": [
+    "Extract digits with % 10 and / 10 into an array",
+    "Two pointers from both ends adding digits"
+  ],
+  "variations": [
+    "Lucky number with odd digit count (ignore middle)",
+    "Count lucky tickets in a range"
+  ],
+  "thoughtProcess": [
+    "Restate: split the digits down the middle and ask if both halves add up to the same total.",
+    "Try 1230 by hand: left is 1+2=3, right is 3+0=3. Equal, so lucky.",
+    "Notice you only need two running totals, no need to store the halves.",
+    "Easiest way to get digits in order is to treat the number as text and read it character by character.",
+    "Decide the split point: half = length / 2. Positions before it go left, the rest go right.",
+    "Check tiny cases like 10 (1 vs 0) and numbers with zeros like 1001."
+  ],
+  "test_cases": [
+    {
+      "input": "1230",
+      "output": "true"
+    },
+    {
+      "input": "239017",
+      "output": "false"
+    },
+    {
+      "input": "1001",
+      "output": "true"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // n has an even number of digits. Return true when the sum of the digits of its\n    // first half equals the sum of the digits of its second half.\n    // Example: 1230 -> 1+2 == 3+0 -> true.\n    boolean isLucky(int n) {\n        // TODO\n        return false;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().isLucky(n)));",
+    "referenceSolution": "class Solution {\n    boolean isLucky(int n) {\n        String s = String.valueOf(n);\n        int half = s.length() / 2;\n        int a = 0, b = 0;\n        for (int i = 0; i < s.length(); i++) {\n            int d = s.charAt(i) - '0';\n            if (i < half) a += d; else b += d;\n        }\n        return a == b;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "1230",
+        "expected": "true"
+      },
+      {
+        "input": "239017",
+        "expected": "false"
+      },
+      {
+        "input": "1001",
+        "expected": "true"
+      },
+      {
+        "input": "10",
+        "expected": "false"
+      },
+      {
+        "input": "22",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "123321",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "1000",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

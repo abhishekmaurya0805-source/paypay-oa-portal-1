@@ -1,0 +1,111 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Digit Degree\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-108",
+  "title": "Arcade Intro: Digit Degree",
+  "aliases": [
+    "Additive persistence"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math",
+    "Simulation"
+  ],
+  "tags": [
+    "digit-sum",
+    "loop"
+  ],
+  "javaFile": "ArcadeDigitDegree.java",
+  "testMethod": "arcadeDigitDegree",
+  "description": "Replace a number with the sum of its digits again and again until a single digit remains. Return how many replacements it took (the digit degree).",
+  "constraints": [
+    "5 <= n <= 10^5"
+  ],
+  "bruteForce": "Convert to string at each step and sum characters; works the same.",
+  "optimized": "While n has at least two digits (n >= 10), compute the digit sum with % 10 and / 10, set n to it, and count a step.",
+  "complexity": {
+    "time": "O(log n) per step, very few steps",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Already one digit -> 0",
+    "100 -> 1 -> 1 step",
+    "91 -> 10 -> 1 -> 2 steps"
+  ],
+  "dryRun": "91: sum 9+1=10 (step 1). 10: sum 1+0=1 (step 2). Result 2.",
+  "interview": "Mention the digital root formula answers the final digit, but not the step count.",
+  "thoughtProcess": [
+    "Restate: keep adding digits until one digit is left, and count the rounds.",
+    "Hand example: 91 -> 10 -> 1 gives 2 rounds.",
+    "Each round needs a digit-sum helper: take the last digit with % 10, drop it with / 10.",
+    "Outer loop runs while the number is 10 or more.",
+    "Count each round.",
+    "Edge case: a single-digit input needs zero rounds."
+  ],
+  "alternatives": [
+    "String based digit summing",
+    "Recursion"
+  ],
+  "variations": [
+    "Add digits (digital root)",
+    "Happy number"
+  ],
+  "test_cases": [
+    {
+      "input": "100",
+      "output": "1"
+    },
+    {
+      "input": "91",
+      "output": "2"
+    },
+    {
+      "input": "5",
+      "output": "0"
+    }
+  ],
+  "related": [
+    "PP-111"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Repeatedly replace n by the sum of its digits until a single digit remains.\n    // Return how many replacements were needed (0 if n already has one digit).\n    public int digitDegree(int n) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().digitDegree(n)));",
+    "referenceSolution": "class Solution {\n    public int digitDegree(int n) {\n        int steps = 0;\n        while (n >= 10) {\n            int sum = 0;\n            while (n > 0) {\n                sum += n % 10;\n                n /= 10;\n            }\n            n = sum;\n            steps++;\n        }\n        return steps;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "100",
+        "expected": "1"
+      },
+      {
+        "input": "91",
+        "expected": "2"
+      },
+      {
+        "input": "5",
+        "expected": "0"
+      },
+      {
+        "input": "12345",
+        "expected": "2"
+      },
+      {
+        "input": "99",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "1000000000",
+        "expected": "1",
+        "hidden": true
+      }
+    ]
+  }
+}

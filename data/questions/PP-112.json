@@ -1,0 +1,105 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Extract Each Kth\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-112",
+  "title": "Arcade Intro: Extract Each Kth",
+  "aliases": [
+    "Remove every k-th element"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays"
+  ],
+  "tags": [
+    "filter",
+    "indexing"
+  ],
+  "javaFile": "ArcadeExtractEachKth.java",
+  "testMethod": "arcadeExtractEachKth",
+  "description": "Given an array and a positive integer k, remove every k-th element (counting positions from 1) and return the remaining elements in order.",
+  "constraints": [
+    "0 <= length <= 10^5",
+    "1 <= k <= 10^5"
+  ],
+  "bruteForce": "Repeatedly delete from a list with remove(index), which shifts elements: O(n^2).",
+  "optimized": "Walk through the array once. Using the 1-based position i+1, keep an element when (i+1) % k != 0. Collect kept elements into a result array.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "k = 1 removes everything",
+    "k larger than length removes nothing",
+    "Empty array"
+  ],
+  "dryRun": "[1,2,3,4,5,6], k=3: positions 3 and 6 removed -> [1,2,4,5].",
+  "interview": "Clarify 1-based counting. Show off-by-one handling with position = index + 1.",
+  "thoughtProcess": [
+    "Restate: drop every k-th element of the array.",
+    "Example: k=3 drops the 3rd, 6th, 9th items.",
+    "Index starts at 0 but counting starts at 1, so position = index + 1.",
+    "Keep an element when position % k is not zero.",
+    "Gather them in a new array and trim to the right size.",
+    "Edge cases: k=1 gives an empty array; k bigger than the length changes nothing."
+  ],
+  "alternatives": [
+    "Stream filter",
+    "In-place two-pointer compaction"
+  ],
+  "variations": [
+    "Remove element",
+    "Josephus"
+  ],
+  "test_cases": [
+    {
+      "input": "[1,2,3,4,5,6,7,8,9,10], 3",
+      "output": "[1,2,4,5,7,8,10]"
+    },
+    {
+      "input": "[1,2,3], 1",
+      "output": "[]"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Remove every k-th element (positions counted from 1) and return the rest in order.\n    // k >= 1; with k = 1 everything is removed and the result is [].\n    public int[] extractEachKth(int[] nums, int k) {\n        // TODO: write your solution\n        return new int[] {-1};\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nint k = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().extractEachKth(nums, k)));",
+    "referenceSolution": "class Solution {\n    public int[] extractEachKth(int[] nums, int k) {\n        List<Integer> kept = new ArrayList<>();\n        for (int i = 0; i < nums.length; i++) {\n            if ((i + 1) % k != 0) kept.add(nums[i]);\n        }\n        int[] result = new int[kept.size()];\n        for (int i = 0; i < result.length; i++) result[i] = kept.get(i);\n        return result;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,2,3,4,5,6,7,8,9,10]\n3",
+        "expected": "[1,2,4,5,7,8,10]"
+      },
+      {
+        "input": "[1,2,3]\n1",
+        "expected": "[]"
+      },
+      {
+        "input": "[1,2,3,4,5]\n2",
+        "expected": "[1,3,5]"
+      },
+      {
+        "input": "[3,4]\n5",
+        "expected": "[3,4]"
+      },
+      {
+        "input": "[7]\n1",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "input": "[5,6,7,8]\n4",
+        "expected": "[5,6,7]",
+        "hidden": true
+      }
+    ]
+  }
+}

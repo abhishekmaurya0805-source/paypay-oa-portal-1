@@ -1,0 +1,117 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Is MAC48 Address' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-141",
+  "title": "Arcade Intro: Is MAC48 Address",
+  "aliases": [
+    "Valid MAC address format"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Parsing"
+  ],
+  "tags": [
+    "validation",
+    "hex"
+  ],
+  "javaFile": "ArcadeIsMac48Address.java",
+  "testMethod": "arcadeIsMac48Address",
+  "description": "A MAC-48 address is written as six groups of two characters separated by single dashes, for example 00-1B-63-84-45-E6. Each group uses digits 0-9 or uppercase letters A-F. Given a string, decide whether it has exactly this format.",
+  "constraints": [
+    "Input is any printable string up to about 20 characters"
+  ],
+  "bruteForce": "Split on '-' and validate each group with a regex or Integer.parseInt; works but hides the rules and is easy to get wrong with lowercase or signs.",
+  "optimized": "A valid address has fixed length 17. Walk the characters: every character at index 2, 5, 8, 11, 14 must be '-', all other characters must be a digit or an uppercase A-F.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Wrong length",
+    "Lowercase hex letters",
+    "Colons instead of dashes",
+    "Letters beyond F such as Z",
+    "Empty string"
+  ],
+  "dryRun": "'00-1B-63-84-45-E6': length 17. Indices 2,5,8,11,14 are dashes. Remaining characters are 0,1,B,6,3,8,4,4,5,E,6 and all are valid hex.",
+  "interview": "State the format rules out loud first (length, dash positions, allowed alphabet). Note that Integer.parseInt(group,16) would wrongly accept lowercase and a leading minus.",
+  "alternatives": [
+    "Regex ^([0-9A-F]{2}-){5}[0-9A-F]{2}$",
+    "Split by dash and check each group"
+  ],
+  "variations": [
+    "Accept lowercase too",
+    "IPv4 address validation",
+    "Validate IPv6 groups"
+  ],
+  "thoughtProcess": [
+    "Restate: the string must look exactly like six pairs of hex characters joined by five dashes.",
+    "Count it out: 6*2 + 5 = 17 characters, so anything else fails at once.",
+    "Write the pattern by position: char, char, dash, char, char, dash, ... Dashes sit at indexes 2, 5, 8, 11, 14.",
+    "That means index % 3 == 2 is a dash position and everything else is a hex character.",
+    "Decide what hex means here: 0-9 or A-F uppercase only.",
+    "Test the traps: lowercase letters, colons, a letter like Z, and a too-short string."
+  ],
+  "test_cases": [
+    {
+      "input": "\"00-1B-63-84-45-E6\"",
+      "output": "true"
+    },
+    {
+      "input": "\"Z1-1B-63-84-45-E6\"",
+      "output": "false"
+    },
+    {
+      "input": "\"00-1B-63-84-45\"",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true when s is exactly six groups of two characters separated by single dashes,\n    // where every character is a digit 0-9 or an UPPERCASE letter A-F.\n    // Example: \"00-1B-63-84-45-E6\" -> true, \"00-1B-63-84-45\" -> false.\n    boolean isMAC48Address(String s) {\n        // TODO\n        return false;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().isMAC48Address(s)));",
+    "referenceSolution": "class Solution {\n    boolean isMAC48Address(String s) {\n        if (s.length() != 17) return false;\n        for (int i = 0; i < 17; i++) {\n            char c = s.charAt(i);\n            if (i % 3 == 2) {\n                if (c != '-') return false;\n            } else if (!((c >= '0' && c <= '9') || (c >= 'A' && c <= 'F'))) {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"00-1B-63-84-45-E6\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"Z1-1B-63-84-45-E6\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"00-1B-63-84-45\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"12-34-56-78-9A-BC\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"12-34-56-78-9A-bC\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"12-34-56-78-9A-BC-\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"12:34:56:78:9A:BC\"",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

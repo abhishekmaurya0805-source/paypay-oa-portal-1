@@ -1,0 +1,111 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Phone Call' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-161",
+  "title": "Arcade Intro: Phone Call",
+  "aliases": [
+    "Longest affordable call"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math",
+    "Simulation"
+  ],
+  "tags": [
+    "pricing",
+    "greedy"
+  ],
+  "javaFile": "ArcadePhoneCall.java",
+  "testMethod": "arcadePhoneCall",
+  "description": "A phone call is priced per minute: the first minute costs min1, minutes two to ten each cost min2_1, and every minute from the eleventh on costs min2_10. With s money available, find the largest whole number of minutes you can afford.",
+  "constraints": [
+    "1 <= min1, min2_1, min2_10 <= 10",
+    "0 <= s <= 1000"
+  ],
+  "bruteForce": "This direct simulation is the standard approach given the small limits.",
+  "optimized": "Buy minutes one at a time. Work out the price of the next minute from its number, stop when you cannot afford it, otherwise subtract the price and count it.",
+  "complexity": {
+    "time": "O(s / min price)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Cannot afford even the first minute",
+    "Money exactly enough for a minute",
+    "More than 10 minutes",
+    "Long call"
+  ],
+  "dryRun": "min1=3, min2_1=1, min2_10=2, s=20: minute 1 costs 3 (17 left), minutes 2-10 cost 9 (8 left), minutes 11..14 cost 2 each. Answer 14.",
+  "interview": "Alternatively compute in three tiers with division. Be careful to cap the tier sizes.",
+  "alternatives": [
+    "Tier arithmetic with min and division"
+  ],
+  "variations": [
+    "Call with different rate per time of day",
+    "Taxi fare calculation"
+  ],
+  "thoughtProcess": [
+    "Restate: the price per minute changes after minute 1 and after minute 10; how many minutes can the money buy?",
+    "Work an example by hand, paying minute by minute.",
+    "Pricing depends only on the minute number, so decide the price from it.",
+    "Loop: if money is less than the next price, stop; otherwise pay and count it.",
+    "Return the count.",
+    "Check not even the first minute affordable, and going past minute 10."
+  ],
+  "test_cases": [
+    {
+      "input": "3,1,2,20",
+      "output": "14"
+    },
+    {
+      "input": "5,1,1,4",
+      "output": "0"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Minute 1 costs min1, minutes 2..10 each cost min2_1, minutes 11+ each cost min2_10.\n    // With s money, return the largest whole number of minutes you can afford (0 if none).\n    public int phoneCall(int min1, int min2_1, int min2_10, int s) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int min1 = JIO.integer(in.nextLine());\nint a = JIO.integer(in.nextLine());\nint b = JIO.integer(in.nextLine());\nint s = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().phoneCall(min1, a, b, s)));",
+    "referenceSolution": "class Solution {\n    public int phoneCall(int min1, int min2_1, int min2_10, int s) {\n        int minutes = 0;\n        int money = s;\n        while (true) {\n            int cost = minutes == 0 ? min1 : (minutes < 10 ? min2_1 : min2_10);\n            if (money < cost) break;\n            money -= cost;\n            minutes++;\n        }\n        return minutes;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "3\n1\n2\n20",
+        "expected": "14"
+      },
+      {
+        "input": "5\n1\n1\n4",
+        "expected": "0"
+      },
+      {
+        "input": "2\n2\n1\n20",
+        "expected": "10"
+      },
+      {
+        "input": "10\n1\n2\n22",
+        "expected": "11"
+      },
+      {
+        "input": "1\n1\n1\n0",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "1\n1\n1\n1000",
+        "expected": "1000",
+        "hidden": true
+      },
+      {
+        "input": "3\n1\n2\n12",
+        "expected": "10",
+        "hidden": true
+      }
+    ]
+  }
+}

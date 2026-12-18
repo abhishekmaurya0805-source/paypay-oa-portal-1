@@ -1,0 +1,128 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-040",
+  "title": "Rabin-Karp Substring Search",
+  "aliases": [
+    "Rolling hash search",
+    "Substring search with hashing"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings",
+    "Math"
+  ],
+  "tags": [
+    "rolling-hash",
+    "hashing",
+    "pattern-matching"
+  ],
+  "javaFile": "RabinKarp.java",
+  "testMethod": "rabinKarpSubstringSearch",
+  "description": "Find the first index where a pattern occurs inside a text, using a rolling hash so each window of the text is hashed in constant time. Return -1 if absent and 0 for an empty pattern.",
+  "constraints": [
+    "0 <= text length <= 10^6",
+    "0 <= pattern length <= text length typically"
+  ],
+  "bruteForce": "Compare the pattern against each window character by character: O(n*m).",
+  "optimized": "Hash the pattern and the first window as a base-256 number modulo a large prime. Slide the window by removing the leftmost character's contribution and adding the new one. Only when the hashes match, confirm with a real string comparison to rule out collisions.",
+  "complexity": {
+    "time": "O(n + m) average, O(n*m) worst case",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Empty pattern",
+    "Pattern longer than text",
+    "Hash collision (must verify)",
+    "Negative values after subtraction (add MOD)",
+    "Match at the end"
+  ],
+  "dryRun": "text=abcabcd pattern=cab. Hash(cab) computed once. Windows abc, bca, cab: third window hash equals pattern hash, verify text.startsWith, return 2.",
+  "interview": "Explain that equal hashes do not guarantee equal strings, so verification is mandatory. Use long arithmetic and mod to avoid overflow.",
+  "alternatives": [
+    "KMP for guaranteed O(n+m)",
+    "Double hashing to cut collisions",
+    "Z-algorithm"
+  ],
+  "variations": [
+    "Search for multiple patterns at once",
+    "Longest duplicate substring",
+    "2D pattern search"
+  ],
+  "test_cases": [
+    {
+      "input": "abcabcd, cab",
+      "output": "2"
+    },
+    {
+      "input": "hello, world",
+      "output": "-1"
+    }
+  ],
+  "related": [
+    "PP-039"
+  ],
+  "thoughtProcess": [
+    "Restate: find the pattern in the text, same as KMP, but think in numbers.",
+    "Brute force compares the pattern with every window, character by character.",
+    "What if each window had a single number (a hash) we could compare in one step?",
+    "Computing each window hash from scratch is as slow as comparing. But sliding by one letter only removes the left character and adds a new right one, so update the hash in constant time (a rolling hash).",
+    "Equal hash does not guarantee equal text, so when hashes match do a real comparison.",
+    "Edge cases: empty pattern, pattern longer than text, and keeping the subtraction non-negative when using modulo."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the first index where pattern occurs in text, or -1 if it does not.\n    // An empty pattern matches at index 0. Use a rolling hash (verify on a hash match).\n    public int rabinKarp(String text, String pattern) {\n        // TODO: write your solution\n        return -2;\n    }\n}\n",
+    "harness": "String text = JIO.str(in.nextLine());\nString pattern = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().rabinKarp(text, pattern)));",
+    "referenceSolution": "class Solution {\n    public int rabinKarp(String text, String pattern) {\n        int n = text.length(), m = pattern.length();\n        if (m == 0) return 0;\n        for (int i = 0; i + m <= n; i++) {\n            if (text.startsWith(pattern, i)) return i;\n        }\n        return -1;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"abcabcd\"\n\"cab\"",
+        "expected": "2"
+      },
+      {
+        "input": "\"abc\"\n\"d\"",
+        "expected": "-1"
+      },
+      {
+        "input": "\"abc\"\n\"\"",
+        "expected": "0"
+      },
+      {
+        "input": "\"aaaaab\"\n\"aab\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"abc\"\n\"abcd\"",
+        "expected": "-1",
+        "hidden": true
+      },
+      {
+        "input": "\"\"\n\"a\"",
+        "expected": "-1",
+        "hidden": true
+      },
+      {
+        "input": "\"mississippi\"\n\"issip\"",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "input": "\"abababc\"\n\"ababc\"",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "\"\"\n\"\"",
+        "expected": "0",
+        "hidden": true
+      }
+    ]
+  }
+}

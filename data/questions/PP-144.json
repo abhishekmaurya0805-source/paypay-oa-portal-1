@@ -1,0 +1,105 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Longest Digits Prefix' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-144",
+  "title": "Arcade Intro: Longest Digits Prefix",
+  "aliases": [
+    "Leading digits of a string"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "prefix",
+    "scan"
+  ],
+  "javaFile": "ArcadeLongestDigitsPrefix.java",
+  "testMethod": "arcadeLongestDigitsPrefix",
+  "description": "Given a string, return the longest prefix that consists only of digits. If the string does not start with a digit, return an empty string.",
+  "constraints": [
+    "0 <= length <= 35"
+  ],
+  "bruteForce": "Check every prefix length from longest to shortest and test whether all characters are digits; O(n^2).",
+  "optimized": "Move an index forward from the start while the character is a digit; stop at the first non-digit. The answer is the substring from 0 to that index.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "No leading digit",
+    "Entire string digits",
+    "Empty string",
+    "Digits again after letters (ignored)"
+  ],
+  "dryRun": "'123aa1': indexes 0,1,2 are digits, index 3 is 'a', so stop at 3 and return '123'.",
+  "interview": "Ask whether non-ASCII digits count; Character.isDigit accepts them, so use an explicit range if only 0-9 are intended.",
+  "alternatives": [
+    "Regex ^\\d*",
+    "Loop and build with StringBuilder"
+  ],
+  "variations": [
+    "Longest alphabetic prefix",
+    "Parse an integer prefix (atoi)"
+  ],
+  "thoughtProcess": [
+    "Restate: read from the left and keep going as long as you see digits.",
+    "Example 123aa1: 1, 2, 3 are digits, then 'a' ends it, so the answer is 123.",
+    "This is one pass with a single index, no data structure needed.",
+    "Loop condition: stay inside the string AND the current character is a digit.",
+    "Return the substring from 0 up to the stop index.",
+    "Check the empty string and a string with no digits at the start."
+  ],
+  "test_cases": [
+    {
+      "input": "\"123aa1\"",
+      "output": "\"123\""
+    },
+    {
+      "input": "\"abc1\"",
+      "output": "\"\""
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the longest prefix of s made only of digits (\"\" if s does not start with a digit).\n    // \"123aa1\" -> \"123\", \"abc1\" -> \"\".\n    String longestDigitsPrefix(String s) {\n        // TODO\n        return null;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().longestDigitsPrefix(s)));",
+    "referenceSolution": "class Solution {\n    String longestDigitsPrefix(String s) {\n        int i = 0;\n        while (i < s.length() && Character.isDigit(s.charAt(i))) i++;\n        return s.substring(0, i);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"123aa1\"",
+        "expected": "\"123\""
+      },
+      {
+        "input": "\"abc1\"",
+        "expected": "\"\""
+      },
+      {
+        "input": "\"12345\"",
+        "expected": "\"12345\""
+      },
+      {
+        "input": "\"0a\"",
+        "expected": "\"0\""
+      },
+      {
+        "input": "\"\"",
+        "expected": "\"\"",
+        "hidden": true
+      },
+      {
+        "input": "\"1a2\"",
+        "expected": "\"1\"",
+        "hidden": true
+      }
+    ]
+  }
+}

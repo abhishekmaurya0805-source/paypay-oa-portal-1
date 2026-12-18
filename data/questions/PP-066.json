@@ -1,0 +1,105 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-066",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Alphabetic Shift",
+  "aliases": [
+    "alphabeticShift",
+    "Alphabetic Shift"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "character-math",
+    "caesar"
+  ],
+  "javaFile": "ArcadeAlphabeticShift.java",
+  "testMethod": "arcadeAlphabeticShift",
+  "description": "Given a string of lowercase letters, replace every letter with the next one in the alphabet; 'z' becomes 'a'.",
+  "thoughtProcess": [
+    "Restate: move each letter one step forward, with z looping back to a.",
+    "Do \"crazy\" by hand letter by letter.",
+    "Characters are numbers, so adding 1 gives the next letter.",
+    "The only special letter is z.",
+    "Use a StringBuilder to collect the result."
+  ],
+  "constraints": [
+    "1 <= length <= 100",
+    "lowercase English letters only"
+  ],
+  "bruteForce": "Look up each letter's position in a 26-letter string and take the next one.",
+  "optimized": "Loop over characters: if 'z' append 'a', otherwise append (char)(c+1).",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Letter z wraps to a",
+    "Single character",
+    "All z",
+    "Empty string"
+  ],
+  "dryRun": "\"crazy\": c->d, r->s, a->b, z->a, y->z gives \"dsbaz\".",
+  "interview": "Mention modular form: 'a' + (c - 'a' + 1) % 26.",
+  "alternatives": [
+    "Use (c - 'a' + 1) % 26"
+  ],
+  "variations": [
+    "Caesar cipher with shift k",
+    "Shift only letters in mixed text"
+  ],
+  "test_cases": [
+    {
+      "input": "\"crazy\"",
+      "output": "\"dsbaz\""
+    },
+    {
+      "input": "\"z\"",
+      "output": "\"a\""
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Replace every lowercase letter with the next letter of the alphabet; 'z' becomes 'a'.\n    public String alphabeticShift(String inputString) {\n        // TODO: write your solution\n        return inputString;\n    }\n}\n",
+    "harness": "String inputString = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().alphabeticShift(inputString)));",
+    "referenceSolution": "class Solution {\n    public String alphabeticShift(String inputString) {\n        StringBuilder sb = new StringBuilder();\n        for (char c : inputString.toCharArray()) sb.append(c == 'z' ? 'a' : (char) (c + 1));\n        return sb.toString();\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"crazy\"",
+        "expected": "\"dsbaz\""
+      },
+      {
+        "input": "\"z\"",
+        "expected": "\"a\""
+      },
+      {
+        "input": "\"a\"",
+        "expected": "\"b\""
+      },
+      {
+        "input": "\"abcxyz\"",
+        "expected": "\"bcdyza\""
+      },
+      {
+        "input": "\"\"",
+        "expected": "\"\"",
+        "hidden": true
+      },
+      {
+        "input": "\"zzz\"",
+        "expected": "\"aaa\"",
+        "hidden": true
+      }
+    ]
+  }
+}

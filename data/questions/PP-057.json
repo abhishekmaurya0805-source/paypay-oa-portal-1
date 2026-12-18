@@ -1,0 +1,115 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-057",
+  "title": "Meeting Rooms (Minimum Rooms)",
+  "aliases": [
+    "Meeting Rooms II",
+    "Minimum conference rooms"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Arrays",
+    "Sorting",
+    "Greedy"
+  ],
+  "tags": [
+    "intervals",
+    "sweep",
+    "two-pointers"
+  ],
+  "javaFile": "MeetingRooms.java",
+  "testMethod": "meetingRoomsMinimum",
+  "description": "Given meetings as {start, end} pairs, find the minimum number of rooms needed so no two overlapping meetings share a room. A meeting ending at time t does not overlap with one starting at t.",
+  "constraints": [
+    "0 <= n <= 10^5",
+    "start < end"
+  ],
+  "bruteForce": "At each meeting's start time count how many meetings are running, and take the largest count: O(n^2).",
+  "optimized": "Sort all start times and all end times separately. Sweep through the starts; before counting a new meeting, free a room for every end time that is at or before this start. The highest number of rooms in use at any moment is the answer.",
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "No meetings (0)",
+    "Meetings that touch (1 room)",
+    "Fully nested meetings",
+    "All meetings identical",
+    "Unsorted input"
+  ],
+  "dryRun": "[[0,30],[5,10],[15,20]]: starts 0,5,15; ends 10,20,30. Start 0: rooms 1. Start 5: no end <= 5, rooms 2. Start 15: end 10 freed, rooms 2. Max is 2.",
+  "interview": "State the touching rule explicitly. Mention the min-heap alternative (heap of end times) as the other common solution.",
+  "alternatives": [
+    "Min-heap of end times",
+    "Sweep line with +1/-1 events"
+  ],
+  "variations": [
+    "Meeting Rooms I (can one person attend all?)",
+    "Return the room assignment",
+    "Car pooling",
+    "My Calendar"
+  ],
+  "test_cases": [
+    {
+      "input": "[[0,30],[5,10],[15,20]]",
+      "output": "2"
+    },
+    {
+      "input": "[[7,10],[2,4]]",
+      "output": "1"
+    }
+  ],
+  "related": [
+    "PP-003",
+    "PP-051"
+  ],
+  "thoughtProcess": [
+    "Restate: how many rooms are needed at the busiest moment?",
+    "Brute force: at every meeting's start, count how many meetings are running. That is quadratic.",
+    "Notice we only need the peak number of overlapping meetings, not which meetings overlap.",
+    "Sort starts and ends separately. Each start adds a room; each end that has passed gives one back.",
+    "Walk through the starts in order, first releasing rooms whose end time is at or before this start, then adding one. Track the maximum.",
+    "Edge cases: no meetings, meetings that merely touch, nested meetings."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Each meeting is {start, end}. Return the minimum number of rooms so no two overlapping meetings share one.\n    // A meeting ending at t does not overlap one starting at t. No meetings needs 0 rooms. Input is unsorted.\n    public int minMeetingRooms(int[][] meetings) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int[][] meetings = JIO.grid(in.nextLine());\nJIO.result(JIO.out(new Solution().minMeetingRooms(meetings)));",
+    "referenceSolution": "class Solution {\n    public int minMeetingRooms(int[][] meetings) {\n        int n = meetings.length;\n        int[] starts = new int[n], ends = new int[n];\n        for (int i = 0; i < n; i++) {\n            starts[i] = meetings[i][0];\n            ends[i] = meetings[i][1];\n        }\n        Arrays.sort(starts);\n        Arrays.sort(ends);\n        int rooms = 0, endIdx = 0;\n        for (int i = 0; i < n; i++) {\n            if (starts[i] >= ends[endIdx]) endIdx++; // a room frees up\n            else rooms++;\n        }\n        return rooms;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[[0,30],[5,10],[15,20]]",
+        "expected": "2"
+      },
+      {
+        "input": "[[7,10],[2,4]]",
+        "expected": "1"
+      },
+      {
+        "input": "[]",
+        "expected": "0"
+      },
+      {
+        "input": "[[1,5],[5,10]]",
+        "expected": "1"
+      },
+      {
+        "input": "[[1,10],[2,9],[3,8],[4,7]]",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "input": "[[1,4],[2,5],[4,6],[5,8]]",
+        "expected": "2",
+        "hidden": true
+      }
+    ]
+  }
+}

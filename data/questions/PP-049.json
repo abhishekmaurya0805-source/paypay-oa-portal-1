@@ -1,0 +1,117 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-049",
+  "title": "Extract and Reverse Even Numbers",
+  "aliases": [
+    "Reverse digits of even numbers",
+    "Even numbers reversed as comma list"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Math",
+    "Strings"
+  ],
+  "tags": [
+    "gca",
+    "digits",
+    "string-building"
+  ],
+  "javaFile": "ExtractReverseEven.java",
+  "testMethod": "extractAndReverseEvenNumbers",
+  "description": "From an integer array keep only the even numbers, reverse the digits of each, and return them as one comma-separated string. Input order is kept. Negative evens keep their sign (-120 becomes -21), trailing zeros disappear (120 becomes 21), and null or no evens gives an empty string.",
+  "constraints": [
+    "0 <= n <= 10^5",
+    "values fit in int, negatives allowed"
+  ],
+  "bruteForce": "No separate brute force; filter, reverse, join is already linear.",
+  "optimized": "For each number test n % 2 == 0. Reverse its absolute value by repeatedly taking the last digit (value % 10) and appending it to a reversed total, then restore the sign. Collect results in a list and join with commas.",
+  "complexity": {
+    "time": "O(n * d), d = digits per number",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Null or empty input",
+    "No even numbers",
+    "Zero",
+    "Negative even numbers",
+    "Trailing zeros",
+    "Integer.MIN_VALUE (reversal needs long)"
+  ],
+  "dryRun": "[120,3,24,7,6]: evens are 120, 24, 6. Reversed: 21, 42, 6. Result \"21,42,6\".",
+  "interview": "Clarify the spec before coding: order, sign handling, zero. Use long during reversal to avoid overflow.",
+  "alternatives": [
+    "Reverse via StringBuilder then parse"
+  ],
+  "variations": [
+    "Reverse only odd numbers",
+    "Sort before joining",
+    "Reverse integer with overflow check"
+  ],
+  "test_cases": [
+    {
+      "input": "[120,3,24,7,6]",
+      "output": "\"21,42,6\""
+    },
+    {
+      "input": "[-120,0]",
+      "output": "\"-21,0\""
+    },
+    {
+      "input": "[1,3,5]",
+      "output": "\"\""
+    }
+  ],
+  "related": [
+    "PP-048"
+  ],
+  "thoughtProcess": [
+    "Restate: filter evens, flip each number's digits, print them with commas.",
+    "Break it into three tiny jobs: is it even, how to reverse digits, how to join.",
+    "Even test: n % 2 == 0. In Java -4 % 2 is 0, so negatives work too.",
+    "Reverse digits with a loop: take the last digit (value % 10), add it to the end of the new number, drop it from the old one.",
+    "Work on the absolute value, then put the minus sign back. Use long, because the absolute value of the smallest int does not fit in an int.",
+    "Edge cases: null, empty, no evens, zero, and numbers ending in zero."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Keep only the even numbers (in input order), reverse the digits of each and join with commas.\n    // Negative numbers keep their sign (-120 -> -21), trailing zeros vanish (120 -> 21), 0 stays 0.\n    // No even numbers gives an empty string.\n    public String extractReverseEven(int[] nums) {\n        // TODO: write your solution\n        return \"TODO\";\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().extractReverseEven(nums)));",
+    "referenceSolution": "class Solution {\n    public String extractReverseEven(int[] nums) {\n        StringBuilder sb = new StringBuilder();\n        for (int x : nums) {\n            if (x % 2 != 0) continue;\n            long abs = Math.abs((long) x);\n            long reversed = Long.parseLong(new StringBuilder(String.valueOf(abs)).reverse().toString());\n            if (sb.length() > 0) sb.append(\",\");\n            sb.append(x < 0 ? -reversed : reversed);\n        }\n        return sb.toString();\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[120,3,24,7,6]",
+        "expected": "\"21,42,6\""
+      },
+      {
+        "input": "[-120,0]",
+        "expected": "\"-21,0\""
+      },
+      {
+        "input": "[1,3,5]",
+        "expected": "\"\""
+      },
+      {
+        "input": "[]",
+        "expected": "\"\""
+      },
+      {
+        "input": "[100,-4,2000]",
+        "expected": "\"1,-4,2\"",
+        "hidden": true
+      },
+      {
+        "input": "[-12,15,18]",
+        "expected": "\"-21,81\"",
+        "hidden": true
+      }
+    ]
+  }
+}

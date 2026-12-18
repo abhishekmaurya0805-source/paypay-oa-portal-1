@@ -1,0 +1,120 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-025",
+  "title": "Subset Sum",
+  "aliases": [
+    "Subset sum problem",
+    "Can a subset reach a target"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Dynamic Programming",
+    "Arrays"
+  ],
+  "tags": [
+    "dp",
+    "knapsack",
+    "boolean-table"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "SubsetSum.java",
+  "testMethod": "subsetSumCases",
+  "description": "Given non-negative integers and a target, decide whether some subset of the numbers (each used at most once) adds up exactly to the target.",
+  "constraints": [
+    "0 <= n <= 200",
+    "0 <= target <= 10^4",
+    "non-negative values"
+  ],
+  "thoughtProcess": [
+    "Restate: choose some numbers (each once) that sum to the target.",
+    "Each number has two choices, take or skip, which gives 2^n combinations if we try them all.",
+    "Many different choices lead to the same running total; we only care whether a total is possible.",
+    "So track the set of reachable totals from 0 to target as a boolean array.",
+    "For each number, mark new totals formed by adding it to existing ones. Go from big totals down so one number is not used twice.",
+    "Edge cases: target 0 is trivially true; empty array only reaches 0."
+  ],
+  "bruteForce": "Try take / skip for each number recursively: O(2^n).",
+  "optimized": "Keep a boolean array reachable[s] saying whether sum s can be formed. For each number, update sums from high to low (so a number is not reused): reachable[s] |= reachable[s - value]. O(n * target).",
+  "complexity": {
+    "time": "O(n * target)",
+    "space": "O(target)"
+  },
+  "edgeCases": [
+    "Target 0 (always true, empty subset)",
+    "Empty array",
+    "Number larger than target",
+    "Cannot reuse one element",
+    "Zeros in the array"
+  ],
+  "dryRun": "[3,4,5], target 9: reachable{0}; after 3 -> {0,3}; after 4 -> {0,3,4,7}; after 5 -> {...,5,8,9}. 9 reachable -> true.",
+  "interview": "Explain why the inner loop goes downward. Mention this is the 0/1 knapsack family and is pseudo-polynomial (NP-complete in general).",
+  "alternatives": [
+    "2D table dp[i][s]",
+    "Bitset shifting",
+    "Meet in the middle for large values"
+  ],
+  "variations": [
+    "Partition equal subset sum",
+    "Count subsets with sum",
+    "Coin change"
+  ],
+  "test_cases": [
+    {
+      "input": "[3,34,4,12,5,2], 9",
+      "output": "true"
+    },
+    {
+      "input": "[5], 10",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-006",
+    "PP-008"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if some subset of nums (each element used at most once) sums exactly to target.\n    // nums are non-negative. The empty subset sums to 0, so target 0 is always true.\n    public boolean subsetSum(int[] nums, int target) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nint target = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().subsetSum(nums, target)));",
+    "referenceSolution": "class Solution {\n    public boolean subsetSum(int[] nums, int target) {\n        boolean[] reachable = new boolean[target + 1];\n        reachable[0] = true;\n        for (int x : nums) {\n            for (int s = target; s >= x; s--) {\n                if (reachable[s - x]) {\n                    reachable[s] = true;\n                }\n            }\n        }\n        return reachable[target];\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[3,34,4,12,5,2]\n9",
+        "expected": "true"
+      },
+      {
+        "input": "[5]\n10",
+        "expected": "false"
+      },
+      {
+        "input": "[]\n0",
+        "expected": "true"
+      },
+      {
+        "input": "[1,2,3]\n7",
+        "expected": "false"
+      },
+      {
+        "input": "[2,4,6]\n0",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "[1,5,11,5]\n11",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "[3,7]\n5",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

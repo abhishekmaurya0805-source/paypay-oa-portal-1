@@ -1,0 +1,116 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-014",
+  "title": "Remove Duplicates",
+  "aliases": [
+    "Unique elements preserving order",
+    "Deduplicate array"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "HashMap"
+  ],
+  "tags": [
+    "set",
+    "order-preserving"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "RemoveDuplicates.java",
+  "testMethod": "removeDuplicatesKeepsFirstOrder",
+  "description": "Given an array of integers, return a new array where every value appears once, keeping the order of first appearances.",
+  "constraints": [
+    "0 <= n <= 10^5",
+    "Integers fit in int"
+  ],
+  "thoughtProcess": [
+    "Restate: keep each value once, and keep the first one's position.",
+    "Brute force: for each element, look through what you already kept. Simple, but that inner look-up is a full scan.",
+    "The wasteful part is asking the same question 'have I seen this?' using a slow search.",
+    "A set answers that question in constant time on average.",
+    "A plain HashSet loses order, but LinkedHashSet remembers it, which is exactly the requirement.",
+    "Edge cases: empty input, everything identical, nothing repeated."
+  ],
+  "bruteForce": "For every element, scan the result built so far to see if it is already there. O(n^2).",
+  "optimized": "Use a LinkedHashSet: it ignores repeated adds and remembers insertion order, so iterating it gives the answer. O(n).",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty array",
+    "All elements equal",
+    "Already unique",
+    "Duplicates far apart"
+  ],
+  "dryRun": "[3,1,3,2,1,2]: add 3,1; 3 ignored; add 2; 1 and 2 ignored -> [3,1,2].",
+  "interview": "Ask if the array is sorted: then a two-pointer in-place solution uses O(1) space. Ask if order must be preserved.",
+  "alternatives": [
+    "HashSet + separate list",
+    "If sorted: two pointers in place",
+    "Stream distinct()"
+  ],
+  "variations": [
+    "Remove duplicates from a sorted array in place",
+    "Remove duplicates keeping last occurrence",
+    "Remove duplicates from a linked list"
+  ],
+  "test_cases": [
+    {
+      "input": "[3,1,3,2,1,2]",
+      "output": "[3,1,2]"
+    },
+    {
+      "input": "[5,5,5]",
+      "output": "[5]"
+    }
+  ],
+  "related": [
+    "PP-001"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return a new array where each value appears once, keeping the order of first appearances.\n    // An empty array gives an empty array.\n    public int[] removeDuplicates(int[] nums) {\n        // TODO: write your solution\n        return nums;\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().removeDuplicates(nums)));",
+    "referenceSolution": "class Solution {\n    public int[] removeDuplicates(int[] nums) {\n        Set<Integer> seen = new LinkedHashSet<>(); // keeps insertion order\n        for (int n : nums) seen.add(n);\n        int[] result = new int[seen.size()];\n        int i = 0;\n        for (int n : seen) result[i++] = n;\n        return result;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[3,1,3,2,1,2]",
+        "expected": "[3,1,2]"
+      },
+      {
+        "input": "[5,5,5]",
+        "expected": "[5]"
+      },
+      {
+        "input": "[1,2,3]",
+        "expected": "[1,2,3]"
+      },
+      {
+        "input": "[2,1,2,1]",
+        "expected": "[2,1]"
+      },
+      {
+        "input": "[]",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "input": "[-1,0,-1,0]",
+        "expected": "[-1,0]",
+        "hidden": true
+      },
+      {
+        "input": "[9]",
+        "expected": "[9]",
+        "hidden": true
+      }
+    ]
+  }
+}

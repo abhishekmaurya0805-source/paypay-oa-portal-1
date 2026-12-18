@@ -1,0 +1,97 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "No public candidate report was found for this problem (see research/references). It is a common OA-style problem matching the requested topic areas and is NOT confirmed as a PayPay question.",
+  "id": "PP-010",
+  "title": "Subsets (Power Set)",
+  "aliases": [
+    "All combinations of a set",
+    "Generate all subsets"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Backtracking",
+    "Arrays",
+    "Bit Manipulation"
+  ],
+  "tags": [
+    "recursion",
+    "power-set"
+  ],
+  "javaFile": "Subsets.java",
+  "testMethod": "subsets",
+  "description": "Given an array of distinct integers, return all possible subsets, in any order.",
+  "constraints": [
+    "1 <= n <= 10",
+    "elements are distinct"
+  ],
+  "bruteForce": "Iterate all bitmasks 0..2^n-1 and build each subset (also optimal in output size).",
+  "optimized": "Backtracking: record the current path at every node, then for each later index choose it, recurse, and undo.",
+  "complexity": {
+    "time": "O(n * 2^n)",
+    "space": "O(n) recursion depth, excluding output"
+  },
+  "edgeCases": [
+    "Empty input yields [[]]",
+    "Must copy the path before storing",
+    "Duplicates need sorting + skip (Subsets II)"
+  ],
+  "dryRun": "[1,2,3]: emit [], then [1], [1,2], [1,2,3], [1,3], [2], [2,3], [3] = 8 subsets.",
+  "interview": "Present both bitmask and backtracking. Follow-up with duplicates (Subsets II), combinations of size k, permutations.",
+  "alternatives": [
+    "Bitmask enumeration",
+    "Iterative doubling: for each element, append it to copies of existing subsets"
+  ],
+  "variations": [
+    "Subsets II",
+    "Combinations",
+    "Permutations",
+    "Combination Sum"
+  ],
+  "test_cases": [
+    {
+      "input": "[1,2,3]",
+      "output": "8 subsets"
+    }
+  ],
+  "related": [
+    "PP-011",
+    "PP-006"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return every subset (the power set) of nums, which holds distinct integers.\n    // Includes the empty subset and the full set. For deterministic checking the tests\n    // sort each subset ascending and sort the list of subsets lexicographically\n    // before comparing, so you may return them in any order.\n    public List<List<Integer>> subsets(int[] nums) {\n        // TODO: write your solution\n        return new ArrayList<>();\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nList<List<Integer>> result = new ArrayList<>();\nfor (List<Integer> subset : new Solution().subsets(nums)) {\n    List<Integer> copy = new ArrayList<>(subset);\n    Collections.sort(copy);\n    result.add(copy);\n}\n// canonical order: lexicographic, a prefix comes first\nCollections.sort(result, (a, b) -> {\n    for (int i = 0; i < Math.min(a.size(), b.size()); i++) {\n        if (!a.get(i).equals(b.get(i))) return Integer.compare(a.get(i), b.get(i));\n    }\n    return Integer.compare(a.size(), b.size());\n});\nJIO.result(JIO.outAny(result));",
+    "referenceSolution": "class Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        List<List<Integer>> result = new ArrayList<>();\n        result.add(new ArrayList<>()); // start with the empty subset\n        for (int n : nums) {\n            int size = result.size();\n            for (int i = 0; i < size; i++) {\n                List<Integer> withN = new ArrayList<>(result.get(i));\n                withN.add(n);\n                result.add(withN);\n            }\n        }\n        return result;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,2,3]",
+        "expected": "[[],[1],[1,2],[1,2,3],[1,3],[2],[2,3],[3]]"
+      },
+      {
+        "input": "[0]",
+        "expected": "[[],[0]]"
+      },
+      {
+        "input": "[]",
+        "expected": "[[]]"
+      },
+      {
+        "input": "[2,1]",
+        "expected": "[[],[1],[1,2],[2]]"
+      },
+      {
+        "input": "[5,-1]",
+        "expected": "[[],[-1],[-1,5],[5]]",
+        "hidden": true
+      },
+      {
+        "input": "[4,1,3]",
+        "expected": "[[],[1],[1,3],[1,3,4],[1,4],[3],[3,4],[4]]",
+        "hidden": true
+      }
+    ]
+  }
+}

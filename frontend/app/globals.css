@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+.shiki, .shiki span { color: var(--shiki-light); background-color: transparent; }
+.dark .shiki, .dark .shiki span { color: var(--shiki-dark); }
+.shiki { padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.55; }

@@ -1,0 +1,119 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-053",
+  "title": "String Compression",
+  "aliases": [
+    "Run-length encoding",
+    "Compress repeated characters"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "gca",
+    "run-length",
+    "two-pointers"
+  ],
+  "javaFile": "StringCompression.java",
+  "testMethod": "stringCompressionRuns",
+  "description": "Compress a string by replacing every run of the same character with the character followed by the run length, so \"aaabb\" becomes \"a3b2\". Every run gets a count, even runs of length 1, and the result is returned even if it is longer than the input.",
+  "constraints": [
+    "0 <= length <= 10^5"
+  ],
+  "bruteForce": "There is no meaningfully worse version; one pass is the natural solution.",
+  "optimized": "Walk through the string. At each position, scan forward while the character stays the same to find the end of the run. Append the character and the run length, then jump to the end of the run.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty string",
+    "Single character",
+    "No repeats (abc becomes a1b1c1)",
+    "Run length 10 or more (multiple digits)",
+    "Same letter appearing in separate runs (aabaa)"
+  ],
+  "dryRun": "\"aaabb\": run of a from 0 to 3 so append a3; run of b from 3 to 5 so append b2. Result a3b2.",
+  "interview": "Clarify whether single characters get a 1 and whether to return the original when compression is longer. Use StringBuilder rather than string concatenation.",
+  "alternatives": [
+    "Two-pointer in-place on a char array (LeetCode style)",
+    "Regex based approach"
+  ],
+  "variations": [
+    "Decompress the string",
+    "Return original if compressed is not shorter",
+    "In-place compression"
+  ],
+  "test_cases": [
+    {
+      "input": "aaabb",
+      "output": "a3b2"
+    },
+    {
+      "input": "abc",
+      "output": "a1b1c1"
+    },
+    {
+      "input": "aabaa",
+      "output": "a2b1a2"
+    }
+  ],
+  "related": [
+    "PP-055"
+  ],
+  "thoughtProcess": [
+    "Restate: replace each streak of the same letter with the letter and the streak length.",
+    "Walk the string once; there is no need for anything fancy.",
+    "At each position, look ahead as long as the letter stays the same. That gives the run length.",
+    "Append letter plus length, then jump straight past the run.",
+    "Use StringBuilder, because repeated string concatenation is slow.",
+    "Edge cases: empty string, runs with two-digit lengths, and separated runs of the same letter."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Replace every run of the same character with the character followed by the run length:\n    // \"aaabb\" -> \"a3b2\". Runs of length 1 also get a count (\"abc\" -> \"a1b1c1\"). Counts may have several digits.\n    // Always return the encoded string, even when longer than the input. An empty string gives an empty string.\n    public String compress(String s) {\n        // TODO: write your solution\n        return \"TODO\";\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().compress(s)));",
+    "referenceSolution": "class Solution {\n    public String compress(String s) {\n        StringBuilder sb = new StringBuilder();\n        int i = 0;\n        while (i < s.length()) {\n            int j = i;\n            while (j < s.length() && s.charAt(j) == s.charAt(i)) j++;\n            sb.append(s.charAt(i)).append(j - i);\n            i = j;\n        }\n        return sb.toString();\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"aaabb\"",
+        "expected": "\"a3b2\""
+      },
+      {
+        "input": "\"abc\"",
+        "expected": "\"a1b1c1\""
+      },
+      {
+        "input": "\"aabaa\"",
+        "expected": "\"a2b1a2\""
+      },
+      {
+        "input": "\"\"",
+        "expected": "\"\""
+      },
+      {
+        "input": "\"a\"",
+        "expected": "\"a1\"",
+        "hidden": true
+      },
+      {
+        "input": "\"zzzzzzzzzzzz\"",
+        "expected": "\"z12\"",
+        "hidden": true
+      },
+      {
+        "input": "\"aAaA\"",
+        "expected": "\"a1A1a1A1\"",
+        "hidden": true
+      }
+    ]
+  }
+}

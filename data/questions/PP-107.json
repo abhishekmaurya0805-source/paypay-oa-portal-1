@@ -1,0 +1,109 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Different Symbols Naive\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-107",
+  "title": "Arcade Intro: Different Symbols Naive",
+  "aliases": [
+    "Count distinct characters",
+    "Unique characters"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "HashMap"
+  ],
+  "tags": [
+    "set",
+    "warm-up"
+  ],
+  "javaFile": "ArcadeDifferentSymbolsNaive.java",
+  "testMethod": "arcadeDifferentSymbolsNaive",
+  "description": "Given a string, return how many different characters it contains.",
+  "constraints": [
+    "1 <= length <= 1000",
+    "lowercase letters"
+  ],
+  "bruteForce": "For each character, scan the earlier part of the string to see whether it already occurred: O(n^2).",
+  "optimized": "Add every character to a HashSet. Duplicates are ignored, so the set size is the number of distinct characters.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(k) for k distinct characters"
+  },
+  "edgeCases": [
+    "Single repeated character",
+    "All 26 letters",
+    "Empty string"
+  ],
+  "dryRun": "cabca: add c, a, b, c(dup), a(dup) -> set {a,b,c} size 3.",
+  "interview": "Ask about the alphabet size; with 26 letters a boolean array works too.",
+  "thoughtProcess": [
+    "Restate: how many different characters does the string contain?",
+    "Example: 'cabca' has c, a, b only.",
+    "I need to remember what I have already seen: a set does that.",
+    "Loop over the characters and add each one.",
+    "The answer is the set size.",
+    "Edge cases: all equal characters, or all different."
+  ],
+  "alternatives": [
+    "boolean[26] seen array",
+    "Sort and count changes"
+  ],
+  "variations": [
+    "First unique character",
+    "Isogram check"
+  ],
+  "test_cases": [
+    {
+      "input": "cabca",
+      "output": "3"
+    },
+    {
+      "input": "aaaa",
+      "output": "1"
+    }
+  ],
+  "related": [
+    "PP-103"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return how many distinct characters the string contains.\n    public int differentSymbols(String s) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().differentSymbols(s)));",
+    "referenceSolution": "class Solution {\n    public int differentSymbols(String s) {\n        Set<Character> seen = new HashSet<>();\n        for (char c : s.toCharArray()) seen.add(c);\n        return seen.size();\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"cabca\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"aaaa\"",
+        "expected": "1"
+      },
+      {
+        "input": "\"abcdefg\"",
+        "expected": "7"
+      },
+      {
+        "input": "\"a\"",
+        "expected": "1"
+      },
+      {
+        "input": "\"mississippi\"",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "input": "\"zzzyyx\"",
+        "expected": "3",
+        "hidden": true
+      }
+    ]
+  }
+}

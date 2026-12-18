@@ -1,0 +1,133 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-039",
+  "title": "KMP Pattern Matching",
+  "aliases": [
+    "Knuth-Morris-Pratt",
+    "Substring search",
+    "strStr"
+  ],
+  "difficulty": "Hard",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "kmp",
+    "prefix-function",
+    "pattern-matching"
+  ],
+  "javaFile": "KmpSearch.java",
+  "testMethod": "kmpPatternSearch",
+  "description": "Find the first index at which a pattern string appears inside a text string, or return -1 if it never appears. An empty pattern matches at index 0. Implement it so it never moves backwards in the text.",
+  "constraints": [
+    "0 <= text length <= 10^6",
+    "0 <= pattern length <= 10^5"
+  ],
+  "bruteForce": "At every start position compare the pattern character by character. Worst case O(n*m), for example text aaaa...ab and pattern aaab.",
+  "optimized": "Precompute lps[i], the length of the longest proper prefix of pattern[0..i] that is also its suffix. While scanning text, on a mismatch jump the match length back to lps[matched-1] instead of restarting, so the text pointer only moves forward.",
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(m)"
+  },
+  "edgeCases": [
+    "Empty pattern (0)",
+    "Pattern longer than text (-1)",
+    "Empty text",
+    "Repeating patterns such as aaab",
+    "Match at the very end"
+  ],
+  "dryRun": "text=abcabcd, pattern=cab. lps for cab is [0,0,0]. Scan: a,b mismatch c; at i=2 match c (1), i=3 a (2), i=4 b (3) = length of pattern, so index 4-3+1=2.",
+  "interview": "Interviewers usually want the lps table explained with a small example such as aabaab. Mention that Java's indexOf is fine in production, KMP is about guaranteed linear time.",
+  "alternatives": [
+    "Rabin-Karp rolling hash",
+    "Z-algorithm",
+    "Boyer-Moore"
+  ],
+  "variations": [
+    "Return all occurrences",
+    "Count overlapping matches",
+    "Shortest palindrome",
+    "Repeated substring pattern"
+  ],
+  "test_cases": [
+    {
+      "input": "abcabcd, cab",
+      "output": "2"
+    },
+    {
+      "input": "abc, d",
+      "output": "-1"
+    },
+    {
+      "input": "abc, \"\"",
+      "output": "0"
+    }
+  ],
+  "related": [
+    "PP-040"
+  ],
+  "thoughtProcess": [
+    "Restate: where does the pattern first show up in the text?",
+    "Brute force: line the pattern up at each position and compare. Fine for small input, but a text like aaaaab can make us redo the same comparisons many times.",
+    "What is wasteful? After a mismatch we throw away what we already learned about the text.",
+    "Insight: if the part we matched has a prefix that is also its suffix, we can keep that much of the match and carry on. Precompute that for the pattern as the lps table.",
+    "On mismatch, fall back using lps instead of restarting, so the text pointer never goes backwards.",
+    "Edge cases: empty pattern, pattern longer than text, and patterns with lots of repetition."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the first index where pattern occurs in text, or -1 if it does not.\n    // An empty pattern matches at index 0. Use KMP's failure table so the text index never moves backwards.\n    public int kmpSearch(String text, String pattern) {\n        // TODO: write your solution\n        return -2;\n    }\n}\n",
+    "harness": "String text = JIO.str(in.nextLine());\nString pattern = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().kmpSearch(text, pattern)));",
+    "referenceSolution": "class Solution {\n    public int kmpSearch(String text, String pattern) {\n        int n = text.length(), m = pattern.length();\n        if (m == 0) return 0;\n        for (int i = 0; i + m <= n; i++) {\n            if (text.startsWith(pattern, i)) return i;\n        }\n        return -1;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"abcabcd\"\n\"cab\"",
+        "expected": "2"
+      },
+      {
+        "input": "\"abc\"\n\"d\"",
+        "expected": "-1"
+      },
+      {
+        "input": "\"abc\"\n\"\"",
+        "expected": "0"
+      },
+      {
+        "input": "\"aaaaab\"\n\"aab\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"abc\"\n\"abcd\"",
+        "expected": "-1",
+        "hidden": true
+      },
+      {
+        "input": "\"\"\n\"a\"",
+        "expected": "-1",
+        "hidden": true
+      },
+      {
+        "input": "\"mississippi\"\n\"issip\"",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "input": "\"abababc\"\n\"ababc\"",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "\"\"\n\"\"",
+        "expected": "0",
+        "hidden": true
+      }
+    ]
+  }
+}

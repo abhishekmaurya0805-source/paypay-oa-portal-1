@@ -1,0 +1,106 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-020",
+  "title": "Queue Using Stacks",
+  "aliases": [
+    "Implement queue with two stacks",
+    "Stack-based queue"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Stack",
+    "Design"
+  ],
+  "tags": [
+    "design",
+    "amortized"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "QueueUsingStacks.java",
+  "testMethod": "queueUsingStacksKeepsFifoOrder",
+  "description": "Build a first-in-first-out queue (push, pop, peek, isEmpty) using only stack operations.",
+  "constraints": [
+    "Up to 10^5 operations",
+    "pop/peek on empty queue should signal an error"
+  ],
+  "thoughtProcess": [
+    "Restate: we may only use stack operations but must behave like a queue (oldest out first).",
+    "A stack reverses order. Reversing twice restores the original order.",
+    "So use two stacks: one to collect new items, one to serve old items.",
+    "Brute force would pour everything back and forth on each pop; that is wasteful.",
+    "Only pour when the serving stack is empty, never before; each item is moved at most twice in its life.",
+    "Test with interleaved push/pop and the empty case."
+  ],
+  "bruteForce": "On every pop, move all items to a second stack, take the bottom one, and move them all back. Every pop costs O(n).",
+  "optimized": "Keep two stacks. Pushes go onto 'in'. When pop/peek is needed and 'out' is empty, pour all of 'in' into 'out' (this reverses the order so the oldest is on top). Each element moves at most twice overall, so operations are amortised O(1).",
+  "complexity": {
+    "time": "O(1) amortised per operation",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Pop on an empty queue",
+    "Interleaved push and pop",
+    "Peek does not remove",
+    "Do not refill 'out' while it still has items"
+  ],
+  "dryRun": "push 1,2,3 -> in=[3,2,1]. pop: out empty, pour -> out=[1,2,3], pop gives 1. push 4 goes to in. Next pop gives 2.",
+  "interview": "Explain amortised analysis: each element is moved at most once from in to out. Mention the reverse problem (stack using queues).",
+  "alternatives": [
+    "Single-stack with recursion (uses the call stack)",
+    "Move on every push instead (O(n) push)"
+  ],
+  "variations": [
+    "Stack using queues",
+    "Min stack",
+    "Queue with max in O(1)"
+  ],
+  "test_cases": [
+    {
+      "input": "push1 push2 peek pop",
+      "output": "1 1"
+    },
+    {
+      "input": "push3 pop pop(empty)",
+      "output": "3 error"
+    }
+  ],
+  "related": [
+    "PP-019"
+  ],
+  "runner": {
+    "starterCode": "class MyQueue {\n    // A FIFO queue. You may only use stack operations (push/pop on the top) to build it.\n    public void push(int value) {\n        // TODO\n    }\n\n    public int pop() {\n        // TODO: remove and return the oldest element\n        return 0;\n    }\n\n    public int peek() {\n        // TODO: return the oldest element without removing it\n        return 0;\n    }\n\n    public boolean isEmpty() {\n        // TODO\n        return true;\n    }\n}\n",
+    "harness": "String[] ops = JIO.strs(in.nextLine());\nMyQueue queue = new MyQueue();\nList<String> results = new ArrayList<>(); // collects the answer of pop, peek and isEmpty\nfor (String op : ops) {\n    String[] parts = op.split(\" \");\n    if (parts[0].equals(\"push\")) {\n        queue.push(Integer.parseInt(parts[1]));\n    } else if (parts[0].equals(\"pop\")) {\n        results.add(String.valueOf(queue.pop()));\n    } else if (parts[0].equals(\"peek\")) {\n        results.add(String.valueOf(queue.peek()));\n    } else {\n        results.add(String.valueOf(queue.isEmpty()));\n    }\n}\nJIO.result(\"[\" + String.join(\",\", results) + \"]\");",
+    "referenceSolution": "class MyQueue {\n    private final Deque<Integer> in = new ArrayDeque<>();  // newest on top\n    private final Deque<Integer> out = new ArrayDeque<>(); // oldest on top\n\n    public void push(int value) {\n        in.push(value);\n    }\n\n    public int pop() {\n        moveIfNeeded();\n        return out.pop();\n    }\n\n    public int peek() {\n        moveIfNeeded();\n        return out.peek();\n    }\n\n    public boolean isEmpty() {\n        return in.isEmpty() && out.isEmpty();\n    }\n\n    // Pouring one stack into the other reverses the order, so the oldest ends up on top.\n    private void moveIfNeeded() {\n        if (out.isEmpty()) {\n            while (!in.isEmpty()) {\n                out.push(in.pop());\n            }\n        }\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"push 1\",\"push 2\",\"peek\",\"pop\",\"isEmpty\"]",
+        "expected": "[1,1,false]"
+      },
+      {
+        "input": "[\"isEmpty\"]",
+        "expected": "[true]"
+      },
+      {
+        "input": "[\"push 5\",\"pop\",\"isEmpty\"]",
+        "expected": "[5,true]"
+      },
+      {
+        "input": "[\"push 1\",\"push 2\",\"push 3\",\"pop\",\"push 4\",\"pop\",\"pop\",\"pop\",\"isEmpty\"]",
+        "expected": "[1,2,3,4,true]",
+        "hidden": true
+      },
+      {
+        "input": "[\"push 7\",\"peek\",\"peek\",\"pop\"]",
+        "expected": "[7,7,7]",
+        "hidden": true
+      }
+    ]
+  }
+}

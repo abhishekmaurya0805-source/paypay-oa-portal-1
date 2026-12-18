@@ -1,0 +1,112 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Sum Up Numbers' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-157",
+  "title": "Arcade Intro: Sum Up Numbers",
+  "aliases": [
+    "Sum numbers in text"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Parsing"
+  ],
+  "tags": [
+    "digits",
+    "accumulate"
+  ],
+  "javaFile": "ArcadeSumUpNumbers.java",
+  "testMethod": "arcadeSumUpNumbers",
+  "description": "A text may contain numbers made of consecutive digits mixed with other characters. Find every maximal run of digits, treat it as one number, and return the sum of all of them.",
+  "constraints": [
+    "Result fits in int",
+    "Numbers are non-negative"
+  ],
+  "bruteForce": "Regex to find \\d+ and parse each; fine but hides the logic.",
+  "optimized": "Scan the text keeping 'current' number. A digit does current = current*10 + digit. Any other character ends the number, so add current to the total and reset it. Add the leftover current at the end.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Number at the very end",
+    "No digits",
+    "Adjacent single digits separated by letters",
+    "Empty string"
+  ],
+  "dryRun": "'2 apples, 12 oranges': 2 ends at space -> total 2; 12 ends at space -> total 14.",
+  "interview": "Mention the final flush after the loop; it is the classic bug. Also overflow if the digit run is long.",
+  "alternatives": [
+    "Regex matcher with Integer.parseInt"
+  ],
+  "variations": [
+    "Handle negative numbers",
+    "Evaluate simple expression",
+    "String to integer (atoi)"
+  ],
+  "thoughtProcess": [
+    "Restate: find every streak of digits as one number and add them all.",
+    "Example 2 apples, 12 oranges: numbers are 2 and 12, sum 14.",
+    "Notice that 12 is one number, not 1 and 2, so you need to build numbers digit by digit.",
+    "Keep a 'current' value: shift left with *10 and add the new digit.",
+    "When a non-digit appears, bank the current number and reset it.",
+    "Don't forget the number that ends exactly at the end of the string."
+  ],
+  "test_cases": [
+    {
+      "input": "\"2 apples, 12 oranges\"",
+      "output": "14"
+    },
+    {
+      "input": "\"abc123\"",
+      "output": "123"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Find every maximal run of consecutive digits in the text, treat each run as one\n    // number, and return the sum of all of them (0 if there are no digits).\n    public int sumUpNumbers(String inputString) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().sumUpNumbers(s)));",
+    "referenceSolution": "class Solution {\n    public int sumUpNumbers(String s) {\n        int sum = 0;\n        int cur = 0;\n        for (int i = 0; i < s.length(); i++) {\n            char ch = s.charAt(i);\n            if (Character.isDigit(ch)) {\n                cur = cur * 10 + (ch - '0');\n            } else {\n                sum += cur;\n                cur = 0;\n            }\n        }\n        return sum + cur;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"2 apples, 12 oranges\"",
+        "expected": "14"
+      },
+      {
+        "input": "\"abc123\"",
+        "expected": "123"
+      },
+      {
+        "input": "\"1a2b3\"",
+        "expected": "6"
+      },
+      {
+        "input": "\"no digits here\"",
+        "expected": "0"
+      },
+      {
+        "input": "\"\"",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "\"007x10\"",
+        "expected": "17",
+        "hidden": true
+      },
+      {
+        "input": "\"99 bottles 1\"",
+        "expected": "100",
+        "hidden": true
+      }
+    ]
+  }
+}

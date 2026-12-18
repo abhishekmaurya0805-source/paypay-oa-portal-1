@@ -1,0 +1,106 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Even Digits Only\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-111",
+  "title": "Arcade Intro: Even Digits Only",
+  "aliases": [
+    "All digits even"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "digits",
+    "modulo"
+  ],
+  "javaFile": "ArcadeEvenDigitsOnly.java",
+  "testMethod": "arcadeEvenDigitsOnly",
+  "description": "Check whether every digit of a positive integer is even.",
+  "constraints": [
+    "1 <= n <= 10^9"
+  ],
+  "bruteForce": "Convert to a string and check each character; same complexity.",
+  "optimized": "Repeatedly take the last digit with n % 10; if it is odd, return false. Remove it with n / 10. If all digits pass, return true.",
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Single digit",
+    "Zero digits inside like 2000",
+    "Odd digit in front like 7xxx"
+  ],
+  "dryRun": "248: 8 even, 4 even, 2 even -> true. 247: 7 odd -> false.",
+  "interview": "Say that the first failure can return immediately.",
+  "thoughtProcess": [
+    "Restate: are all digits of the number even?",
+    "248 passes, 247 fails because of 7.",
+    "I need each digit: last digit is n % 10, the rest is n / 10.",
+    "Loop until the number is used up.",
+    "Return false on the first odd digit.",
+    "If the loop finishes, return true."
+  ],
+  "alternatives": [
+    "String conversion",
+    "Recursion"
+  ],
+  "variations": [
+    "Sum of digits",
+    "Palindrome number"
+  ],
+  "test_cases": [
+    {
+      "input": "248622",
+      "output": "true"
+    },
+    {
+      "input": "642386",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-108"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if every digit of the positive integer n is even (0 counts as even).\n    public boolean evenDigitsOnly(int n) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().evenDigitsOnly(n)));",
+    "referenceSolution": "class Solution {\n    public boolean evenDigitsOnly(int n) {\n        while (n > 0) {\n            if ((n % 10) % 2 != 0) return false;\n            n /= 10;\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "248622",
+        "expected": "true"
+      },
+      {
+        "input": "642386",
+        "expected": "false"
+      },
+      {
+        "input": "2",
+        "expected": "true"
+      },
+      {
+        "input": "13",
+        "expected": "false"
+      },
+      {
+        "input": "2000",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "20481",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

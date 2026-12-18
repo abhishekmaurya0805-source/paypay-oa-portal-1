@@ -1,0 +1,117 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Line Encoding' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-143",
+  "title": "Arcade Intro: Line Encoding",
+  "aliases": [
+    "Run-length encoding"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "run-length-encoding",
+    "two-pointers"
+  ],
+  "javaFile": "ArcadeLineEncoding.java",
+  "testMethod": "arcadeLineEncoding",
+  "description": "Compress a string by replacing every run of identical consecutive characters with its length followed by the character. A run of length one is written as just the character. For example aabbbc becomes 2a3bc.",
+  "constraints": [
+    "0 <= length <= 10^5",
+    "Input is lowercase letters"
+  ],
+  "bruteForce": "Repeatedly find a run, count it, and rebuild with string concatenation; quadratic if you use += on Strings.",
+  "optimized": "Scan with index i. From i, move j forward while characters equal s[i]. The run length is j-i. Append the length when it is above 1, then the character, and jump i to j. Use a StringBuilder.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty string",
+    "Single character",
+    "All characters equal",
+    "Run longer than 9 (multi-digit count)",
+    "No repeats at all"
+  ],
+  "dryRun": "'aabbbc': i=0 run 'aa' length 2 -> '2a'. i=2 run 'bbb' -> '3b'. i=5 run 'c' length 1 -> 'c'. Result '2a3bc'.",
+  "interview": "Clarify the format for runs of 1 and for lengths >= 10. Mention that decoding needs digits to be unambiguous, which holds when the input has no digits.",
+  "alternatives": [
+    "Single pass with a counter and previous character",
+    "Regex replacement"
+  ],
+  "variations": [
+    "Decode run-length string",
+    "String compression in place",
+    "Count and Say"
+  ],
+  "thoughtProcess": [
+    "Restate: replace each streak of the same letter with count + letter, but skip the count of 1.",
+    "Do aabbbc by hand: two a's, three b's, one c gives 2a3bc.",
+    "The pattern is 'find where the streak ends', which suggests an inner while loop.",
+    "Let i mark the start of a streak and j scan to its end; then jump i straight to j.",
+    "Use a StringBuilder to append pieces rather than gluing strings repeatedly.",
+    "Edge cases: empty input, one character, and a streak of 10 or more."
+  ],
+  "test_cases": [
+    {
+      "input": "\"aabbbc\"",
+      "output": "\"2a3bc\""
+    },
+    {
+      "input": "\"abc\"",
+      "output": "\"abc\""
+    },
+    {
+      "input": "\"\"",
+      "output": "\"\""
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Replace every run of identical consecutive characters with its length followed by the\n    // character; a run of length 1 is just the character. \"aabbbc\" -> \"2a3bc\", \"\" -> \"\".\n    String lineEncoding(String s) {\n        // TODO\n        return null;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().lineEncoding(s)));",
+    "referenceSolution": "class Solution {\n    String lineEncoding(String s) {\n        StringBuilder sb = new StringBuilder();\n        int i = 0;\n        while (i < s.length()) {\n            int j = i;\n            while (j < s.length() && s.charAt(j) == s.charAt(i)) j++;\n            if (j - i > 1) sb.append(j - i);\n            sb.append(s.charAt(i));\n            i = j;\n        }\n        return sb.toString();\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"aabbbc\"",
+        "expected": "\"2a3bc\""
+      },
+      {
+        "input": "\"abc\"",
+        "expected": "\"abc\""
+      },
+      {
+        "input": "\"\"",
+        "expected": "\"\""
+      },
+      {
+        "input": "\"abbbaa\"",
+        "expected": "\"a3b2a\""
+      },
+      {
+        "input": "\"aaaaaaaaaaaa\"",
+        "expected": "\"12a\"",
+        "hidden": true
+      },
+      {
+        "input": "\"z\"",
+        "expected": "\"z\"",
+        "hidden": true
+      },
+      {
+        "input": "\"zzzz\"",
+        "expected": "\"4z\"",
+        "hidden": true
+      }
+    ]
+  }
+}

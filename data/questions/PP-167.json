@@ -1,0 +1,116 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "Supplied by the project owner as a CodeSignal assessment question; the statement here is an original paraphrase, not official CodeSignal text, and its origin has not been independently verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-167",
+  "title": "Number Line Obstacles and Block Checks",
+  "aliases": [
+    "Obstacle queries on a number line",
+    "Is the block free"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Binary Search",
+    "Design",
+    "HashMap"
+  ],
+  "tags": [
+    "treeset",
+    "ceiling",
+    "range-query"
+  ],
+  "javaFile": "NumberLineObstacles.java",
+  "testMethod": "numberLineObstaclesCases",
+  "description": "An infinite number line starts empty. Each operation is [1, x] (build an obstacle at x; x is never built twice) or [2, x, size] (ask whether the block of coordinates x-(size-1) .. x+(size-1) contains no obstacle). Return a string with one character per query, in order: '1' if the block is free, '0' if it holds an obstacle.",
+  "constraints": [
+    "Coordinates x are in [-10^9, 10^9]",
+    "1 <= size <= 10^9",
+    "The number of operations is large (the pasted statement was cut off here, so a limit like 10^5 is assumed): a solution slower than about O(n log n) is too slow"
+  ],
+  "thoughtProcess": [
+    "Restate: obstacles arrive over time and each query asks 'is anything inside this interval?'",
+    "The simple way is to check every obstacle for every query. With many operations that is O(n^2), too slow, and the coordinates are too big for an array indexed by position.",
+    "Think about what the query really needs: the closest obstacle that is at or to the right of the interval's left end. If even that one is past the right end, the block is free.",
+    "A sorted set answers 'smallest element >= v' quickly. In Java that is TreeSet.ceiling(v), which takes O(log n).",
+    "So for a query: left = x - (size-1), right = x + (size-1); first = ceiling(left); blocked when first exists and first <= right.",
+    "Overflow trap: x + size can pass 2^31, so do the arithmetic in long and store the obstacles as Long.",
+    "Build operations just call add. Append '0' or '1' to a StringBuilder for each query and return it at the end."
+  ],
+  "bruteForce": "Keep obstacles in a list and, for each query, test every obstacle against the interval. O(n^2) in the worst case.",
+  "optimized": "Keep obstacles in a TreeSet<Long>. For a query take the first obstacle at or after the interval's left end with ceiling(); the block is blocked exactly when that obstacle is not beyond the right end. O(n log n) overall.",
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "size = 1 (only x itself is checked)",
+    "Obstacle exactly on the left or right end",
+    "Obstacle just outside the interval",
+    "Coordinates near +/-10^9 (use long)",
+    "No query operations (empty answer string)",
+    "Queries before any obstacle exists"
+  ],
+  "dryRun": "ops [[2,5,2],[1,6],[2,5,2],[2,5,1]]: first query has no obstacles -> '1'. Build 6. Second query covers 4..6 and 6 is inside -> '0'. Third query covers only 5 -> '1'. Answer \"101\".",
+  "interview": "Explain why an array indexed by coordinate is impossible and why ceiling gives you the closest obstacle on the right. Mention the long-overflow pitfall and ask about the number of operations.",
+  "alternatives": [
+    "Sorted array with binary search if all operations were known offline",
+    "Floor lookup on the right end (largest obstacle <= right) and compare with the left end"
+  ],
+  "variations": [
+    "Support removing obstacles",
+    "Return the nearest obstacle instead of 0/1",
+    "Check a block that is not centred (given left and right ends)"
+  ],
+  "test_cases": [
+    {
+      "input": "[[2,5,2],[1,6],[2,5,2],[2,5,1]]",
+      "output": "\"101\""
+    }
+  ],
+  "related": [
+    "PP-021",
+    "PP-041"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // operations[i] is either {1, x}: build an obstacle at x (never built twice),\n    // or {2, x, size}: is every coordinate from x-(size-1) to x+(size-1) free of obstacles?\n    // For each {2, ...} operation append '1' if free or '0' if blocked; return those characters as one string.\n    String solution(int[][] operations) {\n        // TODO: write your solution\n        return \"\";\n    }\n}\n",
+    "harness": "int[][] operations = JIO.grid(in.nextLine());\nJIO.result(JIO.out(new Solution().solution(operations)));",
+    "referenceSolution": "class Solution {\n    String solution(int[][] operations) {\n        TreeSet<Long> obstacles = new TreeSet<>();\n        StringBuilder answers = new StringBuilder();\n        for (int[] op : operations) {\n            long x = op[1];\n            if (op[0] == 1) {\n                obstacles.add(x);\n            } else {\n                long reach = (long) op[2] - 1;\n                Long first = obstacles.ceiling(x - reach); // closest obstacle at or after the left end\n                boolean blocked = first != null && first <= x + reach;\n                answers.append(blocked ? '0' : '1');\n            }\n        }\n        return answers.toString();\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[[2,5,2],[1,6],[2,5,2],[2,5,1]]",
+        "expected": "\"101\""
+      },
+      {
+        "input": "[[2,0,3],[1,2],[2,0,3]]",
+        "expected": "\"10\""
+      },
+      {
+        "input": "[[1,4],[2,4,1],[2,5,1]]",
+        "expected": "\"01\""
+      },
+      {
+        "input": "[[1,3]]",
+        "expected": "\"\""
+      },
+      {
+        "input": "[[1,-1000000000],[2,1000000000,1000000000]]",
+        "expected": "\"1\"",
+        "hidden": true
+      },
+      {
+        "input": "[[1,1000000000],[2,1000000000,1000000000]]",
+        "expected": "\"0\"",
+        "hidden": true
+      },
+      {
+        "input": "[[1,-5],[1,5],[2,0,5],[2,0,6],[2,-10,5],[2,-10,6],[2,10,5]]",
+        "expected": "\"10101\"",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "Supplied by the project owner as a CodeSignal assessment question; the statement here is an original paraphrase, not official CodeSignal text, and its origin has not been independently verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-166",
+  "title": "Bouncing Diagonals: Sort Leftmost Column By Weight",
+  "aliases": [
+    "Bouncing diagonal weights",
+    "Zigzag diagonal sums"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Matrix",
+    "Sorting",
+    "Simulation"
+  ],
+  "tags": [
+    "diagonal",
+    "bounce",
+    "custom-sort"
+  ],
+  "javaFile": "BouncingDiagonals.java",
+  "testMethod": "bouncingDiagonalsCases",
+  "description": "Given an n x n integer matrix, each cell in the leftmost column starts a 'bouncing diagonal': it moves one column right and one row up each step, and when it would leave the top or bottom edge it turns around and keeps going. Its weight is the sum of the cells it visits, from column 0 to column n-1. Return the leftmost-column values sorted by weight ascending, and by value ascending when weights tie.",
+  "constraints": [
+    "2 <= n <= 500",
+    "0 <= matrix[i][j] <= 1000",
+    "Any O(n^2) solution fits in the 3 second limit"
+  ],
+  "thoughtProcess": [
+    "Restate: for each row r, trace a path that starts at (r, 0) and ends in the last column, add up the cells, then sort the starting values by that sum.",
+    "Work a 2x2 example by hand: from (0,0) the first step up leaves the matrix, so the path turns and goes down to (1,1). That is the bounce.",
+    "The path has exactly one cell per column, so a path is just n steps of 'next column, next row'.",
+    "Keep a direction (up = -1, down = +1). If the next row would be -1 flip to down and use row 1; if it would be n flip to up and use row n-2.",
+    "For n = 2, 'row 1' and 'row n-2' stay valid because min/max clamp them into the matrix.",
+    "Each path is n cells and there are n paths, so tracing all of them is O(n^2), which is exactly the allowed limit.",
+    "Store a pair {weight, startValue} per row and sort with a comparator: weight first, then value. Weights are at most 500 * 1000 = 500,000, so int is safe."
+  ],
+  "bruteForce": "Trace each diagonal separately and sort pairs. This already is the intended solution: there are n diagonals of n cells each, O(n^2), plus an O(n log n) sort.",
+  "optimized": "For each starting row, walk the n columns with a direction variable that flips at the top and bottom edges while adding cell values. Put {weight, leftmost value} in an array and sort by weight then value, then output the values.",
+  "complexity": {
+    "time": "O(n^2)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "n = 2 (first step bounces immediately)",
+    "Bouncing at both the top and the bottom edge",
+    "Equal weights (sort by value)",
+    "Equal leftmost values",
+    "All zeros"
+  ],
+  "dryRun": "[[1,2],[3,4]]: row 0: (0,0)=1 then bounce to (1,1)=4, weight 5. Row 1: (1,0)=3 then up to (0,1)=2, weight 5. Weights tie, so sort by value: [1,3].",
+  "interview": "Say out loud how you handle the bounce and test n = 2 first. Mention why the sum fits in an int and why a comparator (not just Arrays.sort on ints) is needed.",
+  "alternatives": [
+    "Precompute each cell's row for each column to avoid repeating the bounce logic",
+    "Use streams with Comparator.comparingInt(...).thenComparingInt(...)"
+  ],
+  "variations": [
+    "Start from the top row instead",
+    "Sort descending",
+    "Return the weights as well"
+  ],
+  "test_cases": [
+    {
+      "input": "[[1,2],[3,4]]",
+      "output": "[1,3]"
+    }
+  ],
+  "related": [
+    "PP-026",
+    "PP-064"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // matrix is n x n. A \"bouncing diagonal\" starts at (row, 0) and, for each next column, moves one row UP.\n    // When the next row would be above the top (-1) or below the bottom (n) it turns around and keeps going.\n    // The weight is the sum of the cells it visits (one per column).\n    // Return the leftmost-column values sorted by weight ascending; on equal weight, by value ascending.\n    int[] solution(int[][] matrix) {\n        // TODO: write your solution\n        return new int[0];\n    }\n}\n",
+    "harness": "int[][] matrix = JIO.grid(in.nextLine());\nJIO.result(JIO.out(new Solution().solution(matrix)));",
+    "referenceSolution": "class Solution {\n    int[] solution(int[][] matrix) {\n        int n = matrix.length;\n        int[][] items = new int[n][2]; // {weight, leftmost value}\n        for (int startRow = 0; startRow < n; startRow++) {\n            int row = startRow;\n            int direction = -1; // -1 = up, +1 = down\n            int weight = matrix[row][0];\n            for (int col = 1; col < n; col++) {\n                int next = row + direction;\n                if (next < 0) {\n                    direction = 1;\n                    next = Math.min(n - 1, 1);\n                } else if (next >= n) {\n                    direction = -1;\n                    next = Math.max(0, n - 2);\n                }\n                row = next;\n                weight += matrix[row][col];\n            }\n            items[startRow][0] = weight;\n            items[startRow][1] = matrix[startRow][0];\n        }\n        Arrays.sort(items, (a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]));\n        int[] result = new int[n];\n        for (int i = 0; i < n; i++) {\n            result[i] = items[i][1];\n        }\n        return result;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[[1,2],[3,4]]",
+        "expected": "[1,3]"
+      },
+      {
+        "input": "[[1,2,3],[4,5,6],[7,8,9]]",
+        "expected": "[4,1,7]"
+      },
+      {
+        "input": "[[5,0],[5,0]]",
+        "expected": "[5,5]"
+      },
+      {
+        "input": "[[9,1],[2,7]]",
+        "expected": "[2,9]"
+      },
+      {
+        "input": "[[3,1,4,1],[5,9,2,6],[5,3,5,8],[9,7,9,3]]",
+        "expected": "[9,5,3,5]",
+        "hidden": true
+      },
+      {
+        "input": "[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20],[21,22,23,24,25]]",
+        "expected": "[11,6,16,1,21]",
+        "hidden": true
+      },
+      {
+        "input": "[[0,0,0],[0,0,0],[0,0,0]]",
+        "expected": "[0,0,0]",
+        "hidden": true
+      }
+    ]
+  }
+}

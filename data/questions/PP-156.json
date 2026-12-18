@@ -1,0 +1,113 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Sudoku' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-156",
+  "title": "Arcade Intro: Sudoku",
+  "aliases": [
+    "Validate sudoku grid"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Matrix",
+    "Arrays"
+  ],
+  "tags": [
+    "validation",
+    "grid"
+  ],
+  "javaFile": "ArcadeSudoku.java",
+  "testMethod": "arcadeSudoku",
+  "description": "Given a completely filled 9 by 9 grid of integers, decide whether it is a correct sudoku: every row, every column and every 3 by 3 box must contain each of the digits 1 to 9 exactly once.",
+  "constraints": [
+    "grid is 9x9",
+    "1 <= value <= 9 in the original task (here values outside are rejected)"
+  ],
+  "bruteForce": "Check rows, columns, and boxes in three separate passes.",
+  "optimized": "For i from 0 to 8, keep three seen-arrays for row i, column i and box i. For j from 0 to 8 mark the row cell grid[i][j], the column cell grid[j][i], and the box cell in box i at offset j. A repeated or out-of-range value means invalid.",
+  "complexity": {
+    "time": "O(1) (81 cells)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Duplicate in a row only",
+    "Duplicate in a column only",
+    "Rows/columns fine but a box repeats",
+    "Value 0 or 10"
+  ],
+  "dryRun": "Grid where (r+c)%9+1 is used: every row and column is fine, but the top-left box contains 1,2,3,2,3,4,... repeating, so false.",
+  "interview": "Derive the box indexing: box i has top-left (i/3*3, i%3*3) and cell j is offset (j/3, j%3).",
+  "alternatives": [
+    "Three passes with HashSets",
+    "Bitmask per row/col/box"
+  ],
+  "variations": [
+    "Valid sudoku with empty cells",
+    "Solve sudoku (backtracking)",
+    "N-Queens"
+  ],
+  "thoughtProcess": [
+    "Restate: each row, column and 3x3 box must hold 1 to 9 with no repeats.",
+    "A set of nine numbers has no repeats iff none is seen twice, so track 'seen' flags.",
+    "Do rows first by hand, then notice columns and boxes follow the same check with different cells.",
+    "Index trick: for group i and position j, the row cell is [i][j], the column cell is [j][i].",
+    "For the box, row = (i/3)*3 + j/3 and column = (i%3)*3 + j%3.",
+    "Test a grid that fails only in a box."
+  ],
+  "test_cases": [
+    {
+      "input": "valid 9x9 solution",
+      "output": "true"
+    },
+    {
+      "input": "one duplicated value",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if the 9x9 grid is a correct sudoku: every row, every column and every\n    // 3x3 box contains each of the digits 1..9 exactly once. Any value outside 1..9 makes it invalid.\n    public boolean sudoku(int[][] grid) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "int[][] grid = JIO.grid(in.nextLine());\nJIO.result(JIO.out(new Solution().sudoku(grid)));",
+    "referenceSolution": "class Solution {\n    public boolean sudoku(int[][] grid) {\n        for (int i = 0; i < 9; i++) {\n            boolean[] row = new boolean[10];\n            boolean[] col = new boolean[10];\n            boolean[] box = new boolean[10];\n            for (int j = 0; j < 9; j++) {\n                int a = grid[i][j];\n                int b = grid[j][i];\n                int c = grid[(i / 3) * 3 + j / 3][(i % 3) * 3 + j % 3];\n                if (a < 1 || a > 9 || b < 1 || b > 9 || c < 1 || c > 9) return false;\n                if (row[a] || col[b] || box[c]) return false;\n                row[a] = true;\n                col[b] = true;\n                box[c] = true;\n            }\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[[1,2,3,4,5,6,7,8,9],[4,5,6,7,8,9,1,2,3],[7,8,9,1,2,3,4,5,6],[2,3,4,5,6,7,8,9,1],[5,6,7,8,9,1,2,3,4],[8,9,1,2,3,4,5,6,7],[3,4,5,6,7,8,9,1,2],[6,7,8,9,1,2,3,4,5],[9,1,2,3,4,5,6,7,8]]",
+        "expected": "true"
+      },
+      {
+        "input": "[[2,1,3,4,5,6,7,8,9],[4,5,6,7,8,9,1,2,3],[7,8,9,1,2,3,4,5,6],[2,3,4,5,6,7,8,9,1],[5,6,7,8,9,1,2,3,4],[8,9,1,2,3,4,5,6,7],[3,4,5,6,7,8,9,1,2],[6,7,8,9,1,2,3,4,5],[9,1,2,3,4,5,6,7,8]]",
+        "expected": "false"
+      },
+      {
+        "input": "[[1,2,3,4,5,6,7,8,9],[2,3,4,5,6,7,8,9,1],[3,4,5,6,7,8,9,1,2],[4,5,6,7,8,9,1,2,3],[5,6,7,8,9,1,2,3,4],[6,7,8,9,1,2,3,4,5],[7,8,9,1,2,3,4,5,6],[8,9,1,2,3,4,5,6,7],[9,1,2,3,4,5,6,7,8]]",
+        "expected": "false"
+      },
+      {
+        "input": "[[1,2,3,4,5,6,7,8,9],[4,5,6,7,8,9,1,2,3],[7,8,9,1,2,3,4,5,6],[2,3,4,5,6,7,8,9,1],[5,6,7,8,9,1,2,3,4],[8,9,1,2,3,4,5,6,7],[3,4,5,6,7,8,9,1,2],[6,7,8,9,1,2,3,4,5],[9,1,2,3,4,5,6,7,7]]",
+        "expected": "false"
+      },
+      {
+        "input": "[[1,2,3,4,5,6,7,8,9],[4,5,6,7,8,9,1,2,3],[7,8,9,1,2,3,4,5,6],[2,3,4,5,6,7,8,9,1],[5,6,7,8,10,1,2,3,4],[8,9,1,2,3,4,5,6,7],[3,4,5,6,7,8,9,1,2],[6,7,8,9,1,2,3,4,5],[9,1,2,3,4,5,6,7,8]]",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "[[0,2,3,4,5,6,7,8,9],[4,5,6,7,8,9,1,2,3],[7,8,9,1,2,3,4,5,6],[2,3,4,5,6,7,8,9,1],[5,6,7,8,9,1,2,3,4],[8,9,1,2,3,4,5,6,7],[3,4,5,6,7,8,9,1,2],[6,7,8,9,1,2,3,4,5],[9,1,2,3,4,5,6,7,8]]",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "[[9,8,7,6,5,4,3,2,1],[3,2,1,9,8,7,6,5,4],[6,5,4,3,2,1,9,8,7],[1,9,8,7,6,5,4,3,2],[4,3,2,1,9,8,7,6,5],[7,6,5,4,3,2,1,9,8],[2,1,9,8,7,6,5,4,3],[5,4,3,2,1,9,8,7,6],[8,7,6,5,4,3,2,1,9]]",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

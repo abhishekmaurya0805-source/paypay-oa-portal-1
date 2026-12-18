@@ -1,0 +1,116 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-015",
+  "title": "Find the Missing Number",
+  "aliases": [
+    "Missing number in 0..n",
+    "Find missing element"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Math"
+  ],
+  "tags": [
+    "sum-formula",
+    "warm-up"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "MissingNumber.java",
+  "testMethod": "missingNumberCases",
+  "description": "An array holds n distinct numbers taken from the range 0..n. Exactly one number from that range is missing. Return it.",
+  "constraints": [
+    "1 <= n <= 10^5",
+    "Values distinct, in 0..n"
+  ],
+  "thoughtProcess": [
+    "Restate: n of the n+1 numbers in 0..n are present; find the absent one.",
+    "Direct approach: store everything in a set and test each candidate. It works and is linear.",
+    "But we are using extra memory just to find one number.",
+    "Think of what we know about the full range: we can compute its total with a formula.",
+    "Full total minus the actual total leaves exactly the missing number.",
+    "Watch overflow for large n (use long) and check the missing-0 and missing-n cases."
+  ],
+  "bruteForce": "Put all numbers in a set and test 0,1,2,... until one is not found. O(n) time but O(n) extra space.",
+  "optimized": "The numbers 0..n add up to n(n+1)/2. Subtract the actual sum of the array and the difference is the missing number. Use long to avoid overflow. O(n) time, O(1) space.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Missing 0",
+    "Missing n (the last value)",
+    "Single element",
+    "Large n (overflow if int is used)"
+  ],
+  "dryRun": "[3,0,1], n=3. Expected 0+1+2+3=6, actual 4, missing 2.",
+  "interview": "Mention XOR of all indices and values as an overflow-free alternative. Ask whether the array is sorted (then binary search works).",
+  "alternatives": [
+    "XOR indices with values",
+    "Sort then find first mismatch: O(n log n)",
+    "Binary search if sorted"
+  ],
+  "variations": [
+    "Find the duplicate number",
+    "Two missing numbers",
+    "First missing positive"
+  ],
+  "test_cases": [
+    {
+      "input": "[3,0,1]",
+      "output": "2"
+    },
+    {
+      "input": "[0]",
+      "output": "1"
+    }
+  ],
+  "related": [
+    "PP-009"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // nums holds n distinct numbers taken from 0..n (so exactly one number of that range is missing).\n    // Return the missing number. The array is in no particular order.\n    public int missingNumber(int[] nums) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().missingNumber(nums)));",
+    "referenceSolution": "class Solution {\n    public int missingNumber(int[] nums) {\n        int n = nums.length;\n        int expected = n * (n + 1) / 2; // sum of 0..n\n        int actual = 0;\n        for (int x : nums) actual += x;\n        return expected - actual;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[3,0,1]",
+        "expected": "2"
+      },
+      {
+        "input": "[0]",
+        "expected": "1"
+      },
+      {
+        "input": "[1]",
+        "expected": "0"
+      },
+      {
+        "input": "[9,6,4,2,3,5,7,0,1]",
+        "expected": "8"
+      },
+      {
+        "input": "[0,1]",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "[1,2]",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "[0,2]",
+        "expected": "1",
+        "hidden": true
+      }
+    ]
+  }
+}

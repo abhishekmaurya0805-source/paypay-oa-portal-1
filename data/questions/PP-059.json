@@ -1,0 +1,113 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "Supplied by the project owner as a CodeSignal assessment question; the statement here is an original paraphrase, not official CodeSignal text, and its origin has not been independently verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-059",
+  "title": "Count Terminal Commands With Nested History References",
+  "aliases": [
+    "Shell history replay",
+    "Resolve !n references"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Arrays",
+    "Strings",
+    "Simulation"
+  ],
+  "tags": [
+    "reference-chain",
+    "memoization",
+    "simulation"
+  ],
+  "javaFile": "TerminalCommandCounter.java",
+  "testMethod": "terminalCommandCounter",
+  "description": "Each entry of commands is cp, ls, mv, or a history reference !n meaning 'run the command at one-based position n'. If that entry is itself a reference, keep following until a real command is reached. Return how many times each command runs, in the order [cp, ls, mv]. Example: [ls, cp, mv, !3, mv, !1, !6] gives [1, 3, 3]; the last entry !6 points to !1 which resolves to ls.",
+  "constraints": [
+    "1 <= commands.length <= 10^5",
+    "Entries are cp, ls, mv or !n with 1 <= n <= commands.length",
+    "References do not form a cycle"
+  ],
+  "thoughtProcess": [
+    "Restate: every entry runs exactly one real command; a reference just tells me which one.",
+    "Walk the example by hand: !3 is mv, !1 is ls, and !6 points at !1, so it is also ls. That is the 'chain' the statement talks about.",
+    "Easy approach: for each entry, keep following !n until the text no longer starts with '!', then add one to that command's counter.",
+    "Is following chains slow? A chain could be long, and repeating it for many entries adds up.",
+    "Notice a reference can only be answered once its target is answered. If I remember the resolved command for each position, a later entry that points at it can stop immediately.",
+    "So: resolve each entry, store the real command in a memo array, and increment the counter.",
+    "Edge cases: no references at all, a reference to a reference to a reference, and a bad or cyclic input (reject it instead of looping forever)."
+  ],
+  "bruteForce": "For every entry, follow the !n links until a real command appears. Correct, but a long chain is re-walked for each entry that reaches it: O(n^2) worst case.",
+  "optimized": "Keep a memo array of resolved commands. Follow a chain only until it hits a position already resolved (or a real command), then store the result for the starting position. Count cp, ls and mv as entries resolve.",
+  "complexity": {
+    "time": "O(n) amortised",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "No references",
+    "Chain of references (!1 -> !2 -> ... )",
+    "Reference to an earlier position",
+    "Cyclic references (invalid, throw)",
+    "Empty array gives [0, 0, 0]"
+  ],
+  "dryRun": "[ls, cp, mv, !3, mv, !1, !6]: positions resolve to ls, cp, mv, mv, mv, ls, ls. Counts cp=1, ls=3, mv=3 -> [1, 3, 3].",
+  "interview": "Ask whether a reference can point forward or form a cycle. Explain why memoising makes it linear, and mention the iterative walk avoids recursion depth problems on long chains.",
+  "alternatives": [
+    "Recursive resolve with memo",
+    "Union-find style pointer compression"
+  ],
+  "variations": [
+    "Allow more commands",
+    "Return the executed sequence, not counts",
+    "References like !-1 for relative history"
+  ],
+  "test_cases": [
+    {
+      "input": "[\"ls\",\"cp\",\"mv\",\"!3\",\"mv\",\"!1\",\"!6\"]",
+      "output": "[1,3,3]"
+    },
+    {
+      "input": "[\"cp\",\"!1\",\"!2\"]",
+      "output": "[3,0,0]"
+    }
+  ],
+  "related": [
+    "PP-058"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Each entry is \"cp\", \"ls\", \"mv\" or \"!n\" meaning \"run the command at one-based position n\".\n    // A reference may point at another reference; follow it until you reach a real command.\n    // Return how many times each command runs, in the order {cp, ls, mv}.\n    public int[] countCommands(String[] commands) {\n        // TODO: write your solution\n        return new int[3];\n    }\n}\n",
+    "harness": "String[] commands = JIO.strs(in.nextLine());\nJIO.result(JIO.out(new Solution().countCommands(commands)));",
+    "referenceSolution": "class Solution {\n    public int[] countCommands(String[] commands) {\n        String[] real = new String[commands.length]; // the command each position finally runs\n        int[] counts = new int[3];\n        for (int i = 0; i < commands.length; i++) {\n            if (commands[i].startsWith(\"!\")) {\n                int target = Integer.parseInt(commands[i].substring(1)) - 1;\n                real[i] = real[target]; // the target was already resolved\n            } else {\n                real[i] = commands[i];\n            }\n            if (real[i].equals(\"cp\")) {\n                counts[0]++;\n            } else if (real[i].equals(\"ls\")) {\n                counts[1]++;\n            } else {\n                counts[2]++;\n            }\n        }\n        return counts;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"ls\",\"cp\",\"mv\",\"!3\",\"mv\",\"!1\",\"!6\"]",
+        "expected": "[1,3,3]"
+      },
+      {
+        "input": "[\"cp\",\"!1\",\"!2\"]",
+        "expected": "[3,0,0]"
+      },
+      {
+        "input": "[\"ls\"]",
+        "expected": "[0,1,0]"
+      },
+      {
+        "input": "[\"cp\",\"ls\",\"mv\"]",
+        "expected": "[1,1,1]"
+      },
+      {
+        "input": "[\"mv\",\"!1\",\"!2\",\"!3\",\"ls\"]",
+        "expected": "[0,1,4]",
+        "hidden": true
+      },
+      {
+        "input": "[\"ls\",\"!1\",\"cp\",\"!3\",\"!2\",\"!5\"]",
+        "expected": "[2,4,0]",
+        "hidden": true
+      }
+    ]
+  }
+}

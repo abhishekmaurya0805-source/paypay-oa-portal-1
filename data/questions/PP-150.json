@@ -1,0 +1,115 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Palindrome Rearranging' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-150",
+  "title": "Arcade Intro: Palindrome Rearranging",
+  "aliases": [
+    "Can form palindrome"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "HashMap"
+  ],
+  "tags": [
+    "palindrome",
+    "frequency-count"
+  ],
+  "javaFile": "ArcadePalindromeRearranging.java",
+  "testMethod": "arcadePalindromeRearranging",
+  "description": "Given a string of lowercase letters, decide whether its characters can be rearranged to read the same forwards and backwards.",
+  "constraints": [
+    "1 <= length <= 50"
+  ],
+  "bruteForce": "Generate every permutation and test each for being a palindrome; factorial time.",
+  "optimized": "Count each letter. A palindrome pairs letters up around a centre, so at most one letter may have an odd count (it sits in the middle). Count letters with odd frequency and check it is at most 1.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Single character",
+    "All letters distinct and more than one",
+    "Even length needs zero odd counts (covered by <= 1 rule)",
+    "Long runs of one letter"
+  ],
+  "dryRun": "'abbcabb': a=2, b=4, c=1. Only c is odd, so true.",
+  "interview": "State the invariant: pairs mirror each other, so only the middle letter can be unpaired. Explain why even length automatically has zero odd letters.",
+  "alternatives": [
+    "HashSet toggling letters; set size <= 1 at the end"
+  ],
+  "variations": [
+    "Palindrome permutation with output",
+    "Longest palindrome from letters",
+    "Minimum insertions to form palindrome"
+  ],
+  "thoughtProcess": [
+    "Restate: can I shuffle the letters so the word reads the same both ways?",
+    "Think about what a palindrome looks like: letters come in mirrored pairs, plus maybe one in the middle.",
+    "So each letter should appear an even number of times, with at most one exception.",
+    "Count the letters in an array of 26.",
+    "Count how many letters have an odd count.",
+    "Answer is true when that count is 0 or 1; test 'abc' (three odd) and 'a' (one odd)."
+  ],
+  "test_cases": [
+    {
+      "input": "\"aabb\"",
+      "output": "true"
+    },
+    {
+      "input": "\"abbcabb\"",
+      "output": "true"
+    },
+    {
+      "input": "\"abc\"",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true when the characters of s can be rearranged into a palindrome.\n    // \"aabb\" -> true, \"abc\" -> false.\n    boolean palindromeRearranging(String s) {\n        // TODO\n        return false;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().palindromeRearranging(s)));",
+    "referenceSolution": "class Solution {\n    boolean palindromeRearranging(String s) {\n        int[] count = new int[26];\n        for (char c : s.toCharArray()) count[c - 'a']++;\n        int odd = 0;\n        for (int n : count) if (n % 2 == 1) odd++;\n        return odd <= 1;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"aabb\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"abbcabb\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"abc\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"a\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"zyyzzzzz\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"abca\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"aabbc\"",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

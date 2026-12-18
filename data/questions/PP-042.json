@@ -1,0 +1,117 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-042",
+  "title": "Segment Tree for Range Queries",
+  "aliases": [
+    "Range sum query with updates",
+    "Segment tree",
+    "Mutable range sum"
+  ],
+  "difficulty": "Hard",
+  "topics": [
+    "Trees",
+    "Design",
+    "Arrays"
+  ],
+  "tags": [
+    "segment-tree",
+    "range-query",
+    "point-update"
+  ],
+  "javaFile": "SegmentTree.java",
+  "testMethod": "segmentTreeRangeSumAndUpdate",
+  "description": "Build a structure over an integer array that supports update(index, value), which overwrites one element, and sumRange(left, right), which returns the sum of elements from left to right inclusive. Both should be fast even with many calls.",
+  "constraints": [
+    "1 <= n <= 10^5",
+    "up to 10^5 operations",
+    "values fit in int; sums need long"
+  ],
+  "bruteForce": "Loop over the range for every query: O(n) per query, and updates are O(1). Too slow when queries are many. A prefix-sum array makes queries O(1) but updates O(n).",
+  "optimized": "Store a tree in an array of size 2n: leaves at positions n..2n-1 and each parent is the sum of its two children. Update changes one leaf and recomputes ancestors. Query walks inward from both ends, adding whole nodes that lie fully inside the range.",
+  "complexity": {
+    "time": "O(n) build, O(log n) per update and query",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Single element array",
+    "Query of one element",
+    "Out-of-range index (throw)",
+    "left greater than right (throw)",
+    "Sums exceeding int (use long)"
+  ],
+  "dryRun": "nums=[1,3,5,7,9]. sumRange(0,4)=25. update(2,10) changes the leaf and its ancestors; now sumRange(0,4)=30 and sumRange(1,2)=13.",
+  "interview": "Compare with a Fenwick tree (shorter code, sums only) and prefix sums (no updates). Segment trees extend to min, max and lazy range updates.",
+  "alternatives": [
+    "Fenwick (binary indexed) tree",
+    "Square-root decomposition",
+    "Prefix sums if there are no updates"
+  ],
+  "variations": [
+    "Range minimum query",
+    "Range update with lazy propagation",
+    "Count of smaller numbers after self",
+    "Range sum 2D"
+  ],
+  "test_cases": [
+    {
+      "input": "nums=[1,3,5,7,9]; sumRange(1,2)",
+      "output": "8"
+    },
+    {
+      "input": "update(2,10); sumRange(0,4)",
+      "output": "30"
+    }
+  ],
+  "related": [
+    "PP-041"
+  ],
+  "thoughtProcess": [
+    "Restate: we must answer many 'sum from l to r' questions while elements keep changing.",
+    "Looping each query is O(n). Prefix sums answer queries instantly but every update breaks them.",
+    "We want both to be cheap, so balance the work: store sums of blocks of size 1, 2, 4, 8...",
+    "That is a tree where each node is the sum of its two children. An update fixes one leaf plus about log n ancestors.",
+    "A query takes only the few big blocks that fit inside the range, so also O(log n).",
+    "Edge cases: invalid indexes, single-element arrays, and long sums."
+  ],
+  "runner": {
+    "starterCode": "class SegmentTree {\n    // Built over an array. Must support many calls quickly (aim for O(log n) each).\n    public SegmentTree(int[] nums) {\n        // TODO: build your structure\n    }\n\n    // Overwrite nums[index] with value.\n    public void update(int index, int value) {\n        // TODO\n    }\n\n    // Sum of nums[left..right], both inclusive.\n    public int sumRange(int left, int right) {\n        // TODO\n        return 0;\n    }\n}\n",
+    "harness": "int[] nums = JIO.ints(in.nextLine());\nString[] ops = JIO.strs(in.nextLine());\nSegmentTree tree = new SegmentTree(nums);\nList<String> results = new ArrayList<>(); // answers of sumRange\nfor (String op : ops) {\n    String[] parts = op.split(\" \");\n    if (parts[0].equals(\"update\")) {\n        tree.update(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));\n    } else {\n        results.add(String.valueOf(tree.sumRange(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]))));\n    }\n}\nJIO.result(\"[\" + String.join(\",\", results) + \"]\");",
+    "referenceSolution": "class SegmentTree {\n    private final int n;\n    private final int[] tree;\n\n    public SegmentTree(int[] nums) {\n        n = nums.length;\n        tree = new int[2 * n];\n        for (int i = 0; i < n; i++) tree[n + i] = nums[i];\n        for (int i = n - 1; i >= 1; i--) tree[i] = tree[2 * i] + tree[2 * i + 1];\n    }\n\n    public void update(int index, int value) {\n        int i = index + n;\n        tree[i] = value;\n        while (i > 1) {\n            i /= 2;\n            tree[i] = tree[2 * i] + tree[2 * i + 1];\n        }\n    }\n\n    public int sumRange(int left, int right) {\n        int sum = 0;\n        int l = left + n, r = right + n + 1;\n        while (l < r) {\n            if ((l & 1) == 1) sum += tree[l++];\n            if ((r & 1) == 1) sum += tree[--r];\n            l /= 2;\n            r /= 2;\n        }\n        return sum;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,3,5,7,9]\n[\"sumRange 1 2\"]",
+        "expected": "[8]"
+      },
+      {
+        "input": "[1,3,5,7,9]\n[\"update 2 10\",\"sumRange 0 4\"]",
+        "expected": "[30]"
+      },
+      {
+        "input": "[5]\n[\"sumRange 0 0\",\"update 0 -3\",\"sumRange 0 0\"]",
+        "expected": "[5,-3]"
+      },
+      {
+        "input": "[2,4,6,8]\n[\"sumRange 0 3\",\"update 3 1\",\"sumRange 2 3\",\"update 0 0\",\"sumRange 0 1\"]",
+        "expected": "[20,7,4]"
+      },
+      {
+        "input": "[-1,-2,3,4,5,6]\n[\"sumRange 0 5\",\"update 1 7\",\"sumRange 1 2\",\"sumRange 4 5\"]",
+        "expected": "[15,10,11]",
+        "hidden": true
+      },
+      {
+        "input": "[1,1,1,1,1,1,1]\n[\"update 6 5\",\"sumRange 6 6\",\"sumRange 0 6\"]",
+        "expected": "[5,11]",
+        "hidden": true
+      }
+    ]
+  }
+}

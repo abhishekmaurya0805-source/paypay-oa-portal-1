@@ -1,0 +1,20 @@
+{
+  "name": "paypay-oa-portal",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["frontend"],
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "content": "node scripts/build-content.mjs",
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w frontend",
+    "lint": "npm run lint -w frontend",
+    "test": "vitest run --root . --exclude '.claude/**' --exclude '**/node_modules/**' tests && npm run test -w frontend",
+    "test:java": "cd backend && mvn test"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "vitest": "^3.2.4"
+  }
+}

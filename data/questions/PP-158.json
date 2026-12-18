@@ -1,0 +1,117 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Valid Time' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-158",
+  "title": "Arcade Intro: Valid Time",
+  "aliases": [
+    "Valid 24-hour time"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Parsing"
+  ],
+  "tags": [
+    "validation",
+    "time"
+  ],
+  "javaFile": "ArcadeValidTime.java",
+  "testMethod": "arcadeValidTime",
+  "description": "Given a string written as HH:MM, decide whether it is a valid time on a 24-hour clock: hours from 00 to 23 and minutes from 00 to 59.",
+  "constraints": [
+    "Input has 5 characters in the form XX:XX"
+  ],
+  "bruteForce": "Parse with a time library and catch exceptions.",
+  "optimized": "Check length 5 and a colon at index 2, confirm the four other characters are digits, parse hours and minutes as integers and check hour <= 23 and minute <= 59.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "24:00",
+    "23:59",
+    "00:00",
+    "Minutes 60 or more",
+    "Non-digit characters"
+  ],
+  "dryRun": "'25:51': hours 25 > 23, so false. '13:58': 13 <= 23 and 58 <= 59, true.",
+  "interview": "Ask whether the format can be malformed; validate the format before parsing to avoid exceptions.",
+  "alternatives": [
+    "Regex ^([01]\\d|2[0-3]):[0-5]\\d$",
+    "java.time.LocalTime.parse"
+  ],
+  "variations": [
+    "12-hour clock validation",
+    "Time difference",
+    "Add minutes to a time"
+  ],
+  "thoughtProcess": [
+    "Restate: check HH:MM looks right and the numbers are within clock limits.",
+    "Two layers: shape (digits, a colon in the middle) and range (hours up to 23, minutes up to 59).",
+    "Check the shape first so parsing never blows up.",
+    "Split into the hour text and minute text, convert each to int.",
+    "Compare with 23 and 59, remembering 00 is allowed.",
+    "Test 24:00 and 12:60 as boundary traps."
+  ],
+  "test_cases": [
+    {
+      "input": "\"13:58\"",
+      "output": "true"
+    },
+    {
+      "input": "\"25:51\"",
+      "output": "false"
+    },
+    {
+      "input": "\"02:76\"",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if the string \"HH:MM\" is a valid 24-hour time:\n    // hours 00..23 and minutes 00..59.\n    public boolean validTime(String time) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String t = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().validTime(t)));",
+    "referenceSolution": "class Solution {\n    public boolean validTime(String time) {\n        int h = Integer.parseInt(time.substring(0, 2));\n        int m = Integer.parseInt(time.substring(3, 5));\n        return h >= 0 && h <= 23 && m >= 0 && m <= 59;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"13:58\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"25:51\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"02:76\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"00:00\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"23:59\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"24:00\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"12:60\"",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

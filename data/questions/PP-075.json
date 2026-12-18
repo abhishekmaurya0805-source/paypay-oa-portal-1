@@ -1,0 +1,110 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-075",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Bishop and Pawn",
+  "aliases": [
+    "bishopAndPawn",
+    "Bishop and Pawn"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "chess",
+    "diagonal"
+  ],
+  "javaFile": "ArcadeBishopAndPawn.java",
+  "testMethod": "arcadeBishopAndPawn",
+  "description": "Given the positions of a chess bishop and a pawn as strings like \"a1\" or \"h8\", return whether the bishop can capture the pawn in one move.",
+  "thoughtProcess": [
+    "Restate: bishops move diagonally, so is the pawn on a diagonal line?",
+    "Try a1 and c3 by hand: two across, two up.",
+    "Diagonal means the same distance sideways and up/down.",
+    "Convert letters and digits to numbers and compare the gaps.",
+    "Edge: same column has gap 0 and is not diagonal."
+  ],
+  "constraints": [
+    "Positions are valid squares",
+    "bishop and pawn are different squares"
+  ],
+  "bruteForce": "Walk each of four diagonals from the bishop until you hit the pawn or the edge.",
+  "optimized": "Same diagonal means the column gap equals the row gap. Compare |col difference| with |row difference|.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Same row or column (false)",
+    "Opposite corners",
+    "Adjacent diagonal"
+  ],
+  "dryRun": "\"a1\" and \"c3\": column gap 2, row gap 2, true. \"h1\" and \"h3\": gaps 0 and 2, false.",
+  "interview": "Mention that same-square must be excluded; here squares differ.",
+  "alternatives": [
+    "Compare sum and difference of coordinates"
+  ],
+  "variations": [
+    "Queen attack",
+    "Can two queens attack",
+    "Knight moves"
+  ],
+  "test_cases": [
+    {
+      "input": "\"a1\", \"c3\"",
+      "output": "true"
+    },
+    {
+      "input": "\"h1\", \"h3\"",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Positions look like \"a1\" to \"h8\". Return true if the bishop can capture the pawn in one move\n    // (same diagonal; nothing else is on the board).\n    public boolean bishopAndPawn(String bishop, String pawn) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String bishop = JIO.str(in.nextLine());\nString pawn = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().bishopAndPawn(bishop, pawn)));",
+    "referenceSolution": "class Solution {\n    public boolean bishopAndPawn(String bishop, String pawn) {\n        int dx = Math.abs(bishop.charAt(0) - pawn.charAt(0));\n        int dy = Math.abs(bishop.charAt(1) - pawn.charAt(1));\n        return dx == dy && dx != 0;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"a1\"\n\"c3\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"h1\"\n\"h3\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"a5\"\n\"c3\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"g1\"\n\"f3\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"e7\"\n\"d6\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"e1\"\n\"a5\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"c1\"\n\"d3\"",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-028",
+  "title": "Detect a Cycle in a Linked List",
+  "aliases": [
+    "Linked list cycle",
+    "Floyd tortoise and hare"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Linked List"
+  ],
+  "tags": [
+    "two-pointers",
+    "floyd"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "LinkedListCycle.java",
+  "testMethod": "linkedListCycleCases",
+  "description": "Given the head of a singly linked list, tell whether following next pointers can ever loop back to an earlier node.",
+  "constraints": [
+    "0 <= nodes <= 10^5"
+  ],
+  "thoughtProcess": [
+    "Restate: does following next pointers ever repeat a node?",
+    "Easy method: remember every node seen in a set.",
+    "That costs memory proportional to the list length.",
+    "Picture two runners on a track, one twice as fast: on a loop the fast one laps the slow one, on a straight path it just reaches the end.",
+    "So move slow by 1 and fast by 2, and check for fast hitting null (no cycle) or meeting slow (cycle).",
+    "Check null head, one node, and a node pointing to itself."
+  ],
+  "bruteForce": "Store every visited node in a HashSet; if you see one again there is a cycle. O(n) time and O(n) space.",
+  "optimized": "Floyd's algorithm: move a slow pointer by 1 and a fast pointer by 2. If there is a cycle the fast pointer eventually catches the slow one; if fast reaches null there is no cycle. O(n) time, O(1) space.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Empty list",
+    "Single node pointing to itself",
+    "Cycle back to the head",
+    "Cycle in the middle",
+    "One node, no cycle"
+  ],
+  "dryRun": "1->2->3->back to 2. slow:1,2,3; fast:1,3,2; then slow 3 fast 3 -> meet -> true.",
+  "interview": "Follow-up questions: find the node where the cycle begins, and the cycle length. Compare identity (==), not values.",
+  "alternatives": [
+    "HashSet of visited nodes",
+    "Mark nodes (destructive)"
+  ],
+  "variations": [
+    "Find the start of the cycle",
+    "Cycle length",
+    "Find middle of a list"
+  ],
+  "test_cases": [
+    {
+      "input": "1->2->3->2 (cycle)",
+      "output": "true"
+    },
+    {
+      "input": "1->2->3",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-029"
+  ],
+  "runner": {
+    "starterCode": "class ListNode {\n    int val;\n    ListNode next;\n\n    ListNode(int val) {\n        this.val = val;\n    }\n}\n\nclass Solution {\n    // Return true if following next pointers from head can ever loop back to an earlier node.\n    // head may be null (empty list).\n    public boolean hasCycle(ListNode head) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "int[] vals = JIO.ints(in.nextLine());\nint pos = JIO.integer(in.nextLine()); // index the tail points back to, or -1 for no cycle\nListNode dummy = new ListNode(0);\nListNode tail = dummy;\nList<ListNode> nodes = new ArrayList<>();\nfor (int v : vals) {\n    tail.next = new ListNode(v);\n    tail = tail.next;\n    nodes.add(tail);\n}\nif (pos >= 0 && !nodes.isEmpty()) {\n    tail.next = nodes.get(pos);\n}\nJIO.result(JIO.out(new Solution().hasCycle(dummy.next)));",
+    "referenceSolution": "class ListNode {\n    int val;\n    ListNode next;\n\n    ListNode(int val) {\n        this.val = val;\n    }\n}\n\nclass Solution {\n    public boolean hasCycle(ListNode head) {\n        ListNode slow = head;\n        ListNode fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n            if (slow == fast) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,2,3]\n1",
+        "expected": "true"
+      },
+      {
+        "input": "[1,2,3]\n-1",
+        "expected": "false"
+      },
+      {
+        "input": "[]\n-1",
+        "expected": "false"
+      },
+      {
+        "input": "[1]\n0",
+        "expected": "true"
+      },
+      {
+        "input": "[1]\n-1",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "[1,2,3,4,5]\n0",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "[1,2]\n-1",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

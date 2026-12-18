@@ -1,0 +1,108 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-050",
+  "title": "Character Frequency by Digit Position",
+  "aliases": [
+    "Digit frequency per column",
+    "Count digits at each position"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Arrays"
+  ],
+  "tags": [
+    "gca",
+    "counting",
+    "2d-array"
+  ],
+  "javaFile": "CharFrequencyByDigit.java",
+  "testMethod": "digitFrequencyByPosition",
+  "description": "Given a list of numeric strings that all have the same length L, build a table where entry [p][d] counts how many strings have digit d at position p (position 0 is the leftmost). Invalid input (different lengths, non-digit characters) should throw. An empty list gives an empty table.",
+  "constraints": [
+    "0 <= number of strings <= 10^5",
+    "1 <= L <= 100",
+    "characters expected to be 0-9"
+  ],
+  "bruteForce": "For every position and every digit, scan all strings and count: O(L * 10 * n). Works but repeats passes.",
+  "optimized": "Create int[L][10]. For each string and each position, add one to counts[position][digit]. The digit's index is c - '0'. One pass over all characters.",
+  "complexity": {
+    "time": "O(n * L)",
+    "space": "O(L)"
+  },
+  "edgeCases": [
+    "Empty list",
+    "Different lengths (throw)",
+    "Non-digit character (throw)",
+    "Single string",
+    "All strings identical"
+  ],
+  "dryRun": "[123,143,923]: position 0 has digits 1,1,9 so counts[0][1]=2, counts[0][9]=1. Position 1 has 2,4,2. Position 2 has 3,3,3.",
+  "interview": "This task statement is open-ended, so ask clarifying questions and state your spec. Mention c - '0' as the standard char-to-digit trick.",
+  "alternatives": [
+    "Map per position (HashMap) if characters are not only digits"
+  ],
+  "variations": [
+    "Most common digit per position",
+    "Frequency of letters in a word list",
+    "Column-wise statistics"
+  ],
+  "test_cases": [
+    {
+      "input": "[123,143,923]",
+      "output": "position 0: {1:2, 9:1}; position 1: {2:2, 4:1}; position 2: {3:3}"
+    }
+  ],
+  "related": [
+    "PP-055"
+  ],
+  "thoughtProcess": [
+    "Restate: look at each column of digits across the strings and count how often each digit appears.",
+    "The statement is open-ended, so first pin down the spec: same-length strings, output is a table of position by digit.",
+    "A naive way scans all strings once per (position, digit) pair. Needlessly many passes.",
+    "Better: one pass, and every character drops into its own bucket counts[position][digit].",
+    "Convert a char to a digit with c - '0'.",
+    "Edge cases: empty list, unequal lengths, a stray letter. Throw clear errors."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // All strings have the same length L and contain only digits (you can assume valid input).\n    // Return a table with L rows and 10 columns: table[p][d] = how many strings have digit d at position p\n    // (position 0 is the leftmost). An empty array gives an empty table (0 rows).\n    public int[][] digitFrequency(String[] numbers) {\n        // TODO: write your solution\n        return null;\n    }\n}\n",
+    "harness": "String[] numbers = JIO.strs(in.nextLine());\nJIO.result(JIO.outAny(new Solution().digitFrequency(numbers)));",
+    "referenceSolution": "class Solution {\n    public int[][] digitFrequency(String[] numbers) {\n        if (numbers.length == 0) return new int[0][10];\n        int length = numbers[0].length();\n        int[][] table = new int[length][10];\n        for (String number : numbers) {\n            for (int p = 0; p < length; p++) {\n                table[p][number.charAt(p) - '0']++;\n            }\n        }\n        return table;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"123\",\"143\",\"923\"]",
+        "expected": "[[0,2,0,0,0,0,0,0,0,1],[0,0,2,0,1,0,0,0,0,0],[0,0,0,3,0,0,0,0,0,0]]"
+      },
+      {
+        "input": "[\"00\",\"11\"]",
+        "expected": "[[1,1,0,0,0,0,0,0,0,0],[1,1,0,0,0,0,0,0,0,0]]"
+      },
+      {
+        "input": "[\"5\"]",
+        "expected": "[[0,0,0,0,0,1,0,0,0,0]]"
+      },
+      {
+        "input": "[]",
+        "expected": "[]"
+      },
+      {
+        "input": "[\"9999\",\"0000\",\"9090\"]",
+        "expected": "[[1,0,0,0,0,0,0,0,0,2],[2,0,0,0,0,0,0,0,0,1],[1,0,0,0,0,0,0,0,0,2],[2,0,0,0,0,0,0,0,0,1]]",
+        "hidden": true
+      },
+      {
+        "input": "[\"07\",\"70\",\"77\",\"00\"]",
+        "expected": "[[2,0,0,0,0,0,0,2,0,0],[2,0,0,0,0,0,0,2,0,0]]",
+        "hidden": true
+      }
+    ]
+  }
+}

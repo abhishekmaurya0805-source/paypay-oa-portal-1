@@ -1,0 +1,102 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"File Naming\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-113",
+  "title": "Arcade Intro: File Naming",
+  "aliases": [
+    "Unique file names",
+    "Add (k) suffix to duplicates"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings",
+    "HashMap"
+  ],
+  "tags": [
+    "set",
+    "simulation"
+  ],
+  "javaFile": "ArcadeFileNaming.java",
+  "testMethod": "arcadeFileNaming",
+  "description": "Names are given in order of creation. If a name was already used, append (1) to it, and if that is used too, try (2), and so on, until the name is free. Return the final names.",
+  "constraints": [
+    "0 <= count <= 15",
+    "names are non-empty lowercase strings that may contain digits and parentheses"
+  ],
+  "bruteForce": "For each name, scan the list of earlier results for each suffix number: O(n^2).",
+  "optimized": "Keep a HashSet of used names. For each name, start with it unchanged; while it is in the set, try name(1), name(2)... using the original name as base. Add the accepted name to the set.",
+  "complexity": {
+    "time": "O(n * k)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Generated name collides with an existing one: doc, doc, doc(1)",
+    "Same name many times",
+    "Empty input"
+  ],
+  "dryRun": "[a, a, a(1)]: a ok; a taken -> a(1); a(1) taken -> a(1)(1).",
+  "interview": "Mention the counter-per-base-name optimization and why you must always append to the original name.",
+  "thoughtProcess": [
+    "Restate: make every name unique by adding (1), (2), ... when it is already taken.",
+    "Trace [a, a, a(1)] by hand; watch the third name collide with the generated a(1).",
+    "I need a quick yes/no of whether a name is taken: a HashSet.",
+    "Per name: try the plain name, then name(1), name(2)... until free.",
+    "Always add the final name to the set.",
+    "Edge cases: collisions with names that came from generated suffixes."
+  ],
+  "alternatives": [
+    "HashMap<String,Integer> of next suffix per name"
+  ],
+  "variations": [
+    "Making file names unique (LeetCode)",
+    "Alias generator"
+  ],
+  "test_cases": [
+    {
+      "input": "[doc, doc, image, doc(1), doc]",
+      "output": "[doc, doc(1), image, doc(1)(1), doc(2)]"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Names come in creation order. If a name is already taken, append (1); if that is taken\n    // too, try (2), (3), ... until a free name is found. Return the final names in order.\n    // Names produced this way count as taken (e.g. a, a, a(1) -> a, a(1), a(1)(1)).\n    public String[] fileNaming(String[] names) {\n        // TODO: write your solution\n        return names;\n    }\n}\n",
+    "harness": "String[] names = JIO.strs(in.nextLine());\nJIO.result(JIO.outAny(new Solution().fileNaming(names)));",
+    "referenceSolution": "class Solution {\n    public String[] fileNaming(String[] names) {\n        Set<String> used = new HashSet<>();\n        String[] result = new String[names.length];\n        for (int i = 0; i < names.length; i++) {\n            String name = names[i];\n            int suffix = 1;\n            while (used.contains(name)) {\n                name = names[i] + \"(\" + suffix + \")\";\n                suffix++;\n            }\n            used.add(name);\n            result[i] = name;\n        }\n        return result;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"doc\",\"doc\",\"image\",\"doc(1)\",\"doc\"]",
+        "expected": "[\"doc\",\"doc(1)\",\"image\",\"doc(1)(1)\",\"doc(2)\"]"
+      },
+      {
+        "input": "[\"a\",\"a\",\"a\"]",
+        "expected": "[\"a\",\"a(1)\",\"a(2)\"]"
+      },
+      {
+        "input": "[\"dd\",\"dd(1)\",\"dd\",\"dd(1)\"]",
+        "expected": "[\"dd\",\"dd(1)\",\"dd(2)\",\"dd(1)(1)\"]"
+      },
+      {
+        "input": "[\"x\"]",
+        "expected": "[\"x\"]"
+      },
+      {
+        "input": "[\"a(1)\",\"a\",\"a\",\"a(2)\"]",
+        "expected": "[\"a(1)\",\"a\",\"a(2)\",\"a(2)(1)\"]",
+        "hidden": true
+      },
+      {
+        "input": "[\"k\",\"k\",\"k\",\"k\",\"k\"]",
+        "expected": "[\"k\",\"k(1)\",\"k(2)\",\"k(3)\",\"k(4)\"]",
+        "hidden": true
+      }
+    ]
+  }
+}

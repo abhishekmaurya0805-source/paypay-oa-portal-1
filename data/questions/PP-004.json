@@ -1,0 +1,103 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "No public candidate report was found for this problem (see research/references). It is a common OA-style problem matching the requested topic areas and is NOT confirmed as a PayPay question.",
+  "id": "PP-004",
+  "title": "Number of Islands",
+  "aliases": [
+    "Count connected regions",
+    "Connected components in a grid"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Graphs",
+    "BFS",
+    "DFS",
+    "Matrix"
+  ],
+  "tags": [
+    "flood-fill",
+    "grid"
+  ],
+  "javaFile": "NumberOfIslands.java",
+  "testMethod": "numberOfIslands",
+  "description": "Given a grid of '1' (land) and '0' (water), count the islands. An island is a maximal group of land cells connected horizontally or vertically.",
+  "constraints": [
+    "1 <= rows, cols <= 300"
+  ],
+  "bruteForce": "There is no meaningfully slower correct approach; naive solutions re-scan or re-visit cells without a visited set and can loop forever or exceed time.",
+  "optimized": "Scan every cell. On unvisited land, increment the count and flood fill its component with an iterative BFS using an explicit queue (avoids recursion depth limits on a 300x300 grid).",
+  "complexity": {
+    "time": "O(R*C)",
+    "space": "O(R*C)"
+  },
+  "edgeCases": [
+    "Empty grid",
+    "All water",
+    "All land (one island)",
+    "Diagonal cells are NOT connected"
+  ],
+  "dryRun": "Grid 11000/11000/00100/00011: top-left 2x2 block is island 1, centre cell island 2, bottom-right pair island 3. Answer 3.",
+  "interview": "Compare DFS recursion (risk of stack overflow) with BFS or union-find. A separate visited array leaves the input unmodified; mutating the grid saves memory but surprises callers.",
+  "alternatives": [
+    "Recursive DFS",
+    "Union-Find",
+    "Mutating the grid to mark visited"
+  ],
+  "variations": [
+    "Max Area of Island",
+    "Surrounded Regions",
+    "Number of Distinct Islands"
+  ],
+  "test_cases": [
+    {
+      "input": "11000/11000/00100/00011",
+      "output": "3"
+    }
+  ],
+  "related": [
+    "PP-009",
+    "PP-010"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // grid holds equal-length rows of '1' (land) and '0' (water), e.g. {\"11000\",\"00100\"}.\n    // Return the number of islands: maximal groups of land cells connected\n    // horizontally or vertically (diagonals do not connect).\n    public int numIslands(String[] grid) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "String[] rows = JIO.strs(in.nextLine());\nJIO.result(JIO.out(new Solution().numIslands(rows)));",
+    "referenceSolution": "class Solution {\n    public int numIslands(String[] grid) {\n        int count = 0;\n        boolean[][] seen = new boolean[grid.length][];\n        for (int r = 0; r < grid.length; r++) seen[r] = new boolean[grid[r].length()];\n        for (int r = 0; r < grid.length; r++) {\n            for (int c = 0; c < grid[r].length(); c++) {\n                if (grid[r].charAt(c) == '1' && !seen[r][c]) {\n                    count++;\n                    flood(grid, seen, r, c);\n                }\n            }\n        }\n        return count;\n    }\n\n    private void flood(String[] grid, boolean[][] seen, int r, int c) {\n        if (r < 0 || r >= grid.length || c < 0 || c >= grid[r].length()) return;\n        if (grid[r].charAt(c) != '1' || seen[r][c]) return;\n        seen[r][c] = true;\n        flood(grid, seen, r + 1, c);\n        flood(grid, seen, r - 1, c);\n        flood(grid, seen, r, c + 1);\n        flood(grid, seen, r, c - 1);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"11000\",\"11000\",\"00100\",\"00011\"]",
+        "expected": "3"
+      },
+      {
+        "input": "[\"111\",\"010\",\"111\"]",
+        "expected": "1"
+      },
+      {
+        "input": "[\"101\",\"010\",\"101\"]",
+        "expected": "5"
+      },
+      {
+        "input": "[\"000\",\"000\"]",
+        "expected": "0"
+      },
+      {
+        "input": "[]",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "[\"1\"]",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "[\"10\",\"01\"]",
+        "expected": "2",
+        "hidden": true
+      }
+    ]
+  }
+}

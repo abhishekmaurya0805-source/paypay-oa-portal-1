@@ -1,0 +1,113 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-051",
+  "title": "Merge Overlapping Intervals with Priority",
+  "aliases": [
+    "Merge intervals keeping highest priority",
+    "Interval merge with priority"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Arrays",
+    "Sorting"
+  ],
+  "tags": [
+    "gca",
+    "intervals",
+    "sorting"
+  ],
+  "javaFile": "MergeIntervalsWithPriority.java",
+  "testMethod": "mergeIntervalsKeepsHighestPriority",
+  "description": "Each interval is {start, end, priority}. Merge intervals that overlap into one interval spanning all of them; the merged interval takes the highest priority among its members. Intervals are closed, so ones that touch (end of one equals start of next) are merged. Return the result sorted by start.",
+  "constraints": [
+    "0 <= n <= 10^5",
+    "start <= end"
+  ],
+  "bruteForce": "Repeatedly look for any pair that overlaps and merge them until none remain: O(n^2) or worse.",
+  "optimized": "Sort by start. Walk through, keeping a current interval. If the next starts at or before the current end, extend the end with max and raise the priority with max; otherwise save the current and start a new one.",
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty input",
+    "Touching intervals ([1,3] and [3,5] merge)",
+    "Interval contained inside another",
+    "Unsorted input",
+    "Start greater than end (throw)",
+    "Input array not modified"
+  ],
+  "dryRun": "[[5,8,1],[1,3,2],[2,4,5],[9,10,7]] sorted: [1,3,2],[2,4,5],[5,8,1],[9,10,7]. First two merge to [1,4,5]. 5>4 so start a new one; [5,8,1] and [9,10,7] stay.",
+  "interview": "Always ask whether touching counts as overlapping and say what you chose. Note that sorting is what makes a single pass enough.",
+  "alternatives": [
+    "Sweep line over start and end events"
+  ],
+  "variations": [
+    "Insert Interval",
+    "Interval intersection",
+    "Merge keeping the lowest priority",
+    "Sum priorities instead of max"
+  ],
+  "test_cases": [
+    {
+      "input": "[[1,3,2],[2,4,5],[5,8,1],[9,10,7]]",
+      "output": "[[1,4,5],[5,8,1],[9,10,7]]"
+    },
+    {
+      "input": "[[1,3,3],[3,5,1]]",
+      "output": "[[1,5,3]]"
+    }
+  ],
+  "related": [
+    "PP-003"
+  ],
+  "thoughtProcess": [
+    "Restate: this is Merge Intervals with an extra number that must survive the merge as a maximum.",
+    "Brute force: keep scanning for any overlapping pair and merging until nothing changes. Slow and fiddly.",
+    "Sorting by start puts every interval that could overlap right next to each other.",
+    "Then one pass is enough: compare the next interval's start with the current merged end.",
+    "On overlap: end becomes the bigger end, priority becomes the bigger priority. Otherwise close off the current one.",
+    "Decide and state the touching rule (merge if equal). Edge cases: empty list, contained interval, invalid start > end."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Each interval is {start, end, priority}. Intervals are closed: touching ones (end == next start) overlap.\n    // Merge overlapping intervals into one spanning all of them; its priority is the highest among its members.\n    // The input is not sorted. Return the result sorted by start. An empty input gives an empty result.\n    public int[][] merge(int[][] intervals) {\n        // TODO: write your solution\n        return null;\n    }\n}\n",
+    "harness": "int[][] intervals = JIO.grid(in.nextLine());\nJIO.result(JIO.outAny(new Solution().merge(intervals)));",
+    "referenceSolution": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        int[][] sorted = intervals.clone();\n        Arrays.sort(sorted, (a, b) -> Integer.compare(a[0], b[0]));\n        List<int[]> merged = new ArrayList<>();\n        for (int[] cur : sorted) {\n            if (!merged.isEmpty() && cur[0] <= merged.get(merged.size() - 1)[1]) {\n                int[] last = merged.get(merged.size() - 1);\n                last[1] = Math.max(last[1], cur[1]);\n                last[2] = Math.max(last[2], cur[2]);\n            } else {\n                merged.add(new int[] {cur[0], cur[1], cur[2]});\n            }\n        }\n        return merged.toArray(new int[0][]);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[[1,3,2],[2,4,5],[5,8,1],[9,10,7]]",
+        "expected": "[[1,4,5],[5,8,1],[9,10,7]]"
+      },
+      {
+        "input": "[[1,3,3],[3,5,1]]",
+        "expected": "[[1,5,3]]"
+      },
+      {
+        "input": "[]",
+        "expected": "[]"
+      },
+      {
+        "input": "[[5,6,1],[1,10,4],[2,3,9]]",
+        "expected": "[[1,10,9]]"
+      },
+      {
+        "input": "[[1,2,1],[4,5,2]]",
+        "expected": "[[1,2,1],[4,5,2]]",
+        "hidden": true
+      },
+      {
+        "input": "[[8,9,1],[1,3,2],[2,5,3],[5,7,1]]",
+        "expected": "[[1,7,3],[8,9,1]]",
+        "hidden": true
+      }
+    ]
+  }
+}

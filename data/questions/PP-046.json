@@ -1,0 +1,121 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-046",
+  "title": "Word Ladder",
+  "aliases": [
+    "Shortest transformation sequence",
+    "Word transformation"
+  ],
+  "difficulty": "Hard",
+  "topics": [
+    "Graphs",
+    "BFS",
+    "Strings"
+  ],
+  "tags": [
+    "bfs",
+    "shortest-path",
+    "word-graph"
+  ],
+  "javaFile": "WordLadder.java",
+  "testMethod": "wordLadderShortestLength",
+  "description": "Given a begin word, an end word and a dictionary, change one letter at a time to turn the begin word into the end word, where every intermediate word must be in the dictionary. Return the number of words in the shortest sequence (counting both ends), or 0 if impossible.",
+  "constraints": [
+    "1 <= word length <= 10",
+    "dictionary up to 5000 words",
+    "all words same length, lowercase"
+  ],
+  "bruteForce": "Try every possible sequence of changes with DFS and keep the shortest: exponential.",
+  "optimized": "Treat words as graph nodes; two words are neighbours if they differ in one letter. BFS from the begin word finds the shortest path. To get neighbours, replace each position with a-z and check the dictionary, removing words once visited.",
+  "complexity": {
+    "time": "O(N * L * 26) with N words of length L",
+    "space": "O(N * L)"
+  },
+  "edgeCases": [
+    "End word not in dictionary (0)",
+    "Begin equals end (1)",
+    "Empty dictionary (0)",
+    "Several equal-length routes",
+    "Begin word not in dictionary (allowed)"
+  ],
+  "dryRun": "hit -> hot -> dot -> dog -> cog: 5 words. BFS level 1: hit; level 2: hot; level 3: dot, lot; level 4: dog, log; level 5: cog.",
+  "interview": "Say why BFS (unweighted shortest path). Mention bidirectional BFS as a speed-up and wildcard buckets (h*t) as an alternative neighbour finder.",
+  "alternatives": [
+    "Bidirectional BFS",
+    "Wildcard pattern buckets",
+    "DFS is wrong for shortest"
+  ],
+  "variations": [
+    "Return all shortest ladders (Word Ladder II)",
+    "Minimum genetic mutation",
+    "Open the lock"
+  ],
+  "test_cases": [
+    {
+      "input": "hit, cog, [hot,dot,dog,lot,log,cog]",
+      "output": "5"
+    },
+    {
+      "input": "hit, cog, [hot,dot,dog,lot,log]",
+      "output": "0"
+    }
+  ],
+  "related": [
+    "PP-035",
+    "PP-004"
+  ],
+  "thoughtProcess": [
+    "Restate: change one letter at a time, staying inside the dictionary, to reach the end word with as few steps as possible.",
+    "Brute force: explore every sequence of changes. The number of paths explodes.",
+    "Reframe as a graph: words are nodes, and one-letter differences are edges. Now it is a fewest-steps problem on an unweighted graph.",
+    "Fewest steps on an unweighted graph is BFS. Process the words level by level and count levels.",
+    "To find neighbours, change each letter to each of a-z and check the dictionary. Remove visited words so we never loop.",
+    "Edge cases: end word missing from dictionary, begin equals end, empty dictionary."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Change one letter at a time from beginWord to endWord; every word after the first must be in wordList.\n    // Return the number of words in the shortest sequence, counting both ends, or 0 if impossible.\n    // (beginWord does not have to be in wordList; if beginWord equals endWord and it is in the list the answer is 1.)\n    public int ladderLength(String beginWord, String endWord, List<String> wordList) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "String begin = JIO.str(in.nextLine());\nString end = JIO.str(in.nextLine());\nList<String> words = Arrays.asList(JIO.strs(in.nextLine()));\nJIO.result(JIO.out(new Solution().ladderLength(begin, end, words)));",
+    "referenceSolution": "class Solution {\n    public int ladderLength(String beginWord, String endWord, List<String> wordList) {\n        Set<String> dict = new HashSet<>(wordList);\n        if (!dict.contains(endWord)) return 0;\n        Queue<String> queue = new ArrayDeque<>();\n        Map<String, Integer> dist = new HashMap<>();\n        queue.add(beginWord);\n        dist.put(beginWord, 1);\n        while (!queue.isEmpty()) {\n            String word = queue.poll();\n            if (word.equals(endWord)) return dist.get(word);\n            char[] chars = word.toCharArray();\n            for (int i = 0; i < chars.length; i++) {\n                char old = chars[i];\n                for (char c = 'a'; c <= 'z'; c++) {\n                    chars[i] = c;\n                    String next = new String(chars);\n                    if (dict.contains(next) && !dist.containsKey(next)) {\n                        dist.put(next, dist.get(word) + 1);\n                        queue.add(next);\n                    }\n                }\n                chars[i] = old;\n            }\n        }\n        return 0;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"hit\"\n\"cog\"\n[\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+        "expected": "5"
+      },
+      {
+        "input": "\"hit\"\n\"cog\"\n[\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]",
+        "expected": "0"
+      },
+      {
+        "input": "\"a\"\n\"c\"\n[\"a\",\"b\",\"c\"]",
+        "expected": "2"
+      },
+      {
+        "input": "\"hot\"\n\"dog\"\n[\"hot\",\"dog\"]",
+        "expected": "0"
+      },
+      {
+        "input": "\"hit\"\n\"hit\"\n[\"hit\"]",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "\"hot\"\n\"dog\"\n[\"hot\",\"dog\",\"dot\"]",
+        "expected": "3",
+        "hidden": true
+      },
+      {
+        "input": "\"red\"\n\"tax\"\n[\"ted\",\"tex\",\"red\",\"tax\",\"tad\",\"den\",\"rex\",\"pee\"]",
+        "expected": "4",
+        "hidden": true
+      }
+    ]
+  }
+}

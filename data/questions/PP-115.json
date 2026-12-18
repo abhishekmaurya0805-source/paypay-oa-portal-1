@@ -1,0 +1,107 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"First Digit\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-115",
+  "title": "Arcade Intro: First Digit",
+  "aliases": [
+    "Find first digit character"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "scan",
+    "chars"
+  ],
+  "javaFile": "ArcadeFirstDigit.java",
+  "testMethod": "arcadeFirstDigit",
+  "description": "Given a string that contains at least one digit, return the first digit character in it.",
+  "constraints": [
+    "1 <= length <= 5",
+    "at least one digit exists"
+  ],
+  "bruteForce": "Use a regular expression to find the first digit; correct but less transparent.",
+  "optimized": "Loop through the characters from the left and return the first one between '0' and '9'.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Digit is the first character",
+    "Digit is the last character",
+    "Multiple digits"
+  ],
+  "dryRun": "var_1__Int: v,a,r,_ are not digits; 1 is -> '1'.",
+  "interview": "Mention Character.isDigit also accepts non-ASCII digits.",
+  "thoughtProcess": [
+    "Restate: find the first character that is a digit.",
+    "Scan left to right, one character at a time.",
+    "A character is a digit when it lies between '0' and '9'.",
+    "Return immediately at the first hit.",
+    "The input guarantees a digit, but still decide what to throw if not.",
+    "Test digit at start and at end."
+  ],
+  "alternatives": [
+    "regex replaceFirst",
+    "Character.isDigit"
+  ],
+  "variations": [
+    "Is digit",
+    "Extract digits"
+  ],
+  "test_cases": [
+    {
+      "input": "var_1__Int",
+      "output": "1"
+    },
+    {
+      "input": "0ss",
+      "output": "0"
+    }
+  ],
+  "related": [
+    "PP-118"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // s contains at least one digit. Return the first digit character in it.\n    public char firstDigit(String s) {\n        // TODO: write your solution\n        return 'x';\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.outAny(new Solution().firstDigit(s)));",
+    "referenceSolution": "class Solution {\n    public char firstDigit(String s) {\n        for (char c : s.toCharArray()) {\n            if (c >= '0' && c <= '9') return c;\n        }\n        return ' ';\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"var_1__Int\"",
+        "expected": "\"1\""
+      },
+      {
+        "input": "\"0ss\"",
+        "expected": "\"0\""
+      },
+      {
+        "input": "\"a9b8\"",
+        "expected": "\"9\""
+      },
+      {
+        "input": "\"__7\"",
+        "expected": "\"7\""
+      },
+      {
+        "input": "\"hello5world\"",
+        "expected": "\"5\"",
+        "hidden": true
+      },
+      {
+        "input": "\"x-3y4\"",
+        "expected": "\"3\"",
+        "hidden": true
+      }
+    ]
+  }
+}

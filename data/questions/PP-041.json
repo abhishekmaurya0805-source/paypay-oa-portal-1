@@ -1,0 +1,118 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-041",
+  "title": "Implement a Trie",
+  "aliases": [
+    "Prefix tree",
+    "Implement Trie (insert, search, startsWith)"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings",
+    "Design",
+    "Trees"
+  ],
+  "tags": [
+    "trie",
+    "prefix-tree",
+    "data-structure"
+  ],
+  "javaFile": "Trie.java",
+  "testMethod": "trieInsertSearchPrefix",
+  "description": "Design a prefix tree with three operations: insert(word), search(word) returns true only for words that were inserted exactly, and startsWith(prefix) returns true if any inserted word begins with the prefix.",
+  "constraints": [
+    "Up to 10^5 operations",
+    "Total characters up to 10^6"
+  ],
+  "bruteForce": "Store words in a list or set. search is fast with a set, but startsWith must scan every word: O(total characters).",
+  "optimized": "Each node holds a map from character to child node and an isWord flag. insert walks and creates nodes; search and startsWith walk the letters, and the difference is that search also requires isWord on the final node.",
+  "complexity": {
+    "time": "O(L) per operation, L = word length",
+    "space": "O(total characters)"
+  },
+  "edgeCases": [
+    "Search for a prefix that is not a full word (false)",
+    "Empty prefix (true)",
+    "Inserting the same word twice",
+    "Word that is a prefix of another (app and apple)",
+    "Search on empty trie"
+  ],
+  "dryRun": "Insert apple: nodes a-p-p-l-e, last marked isWord. search(app): path exists but isWord is false. startsWith(app): path exists so true.",
+  "interview": "Mention array of 26 children vs HashMap trade-off (speed vs memory and unicode support). Common follow-ups: autocomplete and delete.",
+  "alternatives": [
+    "HashSet of words plus sorted list for prefix",
+    "Sorted array with binary search for prefix"
+  ],
+  "variations": [
+    "Autocomplete: list words with a prefix",
+    "Word search II",
+    "Delete a word",
+    "Longest common prefix"
+  ],
+  "test_cases": [
+    {
+      "input": "insert(apple); search(apple)",
+      "output": "true"
+    },
+    {
+      "input": "search(app)",
+      "output": "false"
+    },
+    {
+      "input": "startsWith(app)",
+      "output": "true"
+    }
+  ],
+  "related": [
+    "PP-042"
+  ],
+  "thoughtProcess": [
+    "Restate: a structure that answers 'is this word stored?' and 'does anything start with this?'",
+    "A set answers the first question easily, but the prefix question forces us to check every word.",
+    "Observe that many words share beginnings (app, apple, apply). Why store those letters again and again?",
+    "So store the letters as a tree: each step down is one character, and shared beginnings share nodes.",
+    "A node needs a flag for 'a word ends here', otherwise app would look stored just because apple is.",
+    "Edge cases: empty prefix, same word inserted twice, prefix versus full word."
+  ],
+  "runner": {
+    "starterCode": "class Trie {\n    // A prefix tree of lowercase words.\n    // insert(word): add the word.\n    // search(word): true only if exactly this word was inserted before.\n    // startsWith(prefix): true if any inserted word begins with prefix.\n    public void insert(String word) {\n        // TODO\n    }\n\n    public boolean search(String word) {\n        // TODO\n        return false;\n    }\n\n    public boolean startsWith(String prefix) {\n        // TODO\n        return false;\n    }\n}\n",
+    "harness": "String[] ops = JIO.strs(in.nextLine());\nTrie trie = new Trie();\nList<String> results = new ArrayList<>(); // answers of search and startsWith\nfor (String op : ops) {\n    String[] parts = op.split(\" \");\n    if (parts[0].equals(\"insert\")) {\n        trie.insert(parts[1]);\n    } else if (parts[0].equals(\"search\")) {\n        results.add(String.valueOf(trie.search(parts[1])));\n    } else {\n        results.add(String.valueOf(trie.startsWith(parts[1])));\n    }\n}\nJIO.result(\"[\" + String.join(\",\", results) + \"]\");",
+    "referenceSolution": "class Trie {\n    private final Trie[] next = new Trie[26];\n    private boolean end;\n\n    public void insert(String word) {\n        Trie node = this;\n        for (char c : word.toCharArray()) {\n            if (node.next[c - 'a'] == null) node.next[c - 'a'] = new Trie();\n            node = node.next[c - 'a'];\n        }\n        node.end = true;\n    }\n\n    private Trie find(String s) {\n        Trie node = this;\n        for (char c : s.toCharArray()) {\n            node = node.next[c - 'a'];\n            if (node == null) return null;\n        }\n        return node;\n    }\n\n    public boolean search(String word) {\n        Trie node = find(word);\n        return node != null && node.end;\n    }\n\n    public boolean startsWith(String prefix) {\n        return find(prefix) != null;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"insert apple\",\"search apple\",\"search app\",\"startsWith app\",\"insert app\",\"search app\"]",
+        "expected": "[true,false,true,true]"
+      },
+      {
+        "input": "[\"search app\"]",
+        "expected": "[false]"
+      },
+      {
+        "input": "[\"startsWith a\"]",
+        "expected": "[false]"
+      },
+      {
+        "input": "[\"insert a\",\"search a\",\"startsWith a\",\"search ab\",\"startsWith ab\"]",
+        "expected": "[true,true,false,false]"
+      },
+      {
+        "input": "[\"insert hello\",\"insert help\",\"startsWith hel\",\"startsWith helo\",\"search hell\",\"search help\"]",
+        "expected": "[true,false,false,true]",
+        "hidden": true
+      },
+      {
+        "input": "[\"insert abc\",\"insert abd\",\"search ab\",\"startsWith abd\",\"startsWith abdx\"]",
+        "expected": "[false,true,false]",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Shape Area' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-152",
+  "title": "Arcade Intro: Shape Area",
+  "aliases": [
+    "Growing diamond area"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "pattern",
+    "formula"
+  ],
+  "javaFile": "ArcadeShapeArea.java",
+  "testMethod": "arcadeShapeArea",
+  "description": "Shape n is built by starting with a single square and, for each size k from 2 to n, wrapping the previous shape with a ring of squares so that its sides grow by one. The first shapes have areas 1, 5, 13, 25. Return the area of the n-th shape.",
+  "constraints": [
+    "1 <= n < 10^4"
+  ],
+  "bruteForce": "Simulate the rings: add 4*(k-1) squares for every k from 2 to n.",
+  "optimized": "Each new ring adds 4*(k-1) squares, so the total is 1 + 4*(1+2+...+(n-1)) = n^2 + (n-1)^2. A loop is clear; the closed form is O(1).",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "n = 1",
+    "Large n (still fits int)"
+  ],
+  "dryRun": "n=3: start 1, add 4*1=4 -> 5, add 4*2=8 -> 13.",
+  "interview": "Show the pattern from a few terms, then derive the formula n^2+(n-1)^2 and mention the loop as a sanity check.",
+  "alternatives": [
+    "Closed form n*n + (n-1)*(n-1)"
+  ],
+  "variations": [
+    "Area of a hexagonal number pattern",
+    "Sum of first n odd numbers"
+  ],
+  "thoughtProcess": [
+    "Restate: the shape grows ring by ring; find how many squares the n-th shape contains.",
+    "Write the first areas: 1, 5, 13, 25. Differences are 4, 8, 12.",
+    "Notice each ring adds 4 times (k-1).",
+    "A simple loop adding those rings already solves it.",
+    "If you want, the sum collapses to n^2 + (n-1)^2.",
+    "Check n = 1 gives 1."
+  ],
+  "test_cases": [
+    {
+      "input": "1",
+      "output": "1"
+    },
+    {
+      "input": "2",
+      "output": "5"
+    },
+    {
+      "input": "3",
+      "output": "13"
+    },
+    {
+      "input": "4",
+      "output": "25"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Shape 1 is one square; shape k wraps shape k-1 with a ring of squares.\n    // Areas: 1, 5, 13, 25, ... Return the area of shape n (n >= 1).\n    int shapeArea(int n) {\n        // TODO\n        return 0;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().shapeArea(n)));",
+    "referenceSolution": "class Solution {\n    int shapeArea(int n) {\n        return n * n + (n - 1) * (n - 1);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "1",
+        "expected": "1"
+      },
+      {
+        "input": "2",
+        "expected": "5"
+      },
+      {
+        "input": "3",
+        "expected": "13"
+      },
+      {
+        "input": "4",
+        "expected": "25"
+      },
+      {
+        "input": "5",
+        "expected": "41",
+        "hidden": true
+      },
+      {
+        "input": "10",
+        "expected": "181",
+        "hidden": true
+      }
+    ]
+  }
+}

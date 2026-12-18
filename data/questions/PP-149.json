@@ -1,0 +1,102 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Minesweeper' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-149",
+  "title": "Arcade Intro: Minesweeper",
+  "aliases": [
+    "Count adjacent mines"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Matrix",
+    "Simulation"
+  ],
+  "tags": [
+    "grid",
+    "neighbors"
+  ],
+  "javaFile": "ArcadeMinesweeper.java",
+  "testMethod": "arcadeMinesweeper",
+  "description": "Given a grid where true marks a mine, produce a grid of the same size where each cell holds the number of mines among its up to eight surrounding cells (the cell itself is not counted).",
+  "constraints": [
+    "2 <= rows, cols <= 100"
+  ],
+  "bruteForce": "This is the direct approach: for each cell inspect all 8 neighbours.",
+  "optimized": "Loop over every cell. For each, loop dr and dc over -1..1, skip (0,0), skip neighbours outside the board, and count the ones that are mines.",
+  "complexity": {
+    "time": "O(r*c)",
+    "space": "O(r*c)"
+  },
+  "edgeCases": [
+    "Cell on a corner or edge (fewer neighbours)",
+    "Cell that is itself a mine",
+    "1x1 board",
+    "No mines"
+  ],
+  "dryRun": "Board with mines at (0,0) and (1,1): cell (0,1) touches both so its count is 2; cell (2,2) touches (1,1) only so 1.",
+  "interview": "Mention a direction array for neighbours and a helper inBounds. Note the output for a mine cell counts only its neighbours.",
+  "alternatives": [
+    "Direction arrays",
+    "Increment neighbours when a mine is found (push style)"
+  ],
+  "variations": [
+    "Flood-fill reveal of empty cells",
+    "Game of Life next state"
+  ],
+  "thoughtProcess": [
+    "Restate: for each cell, count the mines in the 3x3 block around it, ignoring the cell itself.",
+    "Pick a corner cell and list its neighbours: only 3 exist, others are off the board.",
+    "So bounds checks are the main trap, not the counting.",
+    "Use two nested offsets dr, dc in -1..1 and skip the (0,0) offset.",
+    "Check the neighbour is inside the grid before reading it.",
+    "Test a 1x1 grid and a mine at a corner."
+  ],
+  "test_cases": [
+    {
+      "input": "[[T,F,F],[F,T,F],[F,F,F]]",
+      "output": "[[1,2,1],[2,1,1],[1,1,1]]"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // matrix[r][c] is true when the cell holds a mine. Return a grid of the same size where each\n    // cell is the number of mines among its up to 8 neighbours (the cell itself is not counted).\n    // stdin: a grid like [[true,false],[false,true]].\n    int[][] minesweeper(boolean[][] matrix) {\n        // TODO\n        return new int[0][0];\n    }\n}\n",
+    "harness": "String[][] raw = JIO.strGrid(in.nextLine());\nboolean[][] m = new boolean[raw.length][];\nfor (int r = 0; r < raw.length; r++) {\n    m[r] = new boolean[raw[r].length];\n    for (int c = 0; c < raw[r].length; c++) m[r][c] = raw[r][c].trim().equals(\"true\");\n}\nJIO.result(JIO.outAny(new Solution().minesweeper(m)));",
+    "referenceSolution": "class Solution {\n    int[][] minesweeper(boolean[][] matrix) {\n        int h = matrix.length, w = matrix[0].length;\n        int[][] res = new int[h][w];\n        for (int r = 0; r < h; r++) {\n            for (int c = 0; c < w; c++) {\n                for (int dr = -1; dr <= 1; dr++) {\n                    for (int dc = -1; dc <= 1; dc++) {\n                        if (dr == 0 && dc == 0) continue;\n                        int nr = r + dr, nc = c + dc;\n                        if (nr >= 0 && nr < h && nc >= 0 && nc < w && matrix[nr][nc]) res[r][c]++;\n                    }\n                }\n            }\n        }\n        return res;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[[true,false,false],[false,true,false],[false,false,false]]",
+        "expected": "[[1,2,1],[2,1,1],[1,1,1]]"
+      },
+      {
+        "input": "[[false]]",
+        "expected": "[[0]]"
+      },
+      {
+        "input": "[[true,true],[true,true]]",
+        "expected": "[[3,3],[3,3]]"
+      },
+      {
+        "input": "[[true,false,true]]",
+        "expected": "[[0,2,0]]"
+      },
+      {
+        "input": "[[false,false,false],[false,true,false],[false,false,false]]",
+        "expected": "[[1,1,1],[1,0,1],[1,1,1]]",
+        "hidden": true
+      },
+      {
+        "input": "[[true],[false],[true]]",
+        "expected": "[[0],[2],[0]]",
+        "hidden": true
+      }
+    ]
+  }
+}

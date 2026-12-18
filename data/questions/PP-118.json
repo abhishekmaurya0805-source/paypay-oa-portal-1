@@ -1,0 +1,106 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Is Digit\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-118",
+  "title": "Arcade Intro: Is Digit",
+  "aliases": [
+    "Check if char is digit"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "char",
+    "warm-up"
+  ],
+  "javaFile": "ArcadeIsDigit.java",
+  "testMethod": "arcadeIsDigit",
+  "description": "Given a single character, return true if it is a decimal digit from 0 to 9 and false otherwise.",
+  "constraints": [
+    "The input is one ASCII character"
+  ],
+  "bruteForce": "Compare against each digit separately or use a regex.",
+  "optimized": "Characters are ordered by code, so check that the character is greater or equal to '0' and less or equal to '9'.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "'/' (just before '0') and ':' (just after '9')",
+    "Letters",
+    "Symbols like '-'"
+  ],
+  "dryRun": "'7' >= '0' and '7' <= '9' -> true. 'a' > '9' -> false.",
+  "interview": "Mention Character.isDigit and Unicode digits.",
+  "thoughtProcess": [
+    "Restate: is this character one of 0-9?",
+    "In memory the digit characters are consecutive.",
+    "So one range check is enough.",
+    "Use >= '0' and <= '9' together.",
+    "Check boundaries just outside: '/' and ':'.",
+    "No loops needed."
+  ],
+  "alternatives": [
+    "Character.isDigit",
+    "String contains check"
+  ],
+  "variations": [
+    "First digit",
+    "Valid number"
+  ],
+  "test_cases": [
+    {
+      "input": "'0'",
+      "output": "true"
+    },
+    {
+      "input": "'-'",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-115"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if symbol is a decimal digit 0-9, false otherwise.\n    public boolean isDigit(char symbol) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "char symbol = JIO.str(in.nextLine()).charAt(0);\nJIO.result(JIO.out(new Solution().isDigit(symbol)));",
+    "referenceSolution": "class Solution {\n    public boolean isDigit(char symbol) {\n        return symbol >= '0' && symbol <= '9';\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"0\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"-\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"9\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"a\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"/\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\":\"",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

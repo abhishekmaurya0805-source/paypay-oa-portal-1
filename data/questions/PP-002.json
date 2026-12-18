@@ -1,0 +1,106 @@
+{
+  "frequency": "Unknown",
+  "basis": "inferred",
+  "verified": false,
+  "reported_sources": [],
+  "confidence": "Low",
+  "source_note": "No public candidate report was found for this problem (see research/references). It is a common OA-style problem matching the requested topic areas and is NOT confirmed as a PayPay question.",
+  "id": "PP-002",
+  "title": "Longest Substring Without Repeating Characters",
+  "aliases": [
+    "Longest unique window",
+    "Longest streak without repeats"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings",
+    "HashMap",
+    "Sliding Window"
+  ],
+  "tags": [
+    "two-pointers",
+    "window"
+  ],
+  "javaFile": "LongestSubstring.java",
+  "testMethod": "longestSubstring",
+  "description": "Return the length of the longest substring of a string that contains no repeated character.",
+  "constraints": [
+    "0 <= n <= 5*10^4",
+    "characters may be any ASCII symbol"
+  ],
+  "bruteForce": "Start at each index and extend until a duplicate appears, using a set. O(n^2) time.",
+  "optimized": "Sliding window with a map of last-seen index. When the current character was last seen inside the window, move the left edge just past that index. Track the maximum width.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(min(n, alphabet))"
+  },
+  "edgeCases": [
+    "Empty string",
+    "All identical characters",
+    "Repeat outside the current window (abba)",
+    "Single character"
+  ],
+  "dryRun": "\"abba\": r=0 a w=1; r=1 b w=2; r=2 b prev=1>=left0 so left=2, w=1; r=3 a prev=0<left2 so ignore, w=2. Answer 2.",
+  "interview": "The classic bug is moving left backwards when the previous occurrence is already outside the window; explain the prev >= left guard. Discuss the int[128] array optimisation for ASCII.",
+  "alternatives": [
+    "Set-based window that shrinks one step at a time",
+    "Fixed int[256] last-index table"
+  ],
+  "variations": [
+    "At most K distinct characters",
+    "Longest repeating character replacement",
+    "Longest consecutive days streak variant"
+  ],
+  "test_cases": [
+    {
+      "input": "\"abcabcbb\"",
+      "output": "3"
+    },
+    {
+      "input": "\"abba\"",
+      "output": "2"
+    }
+  ],
+  "related": [
+    "PP-001",
+    "PP-007"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the length of the longest substring of s that has no repeated character.\n    // An empty string gives 0. Characters are case sensitive.\n    public int lengthOfLongestSubstring(String s) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().lengthOfLongestSubstring(s)));",
+    "referenceSolution": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        Map<Character, Integer> last = new HashMap<>(); // char -> last index seen\n        int best = 0;\n        int start = 0; // left edge of the current window\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            if (last.containsKey(c) && last.get(c) >= start) {\n                start = last.get(c) + 1;\n            }\n            last.put(c, i);\n            best = Math.max(best, i - start + 1);\n        }\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"abcabcbb\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"abba\"",
+        "expected": "2"
+      },
+      {
+        "input": "\"bbbbb\"",
+        "expected": "1"
+      },
+      {
+        "input": "\"pwwkew\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"\"",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "\"aAbB\"",
+        "expected": "4",
+        "hidden": true
+      },
+      {
+        "input": "\"dvdf\"",
+        "expected": "3",
+        "hidden": true
+      }
+    ]
+  }
+}

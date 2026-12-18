@@ -1,0 +1,116 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-043",
+  "title": "N-Queens (Count Solutions)",
+  "aliases": [
+    "Count N-Queens arrangements",
+    "N Queens II"
+  ],
+  "difficulty": "Hard",
+  "topics": [
+    "Backtracking"
+  ],
+  "tags": [
+    "backtracking",
+    "board",
+    "constraint"
+  ],
+  "javaFile": "NQueens.java",
+  "testMethod": "nQueensCounts",
+  "description": "Place n queens on an n by n chessboard so that no two attack each other (same row, column or diagonal). Return how many different valid arrangements exist.",
+  "constraints": [
+    "1 <= n <= 12 or so"
+  ],
+  "bruteForce": "Try every way of choosing n squares out of n*n and check each one: astronomically many.",
+  "optimized": "Place one queen per row, trying each column. Keep three boolean arrays for used columns and the two diagonal directions (row-col and row+col). Recurse to the next row, and undo the choice after returning (backtracking).",
+  "complexity": {
+    "time": "O(n!) roughly",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "n=1 (1 solution)",
+    "n=2 and n=3 (0 solutions)",
+    "n=4 (2)",
+    "n=8 (92)",
+    "n=0 (0 by our convention)"
+  ],
+  "dryRun": "n=4. Row 0 col 1, row 1 col 3, row 2 col 0, row 3 col 2 works; its mirror also works. Count = 2.",
+  "interview": "Explain how you detect diagonals: cells on the same diagonal share row-col or row+col. Mention bitmasks as an optimisation.",
+  "alternatives": [
+    "Bitmask backtracking",
+    "Return the actual boards (N-Queens I)",
+    "Symmetry to halve the work"
+  ],
+  "variations": [
+    "Return all boards",
+    "Place rooks or knights",
+    "Sudoku Solver"
+  ],
+  "test_cases": [
+    {
+      "input": "4",
+      "output": "2"
+    },
+    {
+      "input": "8",
+      "output": "92"
+    }
+  ],
+  "related": [
+    "PP-044"
+  ],
+  "thoughtProcess": [
+    "Restate: put n queens on the board so none attack, and count the layouts.",
+    "Brute force over all squares is huge. First simplification: each row must hold exactly one queen, so we just choose a column per row.",
+    "Go row by row. For each column, ask: is this column or either diagonal already taken?",
+    "If it is safe, place the queen and move to the next row. If we get stuck, undo the last choice and try the next column: that is backtracking.",
+    "Diagonals are easy to track: the same diagonal shares row-col, the other shares row+col.",
+    "Check small n: 1 gives 1, 2 and 3 give 0, 4 gives 2."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return how many distinct ways n queens can be placed on an n x n board\n    // so that no two share a row, column or diagonal.\n    public int totalNQueens(int n) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "int n = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().totalNQueens(n)));",
+    "referenceSolution": "class Solution {\n    public int totalNQueens(int n) {\n        return place(0, n, new boolean[n], new boolean[2 * n], new boolean[2 * n]);\n    }\n\n    private int place(int row, int n, boolean[] cols, boolean[] diag1, boolean[] diag2) {\n        if (row == n) return 1;\n        int count = 0;\n        for (int c = 0; c < n; c++) {\n            if (cols[c] || diag1[row + c] || diag2[row - c + n]) continue;\n            cols[c] = diag1[row + c] = diag2[row - c + n] = true;\n            count += place(row + 1, n, cols, diag1, diag2);\n            cols[c] = diag1[row + c] = diag2[row - c + n] = false;\n        }\n        return count;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "4",
+        "expected": "2"
+      },
+      {
+        "input": "1",
+        "expected": "1"
+      },
+      {
+        "input": "6",
+        "expected": "4"
+      },
+      {
+        "input": "8",
+        "expected": "92"
+      },
+      {
+        "input": "2",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "3",
+        "expected": "0",
+        "hidden": true
+      },
+      {
+        "input": "5",
+        "expected": "10",
+        "hidden": true
+      }
+    ]
+  }
+}

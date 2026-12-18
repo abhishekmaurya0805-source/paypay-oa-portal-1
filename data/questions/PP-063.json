@@ -1,0 +1,108 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-063",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Adjacent Elements Product",
+  "aliases": [
+    "adjacentElementsProduct",
+    "Adjacent Elements Product"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays"
+  ],
+  "tags": [
+    "adjacent-pairs",
+    "max-scan"
+  ],
+  "javaFile": "ArcadeAdjacentElementsProduct.java",
+  "testMethod": "arcadeAdjacentElementsProduct",
+  "description": "Given an array of integers, find the largest product that can be made from two neighbouring elements.",
+  "thoughtProcess": [
+    "Restate: look at every side-by-side pair, multiply them, keep the biggest.",
+    "Do [3,6,-2,-5,7,3] by hand and list the five products.",
+    "Pattern: one pass, comparing each pair to the best so far.",
+    "Start the best from the first pair, not 0, because every product could be negative.",
+    "Edges: only two numbers; two negatives multiply into a positive."
+  ],
+  "constraints": [
+    "2 <= n <= 10",
+    "-1000 <= a[i] <= 1000"
+  ],
+  "bruteForce": "Check every neighbouring pair; this is already O(n), so brute force and optimal are the same.",
+  "optimized": "Start best with the first pair's product, then scan i from 1 and compare a[i]*a[i+1] with best.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Exactly two elements",
+    "All negative (best product may be positive from two negatives)",
+    "All products negative",
+    "Zeros"
+  ],
+  "dryRun": "[3,6,-2,-5,7,3]: 18, -12, 10, -35, 21. The largest is 21.",
+  "interview": "Do not start best at 0: all products can be negative. Start from the first real product.",
+  "alternatives": [
+    "Stream through with prev element"
+  ],
+  "variations": [
+    "Maximum product subarray",
+    "Largest sum of adjacent pair",
+    "Product of k adjacent elements"
+  ],
+  "test_cases": [
+    {
+      "input": "[3,6,-2,-5,7,3]",
+      "output": "21"
+    },
+    {
+      "input": "[-1,-2,3]",
+      "output": "2"
+    }
+  ],
+  "related": [
+    "PP-072"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // inputArray has at least 2 elements. Return the largest product of two neighbouring elements.\n    public int adjacentElementsProduct(int[] inputArray) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "int[] inputArray = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().adjacentElementsProduct(inputArray)));",
+    "referenceSolution": "class Solution {\n    public int adjacentElementsProduct(int[] inputArray) {\n        int best = inputArray[0] * inputArray[1];\n        for (int i = 1; i + 1 < inputArray.length; i++) best = Math.max(best, inputArray[i] * inputArray[i + 1]);\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[3,6,-2,-5,7,3]",
+        "expected": "21"
+      },
+      {
+        "input": "[-1,-2,3]",
+        "expected": "2"
+      },
+      {
+        "input": "[5,1,2,3,1,4]",
+        "expected": "6"
+      },
+      {
+        "input": "[9,5,10,2,24,-1,-48]",
+        "expected": "50"
+      },
+      {
+        "input": "[-23,4,-3,8,-12]",
+        "expected": "-12",
+        "hidden": true
+      },
+      {
+        "input": "[1,1]",
+        "expected": "1",
+        "hidden": true
+      }
+    ]
+  }
+}

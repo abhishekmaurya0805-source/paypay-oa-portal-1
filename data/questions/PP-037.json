@@ -1,0 +1,122 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-037",
+  "title": "Edit Distance",
+  "aliases": [
+    "Levenshtein distance",
+    "Minimum edit operations"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings",
+    "Dynamic Programming"
+  ],
+  "tags": [
+    "dp",
+    "levenshtein",
+    "two-strings"
+  ],
+  "javaFile": "EditDistance.java",
+  "testMethod": "editDistanceBasics",
+  "description": "Given two strings a and b, find the minimum number of single-character operations (insert, delete, or replace) needed to turn a into b.",
+  "constraints": [
+    "0 <= length <= 1000 per string",
+    "lowercase letters typical"
+  ],
+  "bruteForce": "Recursively compare the last characters: if equal, drop both; otherwise try insert, delete and replace and take the best. Exponential time because the same suffix pairs are solved again and again.",
+  "optimized": "Table dp[i][j] = cost to convert the first i chars of a into the first j chars of b. Base rows: i deletions or j insertions. If the characters match copy the diagonal, otherwise take 1 + min(diagonal, up, left).",
+  "complexity": {
+    "time": "O(n*m)",
+    "space": "O(n*m)"
+  },
+  "edgeCases": [
+    "Both strings empty (0)",
+    "One string empty (length of the other)",
+    "Identical strings (0)",
+    "Completely different strings"
+  ],
+  "dryRun": "a=\"horse\", b=\"ros\": replace h->r, delete r, delete e gives 3. The table's bottom-right cell is 3.",
+  "interview": "Be ready to explain what each of the three neighbouring cells means (replace, delete, insert). Mention that you can keep only two rows to cut space to O(min(n,m)).",
+  "alternatives": [
+    "Two-row rolling DP for O(m) space",
+    "Memoized recursion"
+  ],
+  "variations": [
+    "Print the actual edit sequence",
+    "One Edit Distance (is it exactly one edit?)",
+    "Longest common subsequence",
+    "Delete operation for two strings"
+  ],
+  "test_cases": [
+    {
+      "input": "kitten, sitting",
+      "output": "3"
+    },
+    {
+      "input": "horse, ros",
+      "output": "3"
+    },
+    {
+      "input": "\"\", abcd",
+      "output": "4"
+    }
+  ],
+  "related": [
+    "PP-006",
+    "PP-038"
+  ],
+  "thoughtProcess": [
+    "Restate: how many tiny edits turn one word into another?",
+    "Brute force: at a mismatch try all three edits recursively. That blows up because we keep solving the same prefixes.",
+    "Notice the sub-problem is always 'first i letters of a vs first j letters of b', so there are only n*m of them.",
+    "Build a table. If the last letters match, the answer equals the answer for both shorter prefixes.",
+    "If they differ, one edit is needed, and it comes from replacing (diagonal), deleting (up) or inserting (left): take the cheapest.",
+    "Edge cases: an empty string means just insert or delete everything, and equal strings give 0."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Minimum number of single-character insertions, deletions or replacements to turn a into b.\n    public int minDistance(String a, String b) {\n        // TODO: write your solution\n        return 0;\n    }\n}\n",
+    "harness": "String a = JIO.str(in.nextLine());\nString b = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().minDistance(a, b)));",
+    "referenceSolution": "class Solution {\n    public int minDistance(String a, String b) {\n        int n = a.length();\n        int m = b.length();\n        int[][] dp = new int[n + 1][m + 1]; // dp[i][j] = cost to turn first i chars of a into first j chars of b\n        for (int i = 0; i <= n; i++) {\n            dp[i][0] = i; // delete everything\n        }\n        for (int j = 0; j <= m; j++) {\n            dp[0][j] = j; // insert everything\n        }\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= m; j++) {\n                if (a.charAt(i - 1) == b.charAt(j - 1)) {\n                    dp[i][j] = dp[i - 1][j - 1]; // same letter, no cost\n                } else {\n                    dp[i][j] = 1 + Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1]));\n                }\n            }\n        }\n        return dp[n][m];\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"horse\"\n\"ros\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"intention\"\n\"execution\"",
+        "expected": "5"
+      },
+      {
+        "input": "\"\"\n\"abc\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"abc\"\n\"abc\"",
+        "expected": "0"
+      },
+      {
+        "input": "\"kitten\"\n\"sitting\"",
+        "expected": "3",
+        "hidden": true
+      },
+      {
+        "input": "\"a\"\n\"\"",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "\"sunday\"\n\"saturday\"",
+        "expected": "3",
+        "hidden": true
+      }
+    ]
+  }
+}

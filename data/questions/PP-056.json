@@ -1,0 +1,127 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-056",
+  "title": "Isomorphic Strings",
+  "aliases": [
+    "Isomorphic string mapping",
+    "Consistent character replacement"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "HashMap"
+  ],
+  "tags": [
+    "mapping",
+    "hashing",
+    "bijection"
+  ],
+  "javaFile": "IsomorphicStrings.java",
+  "testMethod": "isomorphicStringsMapping",
+  "description": "Two strings are isomorphic if the characters of the first can be consistently replaced to get the second: each character always maps to the same character, and two different characters never map to the same one. Order is preserved. Decide whether s and t are isomorphic.",
+  "constraints": [
+    "0 <= length <= 5*10^4",
+    "both strings share the same length, otherwise false"
+  ],
+  "bruteForce": "Try every possible mapping of characters: exponential.",
+  "optimized": "Walk both strings together with two maps: s-to-t and t-to-s. At each index, if a saved mapping disagrees in either direction return false; otherwise save the pair. The second map blocks two letters from sharing a target.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(k) for k distinct characters"
+  },
+  "edgeCases": [
+    "Different lengths",
+    "Empty strings",
+    "Two letters mapping to the same letter (badc vs baba)",
+    "One letter mapping to two (foo vs bar)",
+    "Same string"
+  ],
+  "dryRun": "egg vs add: e->a, g->d, then g->d again is consistent, so true. foo vs bar: o->a then o->r conflicts, so false.",
+  "interview": "Mention why one map is not enough: ab to aa would pass one-directional check. Another approach: compare first-occurrence index patterns.",
+  "alternatives": [
+    "Normalise each string to a pattern of first-occurrence indices and compare",
+    "Two int[256] arrays of last-seen positions"
+  ],
+  "variations": [
+    "Word Pattern",
+    "Find and replace pattern",
+    "Isomorphic strings with unicode"
+  ],
+  "test_cases": [
+    {
+      "input": "egg, add",
+      "output": "true"
+    },
+    {
+      "input": "foo, bar",
+      "output": "false"
+    },
+    {
+      "input": "badc, baba",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-054",
+    "PP-055"
+  ],
+  "thoughtProcess": [
+    "Restate: can I rename letters in the first word, one consistent rule, to get the second?",
+    "Rules: the same letter must always become the same new letter, and two different letters can not become the same new letter.",
+    "Walk both strings side by side and remember what each letter was mapped to.",
+    "A single map catches foo to bar, but misses ab to aa, where two letters share a target.",
+    "So keep a map in both directions and check both at every step.",
+    "Edge cases: different lengths, empty strings, identical strings."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // True if the characters of s can be consistently replaced to get t: each character always maps to the\n    // same character and two different characters never map to the same one. Different lengths give false.\n    // Two empty strings are isomorphic.\n    public boolean isIsomorphic(String s, String t) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nString t = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().isIsomorphic(s, t)));",
+    "referenceSolution": "class Solution {\n    public boolean isIsomorphic(String s, String t) {\n        if (s.length() != t.length()) return false;\n        Map<Character, Character> forward = new HashMap<>();\n        Map<Character, Character> backward = new HashMap<>();\n        for (int i = 0; i < s.length(); i++) {\n            char a = s.charAt(i), b = t.charAt(i);\n            if (forward.containsKey(a) && forward.get(a) != b) return false;\n            if (backward.containsKey(b) && backward.get(b) != a) return false;\n            forward.put(a, b);\n            backward.put(b, a);\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"egg\"\n\"add\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"foo\"\n\"bar\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"badc\"\n\"baba\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"paper\"\n\"title\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"ab\"\n\"aa\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"\"\n\"\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"a\"\n\"a\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"abc\"\n\"ab\"",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

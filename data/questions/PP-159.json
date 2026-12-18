@@ -1,0 +1,115 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Variable Name' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-159",
+  "title": "Arcade Intro: Variable Name",
+  "aliases": [
+    "Valid identifier"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Parsing"
+  ],
+  "tags": [
+    "validation",
+    "identifier"
+  ],
+  "javaFile": "ArcadeVariableName.java",
+  "testMethod": "arcadeVariableName",
+  "description": "A variable name is valid when it is non-empty, uses only English letters, digits, and underscores, and does not begin with a digit. Decide whether the given string is a valid name.",
+  "constraints": [
+    "1 <= length <= 10 in the original task"
+  ],
+  "bruteForce": "Regex ^[A-Za-z_][A-Za-z0-9_]*$.",
+  "optimized": "Reject empty. Scan each character: if it is the first one and a digit, reject; if it is not a letter, digit or underscore, reject. If nothing was rejected, accept.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Starts with digit",
+    "Contains dash or space",
+    "Single underscore",
+    "Empty string"
+  ],
+  "dryRun": "'2w2': first char '2' is a digit, so false. 'var_1__Int': all allowed, starts with 'v', true.",
+  "interview": "Explain that Character.isLetter accepts non-English letters, so use explicit ranges.",
+  "alternatives": [
+    "Regex",
+    "Character.isLetterOrDigit with extra checks"
+  ],
+  "variations": [
+    "Validate Java identifier with keywords",
+    "Camel case to snake case"
+  ],
+  "thoughtProcess": [
+    "Restate: letters, digits and underscores only, and the first character cannot be a digit.",
+    "List the rules as checks so none is forgotten: not empty, first not a digit, every character allowed.",
+    "One loop covers the last two rules.",
+    "Define 'allowed' with explicit character ranges so odd Unicode letters do not sneak in.",
+    "Return false the moment a rule breaks, true after the loop.",
+    "Try the empty string, a lone underscore and a name with a dash."
+  ],
+  "test_cases": [
+    {
+      "input": "\"var_1__Int\"",
+      "output": "true"
+    },
+    {
+      "input": "\"qq-q\"",
+      "output": "false"
+    },
+    {
+      "input": "\"2w2\"",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if name is a valid variable name: non-empty, only English letters,\n    // digits and underscores, and it does not start with a digit.\n    public boolean variableName(String name) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().variableName(s)));",
+    "referenceSolution": "class Solution {\n    public boolean variableName(String name) {\n        if (name.isEmpty() || Character.isDigit(name.charAt(0))) return false;\n        for (int i = 0; i < name.length(); i++) {\n            char c = name.charAt(i);\n            boolean ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';\n            if (!ok) return false;\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"var_1__Int\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"qq-q\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"2w2\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"_\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"a b\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"A1\"",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-024",
+  "title": "Longest Common Subsequence",
+  "aliases": [
+    "LCS"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Dynamic Programming",
+    "Strings"
+  ],
+  "tags": [
+    "dp",
+    "2d-table"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "LongestCommonSubsequence.java",
+  "testMethod": "longestCommonSubsequenceCases",
+  "description": "Given two strings, return the length of their longest common subsequence (characters in the same order but not necessarily adjacent).",
+  "constraints": [
+    "0 <= length <= 1000 each"
+  ],
+  "thoughtProcess": [
+    "Restate: pick letters from both strings, in order, so that the picked letters are identical; maximise the count.",
+    "Try recursion: if the current letters match, take them; if not, drop a letter from one string or the other.",
+    "That recursion asks the same (i, j) question over and over, which is the signal for dynamic programming.",
+    "Store the answer for 'first i of A, first j of B' in a table.",
+    "Match gives diagonal + 1; mismatch gives the better of left or up.",
+    "Edge cases: empty strings and no common letters give 0."
+  ],
+  "bruteForce": "Recursion: if the first characters match, take 1 + LCS of the rests; otherwise try skipping one character from either string. Exponential.",
+  "optimized": "Many recursive calls repeat. Build a table dp[i][j] = LCS of the first i and first j characters: equal chars give dp[i-1][j-1]+1, otherwise max(dp[i-1][j], dp[i][j-1]). O(n*m).",
+  "complexity": {
+    "time": "O(n*m)",
+    "space": "O(n*m)"
+  },
+  "edgeCases": [
+    "One string empty",
+    "No common character",
+    "Identical strings",
+    "Repeated characters"
+  ],
+  "dryRun": "\"abcde\" vs \"ace\": dp fills so that matches a,c,e build up 1,2,3; answer 3.",
+  "interview": "Discuss reconstructing the actual subsequence by walking the table back, and reducing space to two rows. Distinguish subsequence from substring.",
+  "alternatives": [
+    "Memoised recursion",
+    "Rolling rows for O(m) space"
+  ],
+  "variations": [
+    "Edit distance",
+    "Longest common substring",
+    "Shortest common supersequence"
+  ],
+  "test_cases": [
+    {
+      "input": "\"abcde\", \"ace\"",
+      "output": "3"
+    },
+    {
+      "input": "\"abc\", \"def\"",
+      "output": "0"
+    }
+  ],
+  "related": [
+    "PP-006"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the length of the longest common subsequence of a and b\n    // (characters in the same order, not necessarily adjacent). Either string may be empty.\n    public int lcs(String a, String b) {\n        // TODO: write your solution\n        return -1;\n    }\n}\n",
+    "harness": "String a = JIO.str(in.nextLine());\nString b = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().lcs(a, b)));",
+    "referenceSolution": "class Solution {\n    public int lcs(String a, String b) {\n        int[][] dp = new int[a.length() + 1][b.length() + 1];\n        for (int i = 1; i <= a.length(); i++) {\n            for (int j = 1; j <= b.length(); j++) {\n                if (a.charAt(i - 1) == b.charAt(j - 1)) {\n                    dp[i][j] = dp[i - 1][j - 1] + 1;\n                } else {\n                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n                }\n            }\n        }\n        return dp[a.length()][b.length()];\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"abcde\"\n\"ace\"",
+        "expected": "3"
+      },
+      {
+        "input": "\"abc\"\n\"def\"",
+        "expected": "0"
+      },
+      {
+        "input": "\"\"\n\"abc\"",
+        "expected": "0"
+      },
+      {
+        "input": "\"abcbdab\"\n\"bdcaba\"",
+        "expected": "4"
+      },
+      {
+        "input": "\"aaaa\"\n\"aa\"",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "\"AGGTAB\"\n\"GXTXAYB\"",
+        "expected": "4",
+        "hidden": true
+      }
+    ]
+  }
+}

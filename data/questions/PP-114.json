@@ -1,0 +1,104 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Find Email Domain\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-114",
+  "title": "Arcade Intro: Find Email Domain",
+  "aliases": [
+    "Domain of an email address"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Parsing"
+  ],
+  "tags": [
+    "split",
+    "substring"
+  ],
+  "javaFile": "ArcadeFindEmailDomain.java",
+  "testMethod": "arcadeFindEmailDomain",
+  "description": "Given a valid email address, return its domain, which is everything after the last @ sign. The local part may contain extra @ characters inside quotes.",
+  "constraints": [
+    "Address is valid",
+    "6 <= length <= 100"
+  ],
+  "bruteForce": "Split by @ and take the last piece; same result.",
+  "optimized": "Find the index of the last @ with lastIndexOf and return the substring after it.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Quoted local part with @ inside",
+    "Short address like x@a.b"
+  ],
+  "dryRun": "\"a@b\"@y.com: last @ is before y.com -> y.com.",
+  "interview": "Say why the last (not first) @ matters.",
+  "thoughtProcess": [
+    "Restate: return the part after the last @.",
+    "Easy case: name@site.com gives site.com.",
+    "Tricky case: the name part can contain @ inside quotes, so the first @ may be wrong.",
+    "Search from the end instead: lastIndexOf('@').",
+    "Return everything after that index.",
+    "Test quoted examples."
+  ],
+  "alternatives": [
+    "split(\"@\") and take last element"
+  ],
+  "variations": [
+    "Valid email check",
+    "Mask email"
+  ],
+  "test_cases": [
+    {
+      "input": "prettyandsimple@example.com",
+      "output": "example.com"
+    },
+    {
+      "input": "\"a@b\"@y.com",
+      "output": "y.com"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // address is a valid email; the local part may contain extra @ characters inside quotes.\n    // Return everything after the LAST @.\n    public String findEmailDomain(String address) {\n        // TODO: write your solution\n        return \"\";\n    }\n}\n",
+    "harness": "String address = in.nextLine().trim();\nJIO.result(JIO.out(new Solution().findEmailDomain(address)));",
+    "referenceSolution": "class Solution {\n    public String findEmailDomain(String address) {\n        return address.substring(address.lastIndexOf('@') + 1);\n    }\n}\n",
+    "tests": [
+      {
+        "input": "prettyandsimple@example.com",
+        "expected": "\"example.com\""
+      },
+      {
+        "input": "\"a@b\"@y.com",
+        "expected": "\"y.com\""
+      },
+      {
+        "input": "someaddress@yandex.ru",
+        "expected": "\"yandex.ru\""
+      },
+      {
+        "input": "x@y.z",
+        "expected": "\"y.z\""
+      },
+      {
+        "input": "\"my@dot\"@sub.mail.org",
+        "expected": "\"sub.mail.org\"",
+        "hidden": true
+      },
+      {
+        "input": "a@b@c.io",
+        "expected": "\"c.io\"",
+        "hidden": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Reverse In Parentheses' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-151",
+  "title": "Arcade Intro: Reverse In Parentheses",
+  "aliases": [
+    "Reverse substrings in brackets"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings",
+    "Simulation"
+  ],
+  "tags": [
+    "stack",
+    "nesting"
+  ],
+  "javaFile": "ArcadeReverseInParentheses.java",
+  "testMethod": "arcadeReverseInParentheses",
+  "description": "The input is a string with properly nested parentheses. Reverse the text inside each pair of parentheses, working from the innermost pair outwards, and return the result without any parentheses.",
+  "constraints": [
+    "0 <= length <= 55",
+    "Parentheses are balanced and may be nested"
+  ],
+  "bruteForce": "Repeatedly find the innermost '(' ... ')' pair, reverse its contents and remove the brackets, until none remain; O(n^2).",
+  "optimized": "Use a stack of StringBuilders. On '(' push the current text and start a new empty one. On ')' reverse the current text, pop the saved outer text and append the reversed piece to it. Other characters are appended to the current text.",
+  "complexity": {
+    "time": "O(n^2) worst",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty parentheses",
+    "Nested pairs",
+    "Adjacent pairs",
+    "No parentheses",
+    "Parentheses at both ends"
+  ],
+  "dryRun": "'foo(bar(baz))blim': at 'baz' close -> 'zab', outer text 'bar' + 'zab' = 'barzab'; next close reverses to 'bazrab', joined with 'foo' gives 'foobazrab', then 'blim' appended.",
+  "interview": "Explain why nesting means a stack. Also mention an O(n) approach using paired indices and direction flips.",
+  "alternatives": [
+    "Repeatedly reverse the innermost pair",
+    "O(n) with bracket matching and direction toggling"
+  ],
+  "variations": [
+    "Reverse substrings between each pair (LeetCode 1190)",
+    "Evaluate nested expression"
+  ],
+  "thoughtProcess": [
+    "Restate: reverse what sits inside each bracket pair, innermost first, and drop the brackets.",
+    "Do (bar) by hand: the text inside is bar, reversed it is rab.",
+    "With nesting, a ')' always closes the most recent unclosed '('. That last-in-first-out shape means a stack.",
+    "On '(' park the text collected so far and start a fresh group.",
+    "On ')' reverse the group, then stick it onto the parked text.",
+    "Check no brackets, empty brackets, and brackets nested two deep."
+  ],
+  "test_cases": [
+    {
+      "input": "\"(bar)\"",
+      "output": "\"rab\""
+    },
+    {
+      "input": "\"foo(bar(baz))blim\"",
+      "output": "\"foobazrabblim\""
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // s has properly nested parentheses. Reverse the text inside each pair, innermost first,\n    // and return the result with no parentheses.\n    // \"foo(bar(baz))blim\" -> \"foobazrabblim\".\n    String reverseInParentheses(String s) {\n        // TODO\n        return null;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().reverseInParentheses(s)));",
+    "referenceSolution": "class Solution {\n    String reverseInParentheses(String s) {\n        StringBuilder sb = new StringBuilder(s);\n        int close;\n        while ((close = sb.indexOf(\")\")) >= 0) {\n            int open = sb.lastIndexOf(\"(\", close);\n            String inner = new StringBuilder(sb.substring(open + 1, close)).reverse().toString();\n            sb.replace(open, close + 1, inner);\n        }\n        return sb.toString();\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"(bar)\"",
+        "expected": "\"rab\""
+      },
+      {
+        "input": "\"foo(bar(baz))blim\"",
+        "expected": "\"foobazrabblim\""
+      },
+      {
+        "input": "\"abc\"",
+        "expected": "\"abc\""
+      },
+      {
+        "input": "\"(a(bc)d)\"",
+        "expected": "\"dbca\""
+      },
+      {
+        "input": "\"()\"",
+        "expected": "\"\"",
+        "hidden": true
+      },
+      {
+        "input": "\"a(bc)de(fg)\"",
+        "expected": "\"acbdegf\"",
+        "hidden": true
+      }
+    ]
+  }
+}

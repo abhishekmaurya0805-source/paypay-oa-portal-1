@@ -1,0 +1,103 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Metro Card' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-163",
+  "title": "Arcade Intro: Metro Card",
+  "aliases": [
+    "Next month lengths"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "calendar",
+    "case-analysis"
+  ],
+  "javaFile": "ArcadeMetroCard.java",
+  "testMethod": "arcadeMetroCard",
+  "description": "You bought a metro card for a month and noted how many days the previous month had. Given that length (28, 30 or 31), return in ascending order all possible numbers of days the next calendar month can have.",
+  "constraints": [
+    "lastNumberOfDays is 28, 30 or 31"
+  ],
+  "bruteForce": "Check the 12 month lengths for every month that follows one with this length.",
+  "optimized": "After 31 days the next month may have 28 (Jan to Feb), 30 (Mar to Apr) or 31 (Jul to Aug), so return [28,30,31]. After 28 or 30 days the next month always has 31, so return [31].",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "31 gives three answers",
+    "28 gives 31",
+    "30 gives 31"
+  ],
+  "dryRun": "Previous month 31: it could be January (next 28), March (next 30) or July (next 31), so [28,30,31].",
+  "interview": "Walk the calendar once to justify the table rather than guessing.",
+  "alternatives": [
+    "Table of month lengths with a scan"
+  ],
+  "variations": [
+    "Days in a year up to a date",
+    "Day of week of a date"
+  ],
+  "thoughtProcess": [
+    "Restate: given last month's length, which lengths can this month have?",
+    "Write out the twelve month lengths in order.",
+    "Find where each length appears and note the length that follows.",
+    "A 31-day month is followed by 28, 30 or 31 depending on which month it is.",
+    "28-day (February) and 30-day months are always followed by a 31-day month.",
+    "Return lists in ascending order."
+  ],
+  "test_cases": [
+    {
+      "input": "31",
+      "output": "[28,30,31]"
+    },
+    {
+      "input": "30",
+      "output": "[31]"
+    },
+    {
+      "input": "28",
+      "output": "[31]"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // lastNumberOfDays is 28, 30 or 31 (days of the previous month).\n    // Return, in ascending order, every possible number of days the next month can have.\n    public int[] metroCard(int lastNumberOfDays) {\n        // TODO: write your solution\n        return new int[0];\n    }\n}\n",
+    "harness": "int d = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().metroCard(d)));",
+    "referenceSolution": "class Solution {\n    public int[] metroCard(int lastNumberOfDays) {\n        if (lastNumberOfDays == 31) return new int[] {28, 30, 31};\n        return new int[] {31};\n    }\n}\n",
+    "tests": [
+      {
+        "input": "31",
+        "expected": "[28,30,31]"
+      },
+      {
+        "input": "30",
+        "expected": "[31]"
+      },
+      {
+        "input": "28",
+        "expected": "[31]"
+      },
+      {
+        "input": "31",
+        "expected": "[28,30,31]",
+        "hidden": true
+      },
+      {
+        "input": "28",
+        "expected": "[31]",
+        "hidden": true
+      }
+    ]
+  }
+}

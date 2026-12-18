@@ -1,0 +1,110 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-054",
+  "title": "Group Anagrams",
+  "aliases": [
+    "Anagram groups",
+    "Group words by letters"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Strings",
+    "HashMap",
+    "Sorting"
+  ],
+  "tags": [
+    "hashing",
+    "anagram",
+    "grouping"
+  ],
+  "javaFile": "GroupAnagrams.java",
+  "testMethod": "groupAnagramsByLetters",
+  "description": "Given an array of words, group together the words that are anagrams of one another (same letters, different order). Groups come out in order of first appearance and keep the input order inside each group.",
+  "constraints": [
+    "0 <= n <= 10^4",
+    "0 <= word length <= 100"
+  ],
+  "bruteForce": "Compare every pair of words by sorting or counting letters: O(n^2 * k log k).",
+  "optimized": "Give each word a signature: its letters sorted. Anagrams share the same signature. Use a LinkedHashMap from signature to list of words and add each word to its group.",
+  "complexity": {
+    "time": "O(n * k log k)",
+    "space": "O(n * k)"
+  },
+  "edgeCases": [
+    "Empty array",
+    "Empty string word",
+    "Duplicate words",
+    "All words in one group",
+    "No anagrams at all"
+  ],
+  "dryRun": "[eat,tea,tan,ate,nat,bat]: keys aet, aet, ant, aet, ant, abt. Groups: [eat,tea,ate], [tan,nat], [bat].",
+  "interview": "Mention the O(k) signature alternative: count of 26 letters as a key. Use LinkedHashMap to get predictable order.",
+  "alternatives": [
+    "Letter-count array as key (O(n*k))",
+    "Prime-product hash (risky overflow)"
+  ],
+  "variations": [
+    "Valid Anagram",
+    "Find all anagrams in a string",
+    "Group shifted strings"
+  ],
+  "test_cases": [
+    {
+      "input": "[eat,tea,tan,ate,nat,bat]",
+      "output": "[[eat,tea,ate],[tan,nat],[bat]]"
+    }
+  ],
+  "related": [
+    "PP-055",
+    "PP-001"
+  ],
+  "thoughtProcess": [
+    "Restate: put words together when they are rearrangements of each other.",
+    "Brute force: compare each word with every other one. Too many comparisons.",
+    "Better idea: give each word a fingerprint such that anagrams get the same fingerprint.",
+    "Sorting a word's letters is a perfect fingerprint: eat, tea and ate all become aet.",
+    "Use a map from fingerprint to the list of words and add each word to its list. A LinkedHashMap keeps the output order predictable.",
+    "Edge cases: empty string, duplicates, empty input."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Group words that are anagrams of each other (same letters, any order); return the groups.\n    // The tests sort each group alphabetically and sort the groups before comparing, so the order you return\n    // groups/words in does not matter. An empty input gives an empty list.\n    public List<List<String>> groupAnagrams(String[] words) {\n        // TODO: write your solution\n        return null;\n    }\n}\n",
+    "harness": "String[] words = JIO.strs(in.nextLine());\nList<List<String>> groups = new Solution().groupAnagrams(words);\nList<List<String>> canonical = new ArrayList<>(); // sorted inside each group, groups sorted too\nfor (List<String> g : groups) {\n    List<String> copy = new ArrayList<>(g);\n    Collections.sort(copy);\n    canonical.add(copy);\n}\ncanonical.sort((a, b) -> {\n    for (int i = 0; i < Math.min(a.size(), b.size()); i++) {\n        int c = a.get(i).compareTo(b.get(i));\n        if (c != 0) return c;\n    }\n    return Integer.compare(a.size(), b.size());\n});\nJIO.result(JIO.outAny(canonical));",
+    "referenceSolution": "class Solution {\n    public List<List<String>> groupAnagrams(String[] words) {\n        Map<String, List<String>> groups = new LinkedHashMap<>();\n        for (String w : words) {\n            char[] chars = w.toCharArray();\n            Arrays.sort(chars);\n            groups.computeIfAbsent(new String(chars), k -> new ArrayList<>()).add(w);\n        }\n        return new ArrayList<>(groups.values());\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+        "expected": "[[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]"
+      },
+      {
+        "input": "[\"\"]",
+        "expected": "[[\"\"]]"
+      },
+      {
+        "input": "[\"a\"]",
+        "expected": "[[\"a\"]]"
+      },
+      {
+        "input": "[\"ab\",\"ba\",\"abc\",\"cab\",\"bca\",\"c\"]",
+        "expected": "[[\"ab\",\"ba\"],[\"abc\",\"bca\",\"cab\"],[\"c\"]]"
+      },
+      {
+        "input": "[]",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "input": "[\"x\",\"y\",\"x\"]",
+        "expected": "[[\"x\",\"x\"],[\"y\"]]",
+        "hidden": true
+      }
+    ]
+  }
+}

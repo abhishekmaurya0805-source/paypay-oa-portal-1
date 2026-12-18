@@ -1,0 +1,106 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Message From Binary Code' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-148",
+  "title": "Arcade Intro: Message From Binary Code",
+  "aliases": [
+    "Decode 8-bit ASCII"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings",
+    "Bit Manipulation"
+  ],
+  "tags": [
+    "binary",
+    "decoding"
+  ],
+  "javaFile": "ArcadeMessageFromBinaryCode.java",
+  "testMethod": "arcadeMessageFromBinaryCode",
+  "description": "A message was written as a string of 0 and 1 where every group of 8 bits is the ASCII code of one character. Decode it back into text.",
+  "constraints": [
+    "Length is a multiple of 8",
+    "Each group is a printable ASCII code"
+  ],
+  "bruteForce": "Convert each bit manually with a power-of-two sum; same idea, more code.",
+  "optimized": "Step through the string 8 characters at a time. Parse each 8-bit chunk as a base-2 integer and cast it to a char, appending to a StringBuilder.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "Empty string",
+    "Single character",
+    "Leading zeros in a group"
+  ],
+  "dryRun": "'01000001' is 64+1 = 65, which is 'A'.",
+  "interview": "Know Integer.parseInt(s, 2), and also be able to compute the value with a loop (value = value*2 + bit).",
+  "alternatives": [
+    "Manual bit accumulation",
+    "Stream over chunks"
+  ],
+  "variations": [
+    "Encode text to binary",
+    "Decode with variable-length codes (Huffman)"
+  ],
+  "thoughtProcess": [
+    "Restate: every 8 bits make one letter; turn each chunk into a number, then into a character.",
+    "Hand example: 01000001 = 64 + 1 = 65, and 65 is 'A'.",
+    "The structure is 'take a fixed-size chunk, convert, repeat'.",
+    "Loop with the start index increasing by 8 each time.",
+    "Integer.parseInt(chunk, 2) does the base-2 conversion; cast the result to char.",
+    "Check empty input and chunks that start with zeros."
+  ],
+  "test_cases": [
+    {
+      "input": "\"01000001\"",
+      "output": "\"A\""
+    },
+    {
+      "input": "\"0100001101101111...\"",
+      "output": "\"Code...\""
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // bits is a string of '0'/'1' whose length is a multiple of 8. Each group of 8 bits is the\n    // ASCII code of one character. Return the decoded text. \"01000001\" -> \"A\".\n    String messageFromBinaryCode(String bits) {\n        // TODO\n        return null;\n    }\n}\n",
+    "harness": "String s = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().messageFromBinaryCode(s)));",
+    "referenceSolution": "class Solution {\n    String messageFromBinaryCode(String bits) {\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i + 8 <= bits.length(); i += 8) {\n            sb.append((char) Integer.parseInt(bits.substring(i, i + 8), 2));\n        }\n        return sb.toString();\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"01000001\"",
+        "expected": "\"A\""
+      },
+      {
+        "input": "\"0100001101101111011001000110010101110011\"",
+        "expected": "\"Codes\""
+      },
+      {
+        "input": "\"0100100001101001\"",
+        "expected": "\"Hi\""
+      },
+      {
+        "input": "\"00100001\"",
+        "expected": "\"!\""
+      },
+      {
+        "input": "\"0011000100110010\"",
+        "expected": "\"12\"",
+        "hidden": true
+      },
+      {
+        "input": "\"0110000101100010011000110110010001100101\"",
+        "expected": "\"abcde\"",
+        "hidden": true
+      }
+    ]
+  }
+}

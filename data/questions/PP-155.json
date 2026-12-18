@@ -1,0 +1,113 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Strings Rearrangement' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-155",
+  "title": "Arcade Intro: Strings Rearrangement",
+  "aliases": [
+    "Chain of strings differing by one char"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Backtracking",
+    "Strings"
+  ],
+  "tags": [
+    "permutations",
+    "backtracking"
+  ],
+  "javaFile": "ArcadeStringsRearrangement.java",
+  "testMethod": "arcadeStringsRearrangement",
+  "description": "Given an array of distinct strings of equal length, decide whether they can be put in some order so that every two neighbouring strings differ in exactly one character position.",
+  "constraints": [
+    "2 <= n <= 10",
+    "1 <= length <= 15"
+  ],
+  "bruteForce": "Generate all n! orderings and check each; the backtracking version below prunes as soon as two neighbours do not fit.",
+  "optimized": "Backtracking: choose a starting string, then repeatedly extend the chain with an unused string that differs by one character from the current end. If the chain gets all strings return true; otherwise undo the last choice and try another.",
+  "complexity": {
+    "time": "O(n! * n * L) worst",
+    "space": "O(n)"
+  },
+  "edgeCases": [
+    "n = 2",
+    "No valid ordering",
+    "Strings differing in two positions",
+    "Multiple valid orderings"
+  ],
+  "dryRun": "['ab','bb','aa']: start 'ab' -> 'bb' (differs in 1) -> 'aa'? 'bb' vs 'aa' differ in 2, fail; start 'aa' -> 'ab' -> 'bb' works.",
+  "interview": "Say this is finding a Hamiltonian path; with n <= 10 backtracking is intended. Explain the used[] array and the undo step.",
+  "alternatives": [
+    "Generate all permutations with Heap's algorithm",
+    "Bitmask DP over subsets"
+  ],
+  "variations": [
+    "Word ladder",
+    "Hamiltonian path",
+    "Permutations II"
+  ],
+  "thoughtProcess": [
+    "Restate: can I line the strings up so every neighbouring pair differs in exactly one place?",
+    "Try ['ab','bb','aa'] by hand; some starting strings fail, others work.",
+    "Trying orders until one works smells like backtracking: pick, recurse, undo.",
+    "Keep a used[] array and the last string placed; only extend with a string that differs by one.",
+    "Stop with true when every string is placed.",
+    "Because order matters, try every string as the starting point."
+  ],
+  "test_cases": [
+    {
+      "input": "[\"ab\",\"bb\",\"aa\"]",
+      "output": "true"
+    },
+    {
+      "input": "[\"aba\",\"bbb\",\"bab\"]",
+      "output": "false"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if the (distinct, equal-length) strings can be reordered so that\n    // every two neighbouring strings differ in exactly one character position.\n    public boolean stringsRearrangement(String[] inputArray) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String[] a = JIO.strs(in.nextLine());\nJIO.result(JIO.out(new Solution().stringsRearrangement(a)));",
+    "referenceSolution": "class Solution {\n    public boolean stringsRearrangement(String[] a) {\n        return dfs(a, new boolean[a.length], null, 0);\n    }\n\n    private boolean dfs(String[] a, boolean[] used, String prev, int count) {\n        if (count == a.length) return true;\n        for (int i = 0; i < a.length; i++) {\n            if (used[i]) continue;\n            if (prev != null && !oneDiff(prev, a[i])) continue;\n            used[i] = true;\n            if (dfs(a, used, a[i], count + 1)) return true;\n            used[i] = false;\n        }\n        return false;\n    }\n\n    private boolean oneDiff(String x, String y) {\n        int diff = 0;\n        for (int i = 0; i < x.length(); i++) if (x.charAt(i) != y.charAt(i)) diff++;\n        return diff == 1;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"ab\",\"bb\",\"aa\"]",
+        "expected": "true"
+      },
+      {
+        "input": "[\"aba\",\"bbb\",\"bab\"]",
+        "expected": "false"
+      },
+      {
+        "input": "[\"ab\",\"ab\"]",
+        "expected": "false"
+      },
+      {
+        "input": "[\"abc\",\"abx\",\"axx\",\"aax\"]",
+        "expected": "true"
+      },
+      {
+        "input": "[\"ab\",\"aa\"]",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "[\"abc\",\"bef\",\"bcc\",\"bec\",\"bbc\",\"bdc\"]",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "[\"q\",\"q\"]",
+        "expected": "false",
+        "hidden": true
+      }
+    ]
+  }
+}

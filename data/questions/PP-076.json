@@ -1,0 +1,103 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-076",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Box Blur",
+  "aliases": [
+    "boxBlur",
+    "Box Blur"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Matrix",
+    "Arrays"
+  ],
+  "tags": [
+    "grid",
+    "convolution"
+  ],
+  "javaFile": "ArcadeBoxBlur.java",
+  "testMethod": "arcadeBoxBlur",
+  "description": "Given a grid of pixel values, return a blurred image: each output pixel is the floored average of a 3x3 block of the input. Only blocks that fit fully inside the image are used, so the output is 2 smaller in each dimension.",
+  "thoughtProcess": [
+    "Restate: replace each interior block of 3x3 pixels by its average, rounded down.",
+    "Take the 3x3 example and sum all nine cells by hand.",
+    "The output has one pixel per 3x3 window, so it is two smaller each way.",
+    "Use two outer loops over window corners and two inner loops over the nine cells.",
+    "Edges: exact 3x3 input; integer division handles the floor."
+  ],
+  "constraints": [
+    "3 <= rows, cols <= 100",
+    "0 <= pixel <= 255"
+  ],
+  "bruteForce": "Sum each 3x3 block directly; that is 9 operations per output pixel, which is fine here.",
+  "optimized": "For each top-left corner (r,c) from 0 to size-3, sum the nine pixels and divide by 9 with integer division.",
+  "complexity": {
+    "time": "O(rows * cols)",
+    "space": "O(rows * cols)"
+  },
+  "edgeCases": [
+    "Exactly 3x3 input (1x1 output)",
+    "Rounding down",
+    "All zeros",
+    "Non-square images"
+  ],
+  "dryRun": "3x3 [[1,1,1],[1,7,1],[1,1,1]]: sum is 15, 15/9 floors to 1.",
+  "interview": "Mention prefix sums for larger kernels.",
+  "alternatives": [
+    "2D prefix sums for O(1) block sums"
+  ],
+  "variations": [
+    "Gaussian blur",
+    "Image smoother",
+    "Range sum query 2D"
+  ],
+  "test_cases": [
+    {
+      "input": "[[1,1,1],[1,7,1],[1,1,1]]",
+      "output": "[[1]]"
+    },
+    {
+      "input": "[[7,4,0,1],[5,6,2,2],[6,10,7,8],[1,4,2,0]]",
+      "output": "[[5,4],[4,4]]"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Each output pixel is the floor of the average of a 3x3 block of the input. Only blocks that fit fully inside the image are used,\n    // so the result has image.length - 2 rows and image[0].length - 2 columns (blocks in row-major order).\n    public int[][] boxBlur(int[][] image) {\n        // TODO: write your solution\n        return new int[0][0];\n    }\n}\n",
+    "harness": "int[][] image = JIO.grid(in.nextLine());\nJIO.result(JIO.outAny(new Solution().boxBlur(image)));",
+    "referenceSolution": "class Solution {\n    public int[][] boxBlur(int[][] image) {\n        int h = image.length - 2, w = image[0].length - 2;\n        int[][] res = new int[h][w];\n        for (int i = 0; i < h; i++) {\n            for (int j = 0; j < w; j++) {\n                int sum = 0;\n                for (int a = 0; a < 3; a++) for (int b = 0; b < 3; b++) sum += image[i + a][j + b];\n                res[i][j] = sum / 9;\n            }\n        }\n        return res;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[[1,1,1],[1,7,1],[1,1,1]]",
+        "expected": "[[1]]"
+      },
+      {
+        "input": "[[7,4,0,1],[5,6,2,2],[6,10,7,8],[1,4,2,0]]",
+        "expected": "[[5,4],[4,4]]"
+      },
+      {
+        "input": "[[36,0,18,9],[27,54,9,0],[81,63,72,45]]",
+        "expected": "[[40,30]]"
+      },
+      {
+        "input": "[[0,0,0],[0,0,0],[0,0,10]]",
+        "expected": "[[1]]",
+        "hidden": true
+      },
+      {
+        "input": "[[1,2,3,4],[1,2,3,4],[1,2,3,4]]",
+        "expected": "[[2,3]]",
+        "hidden": true
+      }
+    ]
+  }
+}

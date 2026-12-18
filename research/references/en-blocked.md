@@ -1,0 +1,10 @@
+# Blocked / irrelevant (English sources)
+- DuckDuckGo html search: CAPTCHA (blocked)
+- Brave search: HTTP 429 (blocked)
+- Bing search (2 queries): only PayPay corporate/product pages (irrelevant)
+- LeetCode Discuss listing (query=paypay): no post content rendered (irrelevant)
+- Glassdoor PayPay interview pages (2 URLs): HTTP 403 (blocked)
+- Blind search: HTTP 402 paywall (blocked)
+- Reddit search.json: fetch tool refuses reddit.com (blocked)
+- GeeksforGeeks search page: JS-rendered, empty; guessed article URL 404 (irrelevant)
+Note: no WebSearch tool was available; only WebFetch, so discovery of individual posts was not possible.

@@ -1,0 +1,125 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-065",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Almost Increasing Sequence",
+  "aliases": [
+    "almostIncreasingSequence",
+    "Almost Increasing Sequence"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Arrays",
+    "Greedy"
+  ],
+  "tags": [
+    "strictly-increasing",
+    "one-removal"
+  ],
+  "javaFile": "ArcadeAlmostIncreasingSequence.java",
+  "testMethod": "arcadeAlmostIncreasingSequence",
+  "description": "Given a sequence of integers, decide whether it can become strictly increasing by removing at most one element.",
+  "thoughtProcess": [
+    "Restate: can you delete at most one number so the rest climbs strictly?",
+    "Walk [1,3,2]: the drop at 2 can be fixed by deleting 3 or 2.",
+    "Notice each drop is a violation; you can afford only one.",
+    "At a violation decide which neighbour to delete by looking at the element before and after it.",
+    "Edges: violation at index 1, at the last index, equal values, and two drops in total."
+  ],
+  "constraints": [
+    "2 <= n <= 10^5",
+    "-10^5 <= a[i] <= 10^5"
+  ],
+  "bruteForce": "Try removing each element and check if the rest is strictly increasing. O(n^2).",
+  "optimized": "Scan once counting violations (a[i] <= a[i-1]). On a violation, removing a[i-1] is valid if a[i] > a[i-2]; removing a[i] is valid if a[i+1] > a[i-1]. Fail if neither works or there is a second violation.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Already increasing",
+    "Equal neighbours",
+    "Violation at the very start or end",
+    "Two separate violations",
+    "Length 2"
+  ],
+  "dryRun": "[1,3,2,1]: violation at index 2 (2<=3). Remove 3? needs 2>1 yes. Next violation at index 3 (1<=2): count 2, false.",
+  "interview": "Interviewers like the O(n) version; explain the two repair options at each violation. Offer the O(n^2) check first as a correct baseline.",
+  "alternatives": [
+    "Brute force with removal at each index",
+    "Track a skipped flag while comparing against the last kept value"
+  ],
+  "variations": [
+    "Non-decreasing with one removal",
+    "Minimum removals for increasing (LIS)",
+    "Check if sorted after one swap"
+  ],
+  "test_cases": [
+    {
+      "input": "[1,3,2,1]",
+      "output": "false"
+    },
+    {
+      "input": "[1,3,2]",
+      "output": "true"
+    },
+    {
+      "input": "[1,2,1,2]",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-070"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if the sequence is strictly increasing, or can become strictly increasing by removing at most one element.\n    public boolean almostIncreasingSequence(int[] sequence) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "int[] sequence = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().almostIncreasingSequence(sequence)));",
+    "referenceSolution": "class Solution {\n    public boolean almostIncreasingSequence(int[] sequence) {\n        for (int skip = -1; skip < sequence.length; skip++) {\n            boolean ok = true;\n            int prev = Integer.MIN_VALUE;\n            boolean first = true;\n            for (int i = 0; i < sequence.length; i++) {\n                if (i == skip) continue;\n                if (!first && sequence[i] <= prev) { ok = false; break; }\n                prev = sequence[i];\n                first = false;\n            }\n            if (ok) return true;\n        }\n        return false;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[1,3,2,1]",
+        "expected": "false"
+      },
+      {
+        "input": "[1,3,2]",
+        "expected": "true"
+      },
+      {
+        "input": "[1,2,1,2]",
+        "expected": "false"
+      },
+      {
+        "input": "[10,1,2,3,4,5]",
+        "expected": "true"
+      },
+      {
+        "input": "[1,1,1,2,3]",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "[1,1]",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "[40,50,60,10,20,30]",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "[3,5,67,98,3]",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

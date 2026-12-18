@@ -1,0 +1,109 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and is not verified.",
+  "collection": "codesignal-practice",
+  "id": "PP-044",
+  "title": "Sudoku Solver",
+  "aliases": [
+    "Solve Sudoku",
+    "Fill the 9x9 grid"
+  ],
+  "difficulty": "Hard",
+  "topics": [
+    "Backtracking",
+    "Arrays"
+  ],
+  "tags": [
+    "backtracking",
+    "grid",
+    "constraint"
+  ],
+  "javaFile": "SudokuSolver.java",
+  "testMethod": "sudokuSolverFillsBoard",
+  "description": "Given a 9 by 9 Sudoku board where '.' marks an empty cell, fill it so every row, every column and every 3 by 3 box contains the digits 1 to 9 exactly once. Modify the board in place and report whether it could be solved.",
+  "constraints": [
+    "board is 9x9",
+    "characters are '1'-'9' or '.'",
+    "puzzle normally has one solution"
+  ],
+  "bruteForce": "Fill all empty cells with every combination of digits and validate at the end: 9^(empty cells).",
+  "optimized": "Find the first empty cell and try digits 1-9. For each, check the row, column and box for conflicts; if safe, place it and recurse. If the recursion fails, erase the digit and try the next. If no digit fits, return false to the previous cell.",
+  "complexity": {
+    "time": "Exponential worst case, fast in practice",
+    "space": "O(1) extra (recursion depth up to 81)"
+  },
+  "edgeCases": [
+    "Already full board (true)",
+    "Unsolvable board (false, board unchanged)",
+    "Digit conflicts in box checks",
+    "Board with only one empty cell"
+  ],
+  "dryRun": "A cell has candidates 1-9; 5 is blocked by its row, 3 by its column, and so on until e.g. 4 fits. Place 4, recurse; if later cells run out of options come back and replace 4 with the next candidate.",
+  "interview": "Show the box index trick (row/3*3, col/3*3). Mention optimisations: choose the cell with fewest candidates, or track used digits with bitmasks.",
+  "alternatives": [
+    "Bitmask sets for rows, cols and boxes",
+    "Choose most constrained cell first",
+    "Dancing Links (exact cover)"
+  ],
+  "variations": [
+    "Valid Sudoku (check only)",
+    "Count solutions",
+    "Solve a 16x16 board"
+  ],
+  "test_cases": [
+    {
+      "input": "classic puzzle with 5 3 . . 7 ... in first row",
+      "output": "first row becomes 534678912"
+    }
+  ],
+  "related": [
+    "PP-043"
+  ],
+  "thoughtProcess": [
+    "Restate: fill the blanks so every row, column and 3x3 box has 1 through 9 once.",
+    "Brute force would fill all blanks with any digits and check afterwards. There are far too many combinations.",
+    "Better: fill one blank at a time and only place a digit that does not break a rule right now.",
+    "If a cell has no valid digit, an earlier guess was wrong. Go back, erase it and try its next option: backtracking.",
+    "Write isSafe(row, col, digit) checking the row, column and 3x3 box in one loop.",
+    "Edge cases: a full board, a board that cannot be solved, and making sure a failed guess is undone."
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // board is 9x9, '.' marks an empty cell. Fill it IN PLACE so every row, column and\n    // 3x3 box holds the digits 1-9 exactly once. Return true if solved.\n    // If the puzzle has no solution return false (the board contents are then ignored).\n    public boolean solveSudoku(char[][] board) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String[] lines = JIO.strs(in.nextLine());\nchar[][] board = new char[9][];\nfor (int i = 0; i < 9; i++) board[i] = lines[i].toCharArray();\nboolean solved = new Solution().solveSudoku(board);\nList<String> rows = new ArrayList<>();\nif (solved) {\n    for (char[] row : board) rows.add(new String(row));\n}\nJIO.result(JIO.outAny(rows)); // solved rows, or [] when unsolvable",
+    "referenceSolution": "class Solution {\n    public boolean solveSudoku(char[][] board) {\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                if (board[r][c] != '.') continue;\n                for (char d = '1'; d <= '9'; d++) {\n                    if (fits(board, r, c, d)) {\n                        board[r][c] = d;\n                        if (solveSudoku(board)) return true;\n                        board[r][c] = '.';\n                    }\n                }\n                return false;\n            }\n        }\n        return true;\n    }\n\n    private boolean fits(char[][] b, int r, int c, char d) {\n        for (int i = 0; i < 9; i++) {\n            if (b[r][i] == d || b[i][c] == d) return false;\n            if (b[r / 3 * 3 + i / 3][c / 3 * 3 + i % 3] == d) return false;\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[\"53..7....\",\"6..195...\",\".98....6.\",\"8...6...3\",\"4..8.3..1\",\"7...2...6\",\".6....28.\",\"...419..5\",\"....8..79\"]",
+        "expected": "[\"534678912\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"]"
+      },
+      {
+        "input": "[\".34678912\",\"6721.5348\",\"198342567\",\"859761423\",\"4268.3791\",\"71.924856\",\"961537284\",\"287.19635\",\"34528617.\"]",
+        "expected": "[\"534678912\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"]"
+      },
+      {
+        "input": "[\"534678912\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"]",
+        "expected": "[\"534678912\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"]"
+      },
+      {
+        "input": "[\"534678912\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"34528617.\"]",
+        "expected": "[\"534678912\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"]"
+      },
+      {
+        "input": "[\"12345678.\",\"........9\",\".........\",\".........\",\".........\",\".........\",\".........\",\".........\",\".........\"]",
+        "expected": "[]",
+        "hidden": true
+      },
+      {
+        "input": "[\"5346789.2\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"]",
+        "expected": "[\"534678912\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"]",
+        "hidden": true
+      }
+    ]
+  }
+}

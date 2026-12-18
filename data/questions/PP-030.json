@@ -1,0 +1,114 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-030",
+  "title": "Lowest Common Ancestor in a BST",
+  "aliases": [
+    "LCA of binary search tree",
+    "Lowest common ancestor"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Trees"
+  ],
+  "tags": [
+    "bst",
+    "ancestor"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "LowestCommonAncestorBst.java",
+  "testMethod": "lowestCommonAncestorBstCases",
+  "description": "Given a binary search tree and two values that exist in it, return the lowest node that has both values in its subtree (a node counts as its own descendant).",
+  "constraints": [
+    "1 <= nodes <= 10^5",
+    "Values unique"
+  ],
+  "thoughtProcess": [
+    "Restate: find the deepest node that sits above (or is) both targets.",
+    "With no assumptions you would search the whole tree and merge results.",
+    "But this is a BST, so values left of a node are smaller and right are larger.",
+    "If both targets are smaller than the node, the answer is in the left subtree; both larger, right subtree.",
+    "The first node where they are not on the same side is the split point, which is the answer.",
+    "Cover the cases where one value is the ancestor of the other."
+  ],
+  "bruteForce": "Treat it as a general tree: recurse into both children and combine the results. O(n), ignores the BST property.",
+  "optimized": "Use the BST order from the root: if both values are smaller, go left; if both are larger, go right; otherwise the current node splits them (or equals one) and is the answer. O(h).",
+  "complexity": {
+    "time": "O(h) (tree height)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "One value is the ancestor of the other",
+    "Both values equal",
+    "Skewed tree",
+    "Values at deepest leaves"
+  ],
+  "dryRun": "BST root 6, p=2, q=8: 2<6 but 8>6 so they split at 6 -> answer 6. p=3,q=5 -> go left to 2, right to 4, split at 4.",
+  "interview": "Clarify whether a node can be its own ancestor and if values are guaranteed to exist. Contrast with LCA for a general binary tree.",
+  "alternatives": [
+    "Recursive version",
+    "General-tree LCA with O(n)"
+  ],
+  "variations": [
+    "LCA of a binary tree",
+    "Distance between two nodes",
+    "Kth ancestor"
+  ],
+  "test_cases": [
+    {
+      "input": "root=6, p=2, q=8",
+      "output": "6"
+    },
+    {
+      "input": "root=6, p=3, q=5",
+      "output": "4"
+    }
+  ],
+  "related": [
+    "PP-007"
+  ],
+  "runner": {
+    "starterCode": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n\n    TreeNode(int val) {\n        this.val = val;\n    }\n}\n\nclass Solution {\n    // root is a binary search tree with unique values; p and q both exist in it.\n    // Return the lowest node that has both p and q in its subtree (a node counts as its own descendant).\n    public TreeNode lowestCommonAncestor(TreeNode root, int p, int q) {\n        // TODO: write your solution\n        return null;\n    }\n}\n",
+    "harness": "int[] vals = JIO.ints(in.nextLine()); // inserted into a BST in this order\nint p = JIO.integer(in.nextLine());\nint q = JIO.integer(in.nextLine());\nTreeNode root = null;\nfor (int v : vals) {\n    TreeNode node = new TreeNode(v);\n    if (root == null) {\n        root = node;\n        continue;\n    }\n    TreeNode cur = root;\n    while (true) {\n        if (v < cur.val) {\n            if (cur.left == null) { cur.left = node; break; }\n            cur = cur.left;\n        } else {\n            if (cur.right == null) { cur.right = node; break; }\n            cur = cur.right;\n        }\n    }\n}\nTreeNode lca = new Solution().lowestCommonAncestor(root, p, q);\nJIO.result(lca == null ? \"null\" : JIO.out(lca.val));",
+    "referenceSolution": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n\n    TreeNode(int val) {\n        this.val = val;\n    }\n}\n\nclass Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, int p, int q) {\n        TreeNode cur = root;\n        while (cur != null) {\n            if (p < cur.val && q < cur.val) {\n                cur = cur.left;\n            } else if (p > cur.val && q > cur.val) {\n                cur = cur.right;\n            } else {\n                return cur;\n            }\n        }\n        return null;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[6,2,8,0,4,7,9,3,5]\n2\n8",
+        "expected": "6"
+      },
+      {
+        "input": "[6,2,8,0,4,7,9,3,5]\n3\n5",
+        "expected": "4"
+      },
+      {
+        "input": "[6,2,8,0,4,7,9,3,5]\n2\n4",
+        "expected": "2"
+      },
+      {
+        "input": "[6,2,8,0,4,7,9,3,5]\n0\n5",
+        "expected": "2"
+      },
+      {
+        "input": "[5]\n5\n5",
+        "expected": "5",
+        "hidden": true
+      },
+      {
+        "input": "[6,2,8,0,4,7,9,3,5]\n7\n9",
+        "expected": "8",
+        "hidden": true
+      },
+      {
+        "input": "[6,2,8,0,4,7,9,3,5]\n3\n9",
+        "expected": "6",
+        "hidden": true
+      }
+    ]
+  }
+}

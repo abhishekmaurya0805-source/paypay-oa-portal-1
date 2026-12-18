@@ -1,0 +1,119 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://www.interviewcoder.co/blog/code-signal-questions"
+  ],
+  "confidence": "Low",
+  "source_note": "The problem name appears in a third-party list of CodeSignal-style questions; the statement here is original/paraphrased, not official CodeSignal text, and has not been verified.",
+  "id": "PP-017",
+  "title": "Check for Prime",
+  "aliases": [
+    "Primality test",
+    "Is prime"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math"
+  ],
+  "tags": [
+    "sqrt",
+    "number-theory"
+  ],
+  "collection": "codesignal-practice",
+  "javaFile": "CheckPrime.java",
+  "testMethod": "checkPrimeCases",
+  "description": "Given an integer n, say whether it is a prime number (greater than 1 with no divisors except 1 and itself).",
+  "constraints": [
+    "-10^9 <= n <= 10^12"
+  ],
+  "thoughtProcess": [
+    "Restate: n is prime if nothing besides 1 and n divides it.",
+    "First idea: try every number below n. Correct but slow.",
+    "Ask: if n = a*b, can both a and b be bigger than sqrt(n)? No, their product would exceed n.",
+    "So if there is a factor at all, there is one up to sqrt(n); stop there.",
+    "Handle the small cases first: numbers below 2 are not prime, 2 is.",
+    "Use long for the loop so d*d cannot overflow."
+  ],
+  "bruteForce": "Try every divisor from 2 to n-1. O(n), far too slow for large n.",
+  "optimized": "Any composite number has a factor no larger than its square root, so only test divisors d while d*d <= n. O(sqrt n).",
+  "complexity": {
+    "time": "O(sqrt n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "n < 2 (not prime)",
+    "n = 2",
+    "Perfect squares such as 49",
+    "Large primes",
+    "Use long for d*d"
+  ],
+  "dryRun": "n=91: test 2,3,4,5,6,7 -> 91 % 7 == 0 -> not prime.",
+  "interview": "Mention the 6k +/- 1 optimisation and the Sieve of Eratosthenes when many numbers must be tested.",
+  "alternatives": [
+    "Sieve of Eratosthenes for many queries",
+    "Miller-Rabin for huge numbers"
+  ],
+  "variations": [
+    "Count primes below n",
+    "Prime factorisation",
+    "Next prime"
+  ],
+  "test_cases": [
+    {
+      "input": "97",
+      "output": "true"
+    },
+    {
+      "input": "91",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-018"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if n is a prime number (greater than 1 with no divisors except 1 and itself).\n    public boolean isPrime(long n) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "long n = JIO.longValue(in.nextLine());\nJIO.result(JIO.out(new Solution().isPrime(n)));",
+    "referenceSolution": "class Solution {\n    public boolean isPrime(long n) {\n        if (n < 2) {\n            return false;\n        }\n        for (long d = 2; d * d <= n; d++) { // only need divisors up to sqrt(n)\n            if (n % d == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "97",
+        "expected": "true"
+      },
+      {
+        "input": "91",
+        "expected": "false"
+      },
+      {
+        "input": "2",
+        "expected": "true"
+      },
+      {
+        "input": "1",
+        "expected": "false"
+      },
+      {
+        "input": "0",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "-7",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "49",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "1000000007",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

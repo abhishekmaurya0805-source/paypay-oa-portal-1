@@ -1,0 +1,111 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "source_note": "The task name is part of the public CodeSignal Arcade (Intro); the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-079",
+  "collection": "codesignal-arcade",
+  "title": "Arcade Intro: Check Palindrome",
+  "aliases": [
+    "checkPalindrome",
+    "Check Palindrome"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Strings"
+  ],
+  "tags": [
+    "two-pointers",
+    "palindrome"
+  ],
+  "javaFile": "ArcadeCheckPalindrome.java",
+  "testMethod": "arcadeCheckPalindrome",
+  "description": "Given a string, return true if it reads the same forwards and backwards.",
+  "thoughtProcess": [
+    "Restate: does the string read the same in both directions?",
+    "Check \"aabaa\" by hand: first and last match, second and second-last match.",
+    "Pattern: compare mirrored positions, moving inward.",
+    "Use a left and right index until they meet.",
+    "Edge: one character is always a palindrome."
+  ],
+  "constraints": [
+    "1 <= length <= 10^5"
+  ],
+  "bruteForce": "Reverse the string and compare to the original: O(n) time and extra space.",
+  "optimized": "Two pointers from both ends move toward the middle, comparing characters; any mismatch returns false.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Single character",
+    "Even versus odd length",
+    "Mismatch near the middle"
+  ],
+  "dryRun": "\"aabaa\": a=a, a=a, then the pointers meet at b, true. \"abac\": a vs c fails.",
+  "interview": "Clarify case sensitivity and non-letter characters.",
+  "alternatives": [
+    "Reverse and compare"
+  ],
+  "variations": [
+    "Valid palindrome ignoring punctuation",
+    "Palindrome with one deletion",
+    "Longest palindromic substring"
+  ],
+  "test_cases": [
+    {
+      "input": "\"aabaa\"",
+      "output": "true"
+    },
+    {
+      "input": "\"abac\"",
+      "output": "false"
+    }
+  ],
+  "related": [
+    "PP-077"
+  ],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return true if inputString reads the same forwards and backwards (case-sensitive; the empty string counts).\n    public boolean checkPalindrome(String inputString) {\n        // TODO: write your solution\n        return false;\n    }\n}\n",
+    "harness": "String inputString = JIO.str(in.nextLine());\nJIO.result(JIO.out(new Solution().checkPalindrome(inputString)));",
+    "referenceSolution": "class Solution {\n    public boolean checkPalindrome(String inputString) {\n        int i = 0, j = inputString.length() - 1;\n        while (i < j) {\n            if (inputString.charAt(i++) != inputString.charAt(j--)) return false;\n        }\n        return true;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "\"aabaa\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"abac\"",
+        "expected": "false"
+      },
+      {
+        "input": "\"a\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"abcdcba\"",
+        "expected": "true"
+      },
+      {
+        "input": "\"\"",
+        "expected": "true",
+        "hidden": true
+      },
+      {
+        "input": "\"ab\"",
+        "expected": "false",
+        "hidden": true
+      },
+      {
+        "input": "\"hlbeeykoqqqqokyeeblh\"",
+        "expected": "true",
+        "hidden": true
+      }
+    ]
+  }
+}

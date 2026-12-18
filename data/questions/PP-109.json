@@ -1,0 +1,124 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name \"Digits Product\" is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-109",
+  "title": "Arcade Intro: Digits Product",
+  "aliases": [
+    "Smallest number with digit product"
+  ],
+  "difficulty": "Medium",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "tags": [
+    "factorization",
+    "digits"
+  ],
+  "javaFile": "ArcadeDigitsProduct.java",
+  "testMethod": "arcadeDigitsProduct",
+  "description": "Given a non-negative integer product, find the smallest positive integer whose digits multiply to exactly that product, or return -1 if none exists.",
+  "constraints": [
+    "0 <= product <= 600"
+  ],
+  "bruteForce": "Try 1, 2, 3, ... and multiply the digits of each until it matches. Slow when the answer is large or does not exist.",
+  "optimized": "Handle 0 (answer 10) and 1 (answer 1). Otherwise divide the product by digits 9 down to 2 as many times as possible, collecting the digits. If the remainder is not 1, return -1. Place the collected digits in ascending order for the smallest number.",
+  "complexity": {
+    "time": "O(digits)",
+    "space": "O(digits)"
+  },
+  "edgeCases": [
+    "product 0 -> 10",
+    "product 1 -> 1",
+    "Primes above 7 -> -1",
+    "Single digit products return themselves"
+  ],
+  "dryRun": "product=12: 12 divisible by 9? no; 8? no; 7,6? yes -> digit 6, product 2; then 2 -> digit 2. Digits 2,6 -> 26.",
+  "interview": "Justify greedy: fewer digits make a smaller number, and using larger digits uses fewer digits. Then sort ascending.",
+  "thoughtProcess": [
+    "Restate: find the smallest number whose digits multiply to the product.",
+    "Try 12: options are 26, 34, 62, 43, 223; the smallest is 26.",
+    "Fewer digits means a smaller number, so use the biggest digits possible: divide by 9, then 8, down to 2.",
+    "Put the collected digits in ascending order, small digit first.",
+    "If anything other than 1 is left, the number has a prime above 7 so it is impossible.",
+    "Special cases: 0 gives 10, and 1 gives 1."
+  ],
+  "alternatives": [
+    "Factor into primes then merge into digits",
+    "BFS on digit strings"
+  ],
+  "variations": [
+    "Smallest number with given digit sum",
+    "Ugly number"
+  ],
+  "test_cases": [
+    {
+      "input": "12",
+      "output": "26"
+    },
+    {
+      "input": "19",
+      "output": "-1"
+    },
+    {
+      "input": "0",
+      "output": "10"
+    },
+    {
+      "input": "600",
+      "output": "3558"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // Return the smallest positive integer whose digits multiply to exactly product,\n    // or -1 if there is none. product 0 -> 10, product 1 -> 1.\n    public int digitsProduct(int product) {\n        // TODO: write your solution\n        return -2;\n    }\n}\n",
+    "harness": "int product = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().digitsProduct(product)));",
+    "referenceSolution": "class Solution {\n    public int digitsProduct(int product) {\n        if (product == 0) return 10;\n        if (product == 1) return 1;\n        StringBuilder digits = new StringBuilder();\n        for (int d = 9; d >= 2; d--) {\n            while (product % d == 0) {\n                digits.append(d);\n                product /= d;\n            }\n        }\n        if (product != 1) return -1;\n        return Integer.parseInt(digits.reverse().toString());\n    }\n}\n",
+    "tests": [
+      {
+        "input": "12",
+        "expected": "26"
+      },
+      {
+        "input": "19",
+        "expected": "-1"
+      },
+      {
+        "input": "0",
+        "expected": "10"
+      },
+      {
+        "input": "600",
+        "expected": "3558"
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "hidden": true
+      },
+      {
+        "input": "36",
+        "expected": "49",
+        "hidden": true
+      },
+      {
+        "input": "450",
+        "expected": "2559",
+        "hidden": true
+      },
+      {
+        "input": "7",
+        "expected": "7",
+        "hidden": true
+      }
+    ]
+  }
+}

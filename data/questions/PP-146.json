@@ -1,0 +1,114 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Make Array Consecutive 2' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-146",
+  "title": "Arcade Intro: Make Array Consecutive 2",
+  "aliases": [
+    "Missing statue heights"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Math"
+  ],
+  "tags": [
+    "min-max",
+    "counting"
+  ],
+  "javaFile": "ArcadeMakeArrayConsecutive2.java",
+  "testMethod": "arcadeMakeArrayConsecutive2",
+  "description": "You have an array of distinct integers. You may add extra integers so that the final collection forms an unbroken sequence of consecutive values. Return the smallest number of integers you need to add.",
+  "constraints": [
+    "1 <= n <= 10",
+    "0 <= values <= 20",
+    "values are distinct"
+  ],
+  "bruteForce": "Sort, then for every adjacent pair add (gap - 1) to a counter.",
+  "optimized": "The final sequence must span from the minimum to the maximum, which holds max-min+1 numbers. You already own n of them, so the answer is max-min+1-n. One pass finds min and max.",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Single element (0)",
+    "Already consecutive",
+    "Unsorted input",
+    "Large gaps"
+  ],
+  "dryRun": "[6,2,3,8]: min 2, max 8, span has 7 numbers, we have 4, so add 3 (4,5,7).",
+  "interview": "Point out distinctness is what makes the subtraction valid; with duplicates you would need a set.",
+  "alternatives": [
+    "Sort and add gaps",
+    "Use a HashSet and count missing"
+  ],
+  "variations": [
+    "Duplicates allowed",
+    "Longest consecutive sequence",
+    "First missing positive"
+  ],
+  "thoughtProcess": [
+    "Restate: how many numbers are missing between the smallest and the largest value?",
+    "Take [6,2,3,8]. Sorted that is 2,3,6,8. Missing are 4,5,7, so 3.",
+    "Spot the shortcut: a full run from 2 to 8 has 8-2+1 = 7 numbers, we hold 4.",
+    "So only min, max and the count matter, no sorting needed.",
+    "One loop to find min and max, then a subtraction.",
+    "Edge cases: one element, and an already consecutive array giving 0."
+  ],
+  "test_cases": [
+    {
+      "input": "[6,2,3,8]",
+      "output": "3"
+    },
+    {
+      "input": "[5]",
+      "output": "0"
+    },
+    {
+      "input": "[2,3,4]",
+      "output": "0"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // The numbers are distinct. Return the minimum count of integers to add so the collection\n    // becomes consecutive values with no gaps. [6,2,3,8] -> 3 (add 4,5,7), [5] -> 0.\n    int makeArrayConsecutive2(int[] statues) {\n        // TODO\n        return -1;\n    }\n}\n",
+    "harness": "int[] a = JIO.ints(in.nextLine());\nJIO.result(JIO.out(new Solution().makeArrayConsecutive2(a)));",
+    "referenceSolution": "class Solution {\n    int makeArrayConsecutive2(int[] statues) {\n        int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;\n        for (int x : statues) {\n            min = Math.min(min, x);\n            max = Math.max(max, x);\n        }\n        return max - min + 1 - statues.length;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "[6,2,3,8]",
+        "expected": "3"
+      },
+      {
+        "input": "[5]",
+        "expected": "0"
+      },
+      {
+        "input": "[2,3,4]",
+        "expected": "0"
+      },
+      {
+        "input": "[10,1]",
+        "expected": "8",
+        "hidden": true
+      },
+      {
+        "input": "[-3,0]",
+        "expected": "2",
+        "hidden": true
+      },
+      {
+        "input": "[4,2,3,1,0]",
+        "expected": "0",
+        "hidden": true
+      }
+    ]
+  }
+}

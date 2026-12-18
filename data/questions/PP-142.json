@@ -1,0 +1,116 @@
+{
+  "frequency": "Unknown",
+  "basis": "reported",
+  "verified": false,
+  "reported_sources": [
+    "https://app.codesignal.com/arcade",
+    "https://github.com/kamronbekshodmonov/CodeSignal-Solutions"
+  ],
+  "confidence": "Low",
+  "collection": "codesignal-arcade",
+  "source_note": "The task name 'Knapsack Light' is part of the public CodeSignal Arcade; the statement here is an original paraphrase written for study, not official CodeSignal text, and the solution is original.",
+  "id": "PP-142",
+  "title": "Arcade Intro: Knapsack Light",
+  "aliases": [
+    "Two item knapsack"
+  ],
+  "difficulty": "Easy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "tags": [
+    "case-analysis",
+    "knapsack"
+  ],
+  "javaFile": "ArcadeKnapsackLight.java",
+  "testMethod": "arcadeKnapsackLight",
+  "description": "You can carry up to maxW units of weight and there are two items, each with a value and a weight. Each item may be taken at most once. Find the largest total value you can carry.",
+  "constraints": [
+    "1 <= value, weight <= 100",
+    "1 <= maxW <= 200"
+  ],
+  "bruteForce": "Try all four subsets (none, first, second, both) and keep the best that fits. This is actually already tiny and fine.",
+  "optimized": "If both items fit together take both. Otherwise at most one fits: take the more valuable one among those whose weight alone is within maxW, or 0 if none fit.",
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)"
+  },
+  "edgeCases": [
+    "Neither item fits (answer 0)",
+    "Both fit",
+    "Only the lighter item fits",
+    "Weight exactly equal to capacity"
+  ],
+  "dryRun": "values 10,6 weights 5,4 maxW 8: together 9 > 8, so choose one. Both fit alone, best value is 10.",
+  "interview": "Say this is the 0/1 knapsack with n=2, then explain that with two items a few ifs beat a DP table. Mention how the DP would generalise.",
+  "alternatives": [
+    "Enumerate 4 subsets",
+    "General 0/1 knapsack DP"
+  ],
+  "variations": [
+    "Knapsack with n items (DP)",
+    "Fractional knapsack (greedy)"
+  ],
+  "thoughtProcess": [
+    "Restate: two items, a weight limit, pick any subset to get the biggest value.",
+    "With only two items there are four possible choices: nothing, first, second, both.",
+    "Try both first: if the weights add to at most maxW, taking both is clearly best.",
+    "If not, you can only take one, so you want the most valuable one that fits by itself.",
+    "Start the answer at 0 so 'nothing fits' falls out naturally.",
+    "Check the boundary where weight equals capacity exactly."
+  ],
+  "test_cases": [
+    {
+      "input": "10,5,6,4,8",
+      "output": "10"
+    },
+    {
+      "input": "10,5,6,4,9",
+      "output": "16"
+    },
+    {
+      "input": "5,10,7,10,3",
+      "output": "0"
+    }
+  ],
+  "related": [],
+  "runner": {
+    "starterCode": "class Solution {\n    // You can carry at most maxW weight. Two items: (value1, weight1) and (value2, weight2).\n    // Each item may be taken at most once. Return the largest total value you can carry\n    // (0 if neither item fits).\n    // stdin: value1, weight1, value2, weight2, maxW, one per line.\n    int knapsackLight(int value1, int weight1, int value2, int weight2, int maxW) {\n        // TODO\n        return -1;\n    }\n}\n",
+    "harness": "int v1 = JIO.integer(in.nextLine());\nint w1 = JIO.integer(in.nextLine());\nint v2 = JIO.integer(in.nextLine());\nint w2 = JIO.integer(in.nextLine());\nint maxW = JIO.integer(in.nextLine());\nJIO.result(JIO.out(new Solution().knapsackLight(v1, w1, v2, w2, maxW)));",
+    "referenceSolution": "class Solution {\n    int knapsackLight(int value1, int weight1, int value2, int weight2, int maxW) {\n        int best = 0;\n        if (weight1 <= maxW) best = Math.max(best, value1);\n        if (weight2 <= maxW) best = Math.max(best, value2);\n        if (weight1 + weight2 <= maxW) best = Math.max(best, value1 + value2);\n        return best;\n    }\n}\n",
+    "tests": [
+      {
+        "input": "10\n5\n6\n4\n8",
+        "expected": "10"
+      },
+      {
+        "input": "10\n5\n6\n4\n9",
+        "expected": "16"
+      },
+      {
+        "input": "5\n10\n7\n10\n3",
+        "expected": "0"
+      },
+      {
+        "input": "10\n5\n6\n4\n5",
+        "expected": "10"
+      },
+      {
+        "input": "3\n5\n8\n4\n4",
+        "expected": "8",
+        "hidden": true
+      },
+      {
+        "input": "5\n3\n5\n3\n6",
+        "expected": "10",
+        "hidden": true
+      },
+      {
+        "input": "1\n2\n9\n2\n3",
+        "expected": "9",
+        "hidden": true
+      }
+    ]
+  }
+}
